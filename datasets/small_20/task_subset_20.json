@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "001",
+    "category": "Tiling"
+  },
+  {
+    "task_id": "002",
+    "category": "Logic"
+  },
+  {
+    "task_id": "003",
+    "category": "Size Change"
+  },
+  {
+    "task_id": "004",
+    "category": "Complex"
+  },
+  {
+    "task_id": "005",
+    "category": "Filling"
+  },
+  {
+    "task_id": "006",
+    "category": "Logic"
+  },
+  {
+    "task_id": "007",
+    "category": "Filling"
+  },
+  {
+    "task_id": "008",
+    "category": "Logic"
+  },
+  {
+    "task_id": "009",
+    "category": "Filling"
+  },
+  {
+    "task_id": "010",
+    "category": "Logic"
+  },
+  {
+    "task_id": "011",
+    "category": "Logic"
+  },
+  {
+    "task_id": "012",
+    "category": "Filling"
+  },
+  {
+    "task_id": "013",
+    "category": "Filling"
+  },
+  {
+    "task_id": "014",
+    "category": "Size Change"
+  },
+  {
+    "task_id": "015",
+    "category": "Filling"
+  },
+  {
+    "task_id": "016",
+    "category": "Value Mapping"
+  },
+  {
+    "task_id": "019",
+    "category": "Complex"
+  },
+  {
+    "task_id": "021",
+    "category": "Size Change"
+  },
+  {
+    "task_id": "022",
+    "category": "Complex"
+  },
+  {
+    "task_id": "087",
+    "category": "Geometric"
+  }
+]

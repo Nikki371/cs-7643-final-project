@@ -1,0 +1,401 @@
+task_id,category
+001,Tiling
+002,Logic
+003,Size Change
+004,Complex
+005,Filling
+006,Logic
+007,Filling
+008,Logic
+009,Filling
+010,Logic
+011,Logic
+012,Filling
+013,Filling
+014,Size Change
+015,Filling
+016,Value Mapping
+017,Filling
+018,Complex
+019,Complex
+020,Complex
+021,Size Change
+022,Complex
+023,Logic
+024,Filling
+025,Logic
+026,Size Change
+027,Logic
+028,Filling
+029,Size Change
+030,Complex
+031,Size Change
+032,Complex
+033,Filling
+034,Filling
+035,Complex
+036,Size Change
+037,Complex
+038,Size Change
+039,Size Change
+040,Logic
+041,Filling
+042,Logic
+043,Logic
+044,Complex
+045,Complex
+046,Size Change
+047,Filling
+048,Size Change
+049,Size Change
+050,Logic
+051,Complex
+052,Logic
+053,Complex
+054,Complex
+055,Filling
+056,Size Change
+057,Size Change
+058,Filling
+059,Complex
+060,Logic
+061,Filling
+062,Filling
+063,Filling
+064,Complex
+065,Size Change
+066,Filling
+067,Size Change
+068,Logic
+069,Logic
+070,Logic
+071,Logic
+072,Size Change
+073,Complex
+074,Logic
+075,Filling
+076,Complex
+077,Logic
+078,Complex
+079,Size Change
+080,Filling
+081,Logic
+082,Filling
+083,Tiling
+084,Filling
+085,Complex
+086,Filling
+087,Geometric
+088,Size Change
+089,Complex
+090,Logic
+091,Size Change
+092,Filling
+093,Logic
+094,Logic
+095,Filling
+096,Size Change
+097,Complex
+098,Complex
+099,Filling
+100,Size Change
+101,Filling
+102,Logic
+103,Size Change
+104,Tiling
+105,Filling
+106,Tiling
+107,Tiling
+108,Tiling
+109,Size Change
+110,Filling
+111,Size Change
+112,Filling
+113,Complex
+114,Tiling
+115,Size Change
+116,Size Change
+117,Filling
+118,Logic
+119,Logic
+120,Logic
+121,Size Change
+122,Complex
+123,Tiling
+124,Size Change
+125,Logic
+126,Logic
+127,Filling
+128,Complex
+129,Logic
+130,Size Change
+131,Logic
+132,Filling
+133,Filling
+134,Size Change
+135,Size Change
+136,Complex
+137,Filling
+138,Size Change
+139,Logic
+140,Geometric
+141,Filling
+142,Tiling
+143,Logic
+144,Size Change
+145,Filling
+146,Size Change
+147,Logic
+148,Logic
+149,Size Change
+150,Geometric
+151,Logic
+152,Tiling
+153,Size Change
+154,Complex
+155,Geometric
+156,Logic
+157,Value Mapping
+158,Complex
+159,Size Change
+160,Logic
+161,Logic
+162,Logic
+163,Logic
+164,Size Change
+165,Filling
+166,Filling
+167,Value Mapping
+168,Complex
+169,Logic
+170,Size Change
+171,Logic
+172,Size Change
+173,Filling
+174,Size Change
+175,Filling
+176,Logic
+177,Size Change
+178,Size Change
+179,Geometric
+180,Size Change
+181,Complex
+182,Complex
+183,Size Change
+184,Size Change
+185,Size Change
+186,Value Mapping
+187,Filling
+188,Size Change
+189,Size Change
+190,Complex
+191,Filling
+192,Logic
+193,Complex
+194,Tiling
+195,Size Change
+196,Logic
+197,Complex
+198,Filling
+199,Logic
+200,Filling
+201,Size Change
+202,Complex
+203,Complex
+204,Filling
+205,Size Change
+206,Logic
+207,Size Change
+208,Complex
+209,Size Change
+210,Size Change
+211,Tiling
+212,Complex
+213,Size Change
+214,Filling
+215,Filling
+216,Size Change
+217,Filling
+218,Size Change
+219,Filling
+220,Filling
+221,Tiling
+222,Logic
+223,Tiling
+224,Filling
+225,Filling
+226,Filling
+227,Size Change
+228,Complex
+229,Logic
+230,Logic
+231,Size Change
+232,Logic
+233,Size Change
+234,Complex
+235,Size Change
+236,Size Change
+237,Complex
+238,Size Change
+239,Size Change
+240,Filling
+241,Geometric
+242,Size Change
+243,Filling
+244,Size Change
+245,Complex
+246,Filling
+247,Size Change
+248,Complex
+249,Size Change
+250,Complex
+251,Logic
+252,Logic
+253,Size Change
+254,Logic
+255,Filling
+256,Filling
+257,Size Change
+258,Logic
+259,Size Change
+260,Logic
+261,Value Mapping
+262,Logic
+263,Size Change
+264,Size Change
+265,Filling
+266,Logic
+267,Logic
+268,Filling
+269,Tiling
+270,Complex
+271,Size Change
+272,Logic
+273,Logic
+274,Size Change
+275,Tiling
+276,Value Mapping
+277,Logic
+278,Logic
+279,Logic
+280,Filling
+281,Filling
+282,Filling
+283,Logic
+284,Filling
+285,Filling
+286,Filling
+287,Logic
+288,Complex
+289,Tiling
+290,Size Change
+291,Size Change
+292,Logic
+293,Complex
+294,Logic
+295,Size Change
+296,Size Change
+297,Filling
+298,Complex
+299,Logic
+300,Size Change
+301,Complex
+302,Filling
+303,Filling
+304,Tiling
+305,Filling
+306,Filling
+307,Tiling
+308,Size Change
+309,Value Mapping
+310,Size Change
+311,Size Change
+312,Logic
+313,Logic
+314,Complex
+315,Tiling
+316,Size Change
+317,Value Mapping
+318,Size Change
+319,Size Change
+320,Logic
+321,Size Change
+322,Complex
+323,Filling
+324,Complex
+325,Size Change
+326,Size Change
+327,Tiling
+328,Filling
+329,Logic
+330,Logic
+331,Filling
+332,Logic
+333,Complex
+334,Size Change
+335,Filling
+336,Filling
+337,Complex
+338,Value Mapping
+339,Size Change
+340,Logic
+341,Logic
+342,Logic
+343,Filling
+344,Logic
+345,Filling
+346,Size Change
+347,Size Change
+348,Filling
+349,Filling
+350,Filling
+351,Size Change
+352,Filling
+353,Complex
+354,Logic
+355,Size Change
+356,Complex
+357,Value Mapping
+358,Filling
+359,Logic
+360,Size Change
+361,Complex
+362,Logic
+363,Filling
+364,Logic
+365,Size Change
+366,Size Change
+367,Filling
+368,Logic
+369,Filling
+370,Complex
+371,Logic
+372,Size Change
+373,Complex
+374,Logic
+375,Complex
+376,Size Change
+377,Size Change
+378,Complex
+379,Filling
+380,Geometric
+381,Filling
+382,Filling
+383,Filling
+384,Size Change
+385,Filling
+386,Size Change
+387,Filling
+388,Tiling
+389,Value Mapping
+390,Complex
+391,Size Change
+392,Value Mapping
+393,Size Change
+394,Size Change
+395,Size Change
+396,Size Change
+397,Logic
+398,Tiling
+399,Size Change
+400,Size Change
