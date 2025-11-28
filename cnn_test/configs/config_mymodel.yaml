@@ -1,0 +1,19 @@
+Train:
+  batch_size: 32
+  learning_rate: 0.01
+  reg: 0.0005
+  epochs: 100
+  steps: [8, 12]
+  warmup: 0
+  momentum: 0.9
+  gamma: 0.1
+
+network:
+  model: MyModel # TwoLayerNet or VanillaCNN or MyModel or ResNet-32
+
+data:
+  train_file: "../datasets/small_20/tasks/task001.json"
+
+loss:
+  loss_type: CE_exact # CE or Focal or CE_exact
+  loss_alpha: 64

@@ -34,19 +34,23 @@ import torchvision.transforms as transforms
 
 from torch.utils.data import Dataset
 
+from TaskDataset import TaskDataset
+from losses.exact_match_loss import ExactMatchCELoss
 from models import TwoLayerNet, VanillaCNN, MyModel, resnet32
 from losses import FocalLoss, reweight
 
-class ARCWrapper(Dataset):
+class ARCWrapper(torch.utils.data.Dataset):
     def __init__(self, X, Y):
         self.X = X
-        self.Y = torch.argmax(Y.view(Y.size(0), -1), dim=1)
+        self.Y = torch.argmax(Y, dim=1)
 
     def __len__(self):
-        return self.X.size(0)
+        return self.X.shape[0]
 
     def __getitem__(self, idx):
         return self.X[idx], self.Y[idx]
+
+
 
 class AverageMeter(object):
     """Computes and stores the average and current value"""
@@ -84,56 +88,27 @@ class Solver(object):
         self.epochs = kwargs.pop("epochs", 10)
         self.warmup = kwargs.pop("warmup", 0)
         self.save_best = kwargs.pop("save_best", True)
+        self.train_file = kwargs.pop("train_file", "../datasets/small_20/tasks/task001.json")
+        self.beta = kwargs.pop("beta", 0.9999)
+        self.loss_alpha = kwargs.pop("loss_alpha", 2.0)
 
-        transform_train = transforms.Compose(
-            [
-                transforms.RandomCrop(32, padding=4),
-                transforms.RandomHorizontalFlip(),
-                transforms.ToTensor(),
-                transforms.Normalize(
-                    (0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)
-                ),
-            ]
-        )
-
-        if self.imbalance == "regular":
-            train_dataset = torchvision.datasets.CIFAR10(
-                root=os.path.join(self.path_prefix, "data", "cifar10"),
-                train=True,
-                download=True,
-                transform=transform_train,
-            )
-        else:
-            train_dataset = Imbalanced_CIFAR10(
-                root=os.path.join(self.path_prefix, "data", "cifar10"),
-                transform=transform_train,
-            )
-            cls_num_list = train_dataset.get_cls_num_list()
-            if self.loss_type == "Focal":
-                per_cls_weights = reweight(cls_num_list, beta=self.beta)
-                per_cls_weights = per_cls_weights.to(self.device)
-            else:
-                per_cls_weights = None
-
-        # Normalize the test set same as training set without augmentation
-        transform_test = transforms.Compose(
-            [
-                transforms.ToTensor(),
-                transforms.Normalize(
-                    (0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)
-                ),
-            ]
+        self.dataset = TaskDataset(
+            task_file=self.train_file,
+            use_arc_gen=True,
+            pad_size=32,
+            in_channels=10
         )
 
         self.train_loader = DataLoader(
-            train_dataset, batch_size=self.batch_size, shuffle=True
+            ARCWrapper(self.dataset.train_input, self.dataset.train_output),
+            batch_size=self.batch_size,
+            shuffle=True
         )
 
-        test_dataset = torchvision.datasets.CIFAR10(
-            root="./data", train=False, download=True, transform=transform_test
-        )
-        self.val_loader = torch.utils.data.DataLoader(
-            test_dataset, batch_size=100, shuffle=False, num_workers=2
+        self.val_loader = DataLoader(
+            ARCWrapper(self.dataset.test_input, self.dataset.test_output),
+            batch_size=self.batch_size,
+            shuffle=False
         )
 
         if self.model_type == "TwoLayerNet":
@@ -150,9 +125,13 @@ class Solver(object):
 
         if self.loss_type == "CE":
             self.criterion = nn.CrossEntropyLoss()
+        elif self.loss_type == "CE_exact":
+            self.criterion = ExactMatchCELoss(alpha=self.loss_alpha)
         else:
+            per_cls_weights = None
             self.criterion = FocalLoss(weight=per_cls_weights, gamma=self.gamma)
 
+        print(f"Using loss {self.loss_type}")
         self.criterion.to(self.device)
 
         self.optimizer = torch.optim.SGD(
@@ -165,7 +144,7 @@ class Solver(object):
         self._reset()
 
     def _reset(self):
-        self.best = 0.0
+        self.best = -0.1
         self.best_cm = None
         self.best_model = None
 
@@ -184,10 +163,7 @@ class Solver(object):
                 self.best_cm = cm
                 self.best_model = copy.deepcopy(self.model)
 
-        print("Best Prec @1 Acccuracy: {:.4f}".format(self.best))
-        per_cls_acc = self.best_cm.diag().detach().numpy().tolist()
-        for i, acc_i in enumerate(per_cls_acc):
-            print("Accuracy of Class {}: {:.4f}".format(i, acc_i))
+        print("Best Prec Acccuracy: {:.4f}".format(self.best))
 
         if self.save_best:
             basedir = pathlib.Path(__file__).parent.resolve()
@@ -200,6 +176,7 @@ class Solver(object):
         iter_time = AverageMeter()
         losses = AverageMeter()
         acc = AverageMeter()
+        acc2 = AverageMeter()
 
         self.model.train()
 
@@ -212,35 +189,39 @@ class Solver(object):
             out, loss = self._compute_loss_update_params(data, target)
 
             batch_acc = self._check_accuracy(out, target)
+            batch_acc2 = self._check_exact_accuracy(out, target)
 
             losses.update(loss.item(), out.shape[0])
             acc.update(batch_acc, out.shape[0])
+            acc2.update(batch_acc2, out.shape[0])
 
             iter_time.update(time.time() - start)
-            if idx % 10 == 0:
-                print(
-                    (
-                        "Epoch: [{0}][{1}/{2}]\t"
-                        "Time {iter_time.val:.3f} ({iter_time.avg:.3f})\t"
-                        "Loss {loss.val:.4f} ({loss.avg:.4f})\t"
-                        "Prec @1 {top1.val:.4f} ({top1.avg:.4f})\t"
-                    ).format(
-                        epoch,
-                        idx,
-                        len(self.train_loader),
-                        iter_time=iter_time,
-                        loss=losses,
-                        top1=acc,
+            if epoch % 10 == 0:
+                if idx % 1 == 0:
+                    print(
+                        (
+                            "Epoch: [{0}][{1}/{2}]\t"
+                            "Time {iter_time.val:.3f} ({iter_time.avg:.3f})\t"
+                            "Loss {loss.val:.4f} ({loss.avg:.4f})\t"
+                            "Pixel Prec {top1.val:.4f} ({top1.avg:.4f})\t"
+                            "Exact Prec {top2.val:.4f} ({top2.avg:.4f})\t"
+                        ).format(
+                            epoch,
+                            idx,
+                            len(self.train_loader),
+                            iter_time=iter_time,
+                            loss=losses,
+                            top1=acc,
+                            top2=acc2,
+                        )
                     )
-                )
 
     def _evaluate(self, epoch):
         iter_time = AverageMeter()
         losses = AverageMeter()
         acc = AverageMeter()
+        acc2 = AverageMeter()
 
-        num_class = 10
-        cm = torch.zeros(num_class, num_class)
         self.model.eval()
 
         # evaluation loop
@@ -253,49 +234,42 @@ class Solver(object):
             out, loss = self._compute_loss_update_params(data, target)
 
             batch_acc = self._check_accuracy(out, target)
+            batch_exact_acc = self._check_exact_accuracy(out, target)
 
-            # update confusion matrix
-            _, preds = torch.max(out, 1)
-            for t, p in zip(target.view(-1), preds.view(-1)):
-                cm[t.long(), p.long()] += 1
-
-            losses.update(loss.item(), out.shape[0])
-            acc.update(batch_acc, out.shape[0])
-
+            losses.update(loss.item(), data.size(0))
+            acc.update(batch_acc, data.size(0))
+            acc2.update(batch_exact_acc, data.size(0))
             iter_time.update(time.time() - start)
-            if idx % 10 == 0:
-                print(
-                    (
-                        "Epoch: [{0}][{1}/{2}]\t"
-                        "Time {iter_time.val:.3f} ({iter_time.avg:.3f})\t"
-                    ).format(
-                        epoch,
-                        idx,
-                        len(self.val_loader),
-                        iter_time=iter_time,
-                        loss=losses,
-                        top1=acc,
-                    )
-                )
-        cm = cm / cm.sum(1)
-        per_cls_acc = cm.diag().detach().numpy().tolist()
-        for i, acc_i in enumerate(per_cls_acc):
-            print("Accuracy of Class {}: {:.4f}".format(i, acc_i))
 
-        print("* Prec @1: {top1.avg:.4f}".format(top1=acc))
-        return acc.avg, cm
+            if epoch % 10 == 0:
+                if idx % 1 == 0:
+                    print(
+                        f"Epoch: [{epoch}][{idx}/{len(self.val_loader)}] "
+                        f"Time {iter_time.val:.3f} ({iter_time.avg:.3f}) "
+                        f"Loss {losses.val:.4f} ({losses.avg:.4f}) "
+                        f"Pixel Acc {acc.val:.4f} ({acc.avg:.4f}) "
+                        f"Exact Acc {acc2.val:.4f} ({acc2.avg:.4f})"
+                    )
+
+
+        if epoch % 10 == 0:
+            print("* Prec : {top1.avg:.4f}".format(top1=acc2))
+        # print(acc2.avg)
+        return acc2.avg, None
 
     def _check_accuracy(self, output, target):
         """Computes the precision@k for the specified values of k"""
-        batch_size = target.shape[0]
+        # Pixel acc
+        pred_labels = torch.argmax(output, dim=1)  # [B, H, W]
+        correct = (pred_labels == target).float().sum()
+        total = torch.numel(target)
+        return (correct / total).item()
 
-        _, pred = torch.max(output, dim=-1)
-
-        correct = pred.eq(target).sum() * 1.0
-
-        acc = correct / batch_size
-
-        return acc
+    def _check_exact_accuracy(self, output, target):
+        #Exact acc
+        pred = torch.argmax(output, dim=1)
+        matches = (pred == target).view(target.size(0), -1).all(dim=1)
+        return matches.float().mean().item()
 
     def _compute_loss_update_params(self, data, target):
         output = None
@@ -343,3 +317,13 @@ class Solver(object):
             lr = self.lr
         for param_group in self.optimizer.param_groups:
             param_group["lr"] = lr
+
+    def exact_match_loss(output, target, alpha=1.0):
+        #Pixel
+        ce_loss = nn.CrossEntropyLoss()(output, target)
+
+        pred = torch.argmax(output, dim=1)
+        exact_matches = (pred == target).view(target.size(0), -1).all(dim=1).float()
+        em_loss = (1 - exact_matches).mean()
+
+        return ce_loss + alpha * em_loss
