@@ -99,9 +99,9 @@ class MyModel(nn.Module):
         out2 = self.pool2(self.relu2(self.bn2(self.covn2(out1))))
         out3 = self.pool3(self.relu3(self.bn3(self.covn3(out2))))
 
-        up1 = self.up1(out3, output_size=(out2.size(2), out2.size(3)))
-        up2 = self.up2(up1, output_size=(out1.size(2), out1.size(3)))
-        outs = self.up3(up2, output_size=self.target_shape)
+        up1 = self.up1(out3)
+        up2 = self.up2(up1)
+        outs = self.up3(up2)
 
         #############################################################################
         #                              END OF YOUR CODE                             #

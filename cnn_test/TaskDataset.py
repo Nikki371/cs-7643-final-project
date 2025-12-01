@@ -51,22 +51,20 @@ class TaskDataset(Dataset):
         self.input_shapes = [(len(t['input']), len(t['input'][0])) for t in task]
         self.output_shapes = [(len(t['output']), len(t['output'][0])) for t in task]
 
-        if self.pad_size == 0:
-            max_in_h = 32
-            max_in_w = 32
-        else:
+        max_in_h = max(shape[0] for shape in self.input_shapes)
+        max_in_w = max(shape[1] for shape in self.input_shapes)
+        self.input_shape = (max_in_h, max_in_w)
+        if self.pad_size != 0:
             max_in_h, max_in_w = self.pad_size, self.pad_size
         input_padded = torch.zeros((N, max_in_h, max_in_w), dtype=torch.long)
 
-        if self.pad_size == 0:
-            max_out_h = max(shape[0] for shape in self.output_shapes)
-            max_out_w = max(shape[1] for shape in self.output_shapes)
-        else:
+        max_out_h = max(shape[0] for shape in self.output_shapes)
+        max_out_w = max(shape[1] for shape in self.output_shapes)
+        self.output_shape = (max_out_h, max_out_w)
+        if self.pad_size != 0:
             max_out_h, max_out_w = self.pad_size, self.pad_size
         output_padded = torch.zeros((N, max_out_h, max_out_w), dtype=torch.long)
 
-        self.input_shape = input_padded.shape
-        self.output_shape = output_padded.shape
 
         for i in range(N):
             x = torch.tensor(task[i]['input'], dtype=torch.long)
