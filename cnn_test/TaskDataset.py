@@ -19,6 +19,7 @@ class TaskDataset(Dataset):
 
         train_inputs, train_outputs = self._get_onehots(task["train"])
         test_inputs, test_outputs = self._get_onehots(task["test"])
+        self.orig_test_inputs, self.orig_test_outputs = test_inputs, test_outputs
 
         arc_gen = task["arc-gen"]
         if use_arc_gen and len(arc_gen) > 0:
@@ -47,18 +48,35 @@ class TaskDataset(Dataset):
     def _get_onehots(self, task):
         N = len(task)
 
-        input_padded = torch.zeros((N, self.pad_size, self.pad_size), dtype=torch.long)
-        output_padded = torch.zeros((N, self.pad_size, self.pad_size), dtype=torch.long)
+        self.input_shapes = [(len(t['input']), len(t['input'][0])) for t in task]
+        self.output_shapes = [(len(t['output']), len(t['output'][0])) for t in task]
+
+        if self.pad_size == 0:
+            max_in_h = 32
+            max_in_w = 32
+        else:
+            max_in_h, max_in_w = self.pad_size, self.pad_size
+        input_padded = torch.zeros((N, max_in_h, max_in_w), dtype=torch.long)
+
+        if self.pad_size == 0:
+            max_out_h = max(shape[0] for shape in self.output_shapes)
+            max_out_w = max(shape[1] for shape in self.output_shapes)
+        else:
+            max_out_h, max_out_w = self.pad_size, self.pad_size
+        output_padded = torch.zeros((N, max_out_h, max_out_w), dtype=torch.long)
+
+        self.input_shape = input_padded.shape
+        self.output_shape = output_padded.shape
 
         for i in range(N):
             x = torch.tensor(task[i]['input'], dtype=torch.long)
             y = torch.tensor(task[i]['output'], dtype=torch.long)
 
-            H, W = x.shape
-            input_padded[i, :H, :W] = x
+            Hx, Wx = x.shape
+            input_padded[i, :min(Hx, max_in_h), :min(Wx, max_in_w)] = x[:max_in_h, :max_in_w]
 
-            H, W = y.shape
-            output_padded[i, :H, :W] = y
+            Hy, Wy = y.shape
+            output_padded[i, :min(Hy, max_out_h), :min(Wy, max_out_w)] = y[:max_out_h, :max_out_w]
 
         input_onehot = F.one_hot(input_padded, num_classes=self.in_channels).permute(0, 3, 1, 2).float()
         output_onehot = F.one_hot(output_padded, num_classes=self.in_channels).permute(0, 3, 1, 2).float()

@@ -19,6 +19,7 @@ prohibited and subject to being investigated as a GT honor code violation.
 
 -----do not edit anything above this line---
 """
+import math
 
 import torch
 import torch.nn as nn
@@ -33,9 +34,11 @@ def hello_do_you_copy():
 
 
 class MyModel(nn.Module):
-    def __init__(self, in_channels=10, pad_size=32):
+    def __init__(self, in_channels=10, input_shape=(32,32), target_shape=(32,32)):
         super().__init__()
-        self.pad_size = pad_size
+        self.input_shape = input_shape
+        self.target_shape = target_shape
+        print(input_shape)
 
         # from a2
         # Receptive layers from large to small
@@ -91,24 +94,14 @@ class MyModel(nn.Module):
         #############################################################################
         # TODO: Implement forward pass of the network                               #
         #############################################################################
-        outs = self.covn1(x)
-        outs = self.bn1(outs)
-        outs = self.relu1(outs)
-        outs = self.pool1(outs)
 
-        outs = self.covn2(outs)
-        outs = self.bn2(outs)
-        outs = self.relu2(outs)
-        outs = self.pool2(outs)
+        out1 = self.pool1(self.relu1(self.bn1(self.covn1(x))))
+        out2 = self.pool2(self.relu2(self.bn2(self.covn2(out1))))
+        out3 = self.pool3(self.relu3(self.bn3(self.covn3(out2))))
 
-        outs = self.covn3(outs)
-        outs = self.bn3(outs)
-        outs = self.relu3(outs)
-        outs = self.pool3(outs)
-
-        outs = self.up1(outs)
-        outs = self.up2(outs)
-        outs = self.up3(outs)
+        up1 = self.up1(out3, output_size=(out2.size(2), out2.size(3)))
+        up2 = self.up2(up1, output_size=(out1.size(2), out1.size(3)))
+        outs = self.up3(up2, output_size=self.target_shape)
 
         #############################################################################
         #                              END OF YOUR CODE                             #

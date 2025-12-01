@@ -89,13 +89,14 @@ class Solver(object):
         self.warmup = kwargs.pop("warmup", 0)
         self.save_best = kwargs.pop("save_best", True)
         self.train_file = kwargs.pop("train_file", "../datasets/small_20/tasks/task001.json")
+        self.pad_size = kwargs.pop("pad_size", 32)
         self.beta = kwargs.pop("beta", 0.9999)
         self.loss_alpha = kwargs.pop("loss_alpha", 2.0)
 
         self.dataset = TaskDataset(
             task_file=self.train_file,
             use_arc_gen=True,
-            pad_size=32,
+            pad_size=self.pad_size,
             in_channels=10
         )
 
@@ -116,7 +117,9 @@ class Solver(object):
         elif self.model_type == "VanillaCNN":
             self.model = VanillaCNN()
         elif self.model_type == "MyModel":
-            self.model = MyModel()
+            self.model = MyModel(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "ResNet-32":
             self.model = resnet32()
 
@@ -141,6 +144,14 @@ class Solver(object):
             weight_decay=self.reg,
         )
 
+        self.history = {
+            "train_loss": [],
+            "train_pixel_acc": [],
+            "train_exact_acc": [],
+            "val_pixel_acc": [],
+            "val_exact_acc": [],
+        }
+
         self._reset()
 
     def _reset(self):
@@ -153,14 +164,19 @@ class Solver(object):
             self._adjust_learning_rate(epoch)
 
             # train loop
-            self._train_step(epoch)
+            train_loss, train_pix, train_exact = self._train_step(epoch)
 
             # validation loop
-            acc, cm = self._evaluate(epoch)
+            val_pix, val_exact = self._evaluate(epoch)
 
-            if acc > self.best:
-                self.best = acc
-                self.best_cm = cm
+            self.history["train_loss"].append(train_loss)
+            self.history["train_pixel_acc"].append(train_pix)
+            self.history["train_exact_acc"].append(train_exact)
+            self.history["val_pixel_acc"].append(val_pix)
+            self.history["val_exact_acc"].append(val_exact)
+
+            if val_pix > self.best:
+                self.best = val_pix
                 self.best_model = copy.deepcopy(self.model)
 
         print("Best Prec Acccuracy: {:.4f}".format(self.best))
@@ -215,6 +231,7 @@ class Solver(object):
                             top2=acc2,
                         )
                     )
+        return losses.avg, acc.avg, acc2.avg
 
     def _evaluate(self, epoch):
         iter_time = AverageMeter()
@@ -253,9 +270,9 @@ class Solver(object):
 
 
         if epoch % 10 == 0:
-            print("* Prec : {top1.avg:.4f}".format(top1=acc2))
+            print("* Prec : {top1.avg:.4f}".format(top1=acc))
         # print(acc2.avg)
-        return acc2.avg, None
+        return acc.avg, acc2.avg
 
     def _check_accuracy(self, output, target):
         """Computes the precision@k for the specified values of k"""
@@ -327,3 +344,16 @@ class Solver(object):
         em_loss = (1 - exact_matches).mean()
 
         return ce_loss + alpha * em_loss
+
+    def run_test(self):
+        self.model.eval()
+        predictions = []
+        with torch.no_grad():
+            for i in range(len(self.dataset.test_input)):
+                x = self.dataset.test_output[i].unsqueeze(0).to(self.device)
+                y = self.model(x)
+                # print(f"y={y}")
+                m = torch.argmax(y, dim=1).squeeze(0)
+                # print(f"max={m}")
+                predictions.append(m)
+        return predictions

@@ -28,7 +28,7 @@ def open_image(image_path: str):
         else:  # Linux
             subprocess.run(['xdg-open', image_path], check=True)
     except Exception as e:
-        print(f"   ⚠️  Could not auto-open image: {e}")
+        print(f"    Could not auto-open image: {e}")
 
 def visualize_task(task_number: str):
     """
@@ -50,7 +50,7 @@ def visualize_task(task_number: str):
     task_file = data_dir / f"task{task_number}.json"
     
     if not task_file.exists():
-        print(f"❌ Error: Task file not found: {task_file}")
+        print(f"Error: Task file not found: {task_file}")
         return False
     
     with open(task_file, 'r') as f:
@@ -72,7 +72,7 @@ def visualize_task(task_number: str):
     # Limit to max 5 examples if dataset is large
     max_examples = 5
     if len(train_pairs) > max_examples:
-        print(f"⚠️  Dataset large, showing first {max_examples} examples only")
+        print(f"  Dataset large, showing first {max_examples} examples only")
         train_pairs = train_pairs[:max_examples]
     
     # Create visualization filename
@@ -85,7 +85,7 @@ def visualize_task(task_number: str):
                                   save_path=str(save_path))
     
     # Open the image
-    print(f"🖼️  Opening image...")
+    print(f"  Opening image...")
     open_image(str(save_path))
     
     return True

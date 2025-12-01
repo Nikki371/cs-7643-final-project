@@ -1,0 +1,219 @@
+import os
+
+import pandas as pd
+
+from TaskDataset import TaskDataset
+import torch
+import yaml
+from solver import Solver
+import matplotlib.pyplot as plt
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+device = 'cpu'
+
+ARC_COLORS = {
+    0: (0, 0, 0),
+    1: (0, 0, 255),
+    2: (0, 255, 0),
+    3: (255, 0, 0),
+    4: (255, 255, 0),
+    5: (255, 165, 0),
+    6: (128, 0, 128),
+    7: (255, 0, 255),
+    8: (0, 255, 255),
+    9: (255, 255, 255),
+}
+
+def main():
+    # task = TaskDataset("../datasets/small_20/tasks/task001.json")
+    device = 'mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
+    print("Using device = " + device)
+    if device == 'cpu':
+        print("WARNING: Using CPU will cause slower train times")
+    configs = ["config_mymodel_task1"]
+    for config in configs:
+        print(f"Running {config}")
+        run_for_config(config)
+
+def plot_arc_learning_curves(history, save_dir=None, dpi=200, skip_epochs=15):
+    epochs = range(1, len(history["train_loss"]) + 1)
+
+    plt.figure(figsize=(7,5), dpi=dpi)
+    plt.plot(epochs, history["train_pixel_acc"], label="Train Pixel Acc")
+    plt.plot(epochs, history["val_pixel_acc"],   label="Test Pixel Acc")
+    plt.xlabel("Epoch")
+    plt.ylabel("Pixel Accuracy")
+    plt.title("Pixel Accuracy per Epoch")
+    plt.grid(True)
+    plt.legend()
+    # plt.yscale('symlog', linthresh=0.01)
+
+    if save_dir:
+        plt.savefig(f"{save_dir}/pixel_accuracy.png")
+    else:
+        plt.show()
+    plt.close()
+
+
+    plt.figure(figsize=(7,5), dpi=dpi)
+    plt.plot(epochs, history["train_exact_acc"], label="Train Exact Acc")
+    plt.plot(epochs, history["val_exact_acc"],   label="Test Exact Acc")
+    plt.xlabel("Epoch")
+    plt.ylabel("Exact Accuracy")
+    plt.title("Exact Accuracy per Epoch")
+    plt.grid(True)
+    plt.legend()
+    # plt.yscale('symlog', linthresh=0.01)
+
+    if save_dir:
+        plt.savefig(f"{save_dir}/exact_accuracy.png")
+    else:
+        plt.show()
+    plt.close()
+
+    plt.figure(figsize=(7,5), dpi=dpi)
+    plt.plot(epochs, history["train_loss"], label="Train Loss")
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.title("Training Loss per Epoch")
+    plt.grid(True)
+    plt.legend()
+
+    if save_dir:
+        plt.savefig(f"{save_dir}/loss.png")
+    else:
+        plt.show()
+    plt.close()
+
+    if save_dir:
+        df = pd.DataFrame(history)
+        df.index += 1
+        df.to_csv(os.path.join(save_dir, "training_history.csv"), index_label="Epoch")
+
+
+
+    epochs = range(skip_epochs + 1, len(history["train_loss"]) + 1)
+    train_pixel = history["train_pixel_acc"][skip_epochs:]
+    val_pixel = history["val_pixel_acc"][skip_epochs:]
+    train_exact = history["train_exact_acc"][skip_epochs:]
+    val_exact = history["val_exact_acc"][skip_epochs:]
+
+    plt.figure(figsize=(7, 5), dpi=dpi)
+    plt.plot(epochs, train_pixel, label="Train Pixel Acc")
+    plt.plot(epochs, val_pixel, label="Test Pixel Acc")
+    plt.xlabel("Epoch")
+    plt.ylabel("Pixel Accuracy")
+    plt.title(f"Pixel Accuracy per Epoch (after first {skip_epochs} epochs)")
+    plt.grid(True)
+    plt.legend()
+    if save_dir:
+        plt.savefig(f"{save_dir}/pixel_accuracy_zoom.png")
+    else:
+        plt.show()
+    plt.close()
+
+    plt.figure(figsize=(7, 5), dpi=dpi)
+    plt.plot(epochs, train_exact, label="Train Exact Acc")
+    plt.plot(epochs, val_exact, label="Test Exact Acc")
+    plt.xlabel("Epoch")
+    plt.ylabel("Exact Accuracy")
+    plt.title(f"Exact Accuracy per Epoch (after first {skip_epochs} epochs)")
+    plt.grid(True)
+    plt.legend()
+    if save_dir:
+        plt.savefig(f"{save_dir}/exact_accuracy_zoom.png")
+    else:
+        plt.show()
+    plt.close()
+
+def grid_to_image(grid, scale=20):
+    H, W = grid.shape
+    img = np.zeros((H, W, 3), dtype=np.uint8)
+
+    for c in range(10):
+        img[grid == c] = ARC_COLORS[c]
+
+    img = Image.fromarray(img, "RGB")
+    img = img.resize((W * scale, H * scale), Image.NEAREST)
+    return img
+
+def add_title(img, title, height=30):
+    W = img.width
+    title_bar = Image.new("RGB", (W, height), (255, 255, 255))
+    draw = ImageDraw.Draw(title_bar)
+    draw.text((10, 5), title, fill=(0, 0, 0))
+    combined = Image.new("RGB", (W, img.height + height), (255, 255, 255))
+    combined.paste(title_bar, (0, 0))
+    combined.paste(img, (0, height))
+    return combined
+
+def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
+    os.makedirs(folder, exist_ok=True)
+
+    inp_grid = dataset.test_input[i].argmax(0).cpu().numpy()
+    out_grid = dataset.test_output[i].argmax(0).cpu().numpy()
+    pred_grid = preds[i].cpu().numpy()
+    inp_img = grid_to_image(inp_grid)
+    out_img = grid_to_image(out_grid)
+    pred_img = grid_to_image(pred_grid)
+
+    inp_img = add_title(inp_img, "INPUT")
+    out_img = add_title(out_img, "TRUE OUTPUT")
+    pred_img = add_title(pred_img, "PREDICTION")
+
+    border = 5
+    border_img = Image.new("RGB", (border, inp_img.height), (255, 255, 255))
+
+    W = inp_img.width + out_img.width + pred_img.width + 2 * border
+    H = inp_img.height
+
+    combined = Image.new("RGB", (W, H), (0, 0, 0))
+
+    x = 0
+    combined.paste(inp_img, (x, 0))
+    x += inp_img.width
+    combined.paste(border_img, (x, 0))
+    x += border
+    combined.paste(out_img, (x, 0))
+    x += out_img.width
+    combined.paste(border_img, (x, 0))
+    x += border
+    combined.paste(pred_img, (x, 0))
+
+    # Save
+    combined.save(f"{folder}/test_{i}.png")
+    # print(f"Saved: {folder}/test_{i}.png")
+
+def run_for_config(config_file1):
+    config_file = "configs/" + config_file1 + ".yaml"
+
+    print("Training a model using configuration file " + config_file)
+
+    with open(config_file, "r") as read_file:
+      config = yaml.safe_load(read_file)
+
+    kwargs = {}
+    for key in config:
+      for k, v in config[key].items():
+        if k != 'description':
+          kwargs[k] = v
+
+    kwargs['device'] = device
+    kwargs['path_prefix'] = ""
+
+    print(kwargs)
+
+    solver = Solver(**kwargs)
+    solver.train()
+    folder = f"outputs/{config_file1}"
+    os.makedirs(folder, exist_ok=True)
+
+    plot_arc_learning_curves(solver.history, folder)
+
+    predictions = solver.run_test()
+    for i in range(len(predictions)):
+        save_example(solver.dataset, predictions, config_file, i, folder)
+
+if __name__ == "__main__":
+    main()

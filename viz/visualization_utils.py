@@ -1,10 +1,3 @@
-"""
-ARC-AGI Visualization Utilities
-================================
-Comprehensive visualization functions for the ARC-AGI fine-tuning project.
-Covers task visualization, deep learning metrics, and statistical analysis.
-"""
-
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')  # Use non-interactive backend
@@ -26,15 +19,7 @@ plt.rcParams['ytick.labelsize'] = 9
 plt.rcParams['legend.fontsize'] = 9
 sns.set_style("whitegrid")
 
-
-# ============================================================================
-# SECTION 1: ARC-AGI Task Visualization
-# ============================================================================
-
 class ARCTaskVisualizer:
-    """Visualize ARC-AGI tasks with multiple display options."""
-    
-    # Standard ARC color palette (10 colors: 0-9)
     ARC_COLORS = ['#000000', '#0074D9', '#FF4136', '#2ECC40', '#FFDC00',
                   '#AAAAAA', '#F012BE', '#FF851B', '#7FDBFF', '#870C25']
     
@@ -65,7 +50,7 @@ class ARCTaskVisualizer:
         
         if save_path:
             plt.savefig(save_path, bbox_inches='tight', dpi=300)
-            print(f"   ✅ Saved to: {save_path}")
+            print(f"   Saved to: {save_path}")
         
         plt.close(fig)  # Close figure to free memory
     
@@ -94,7 +79,7 @@ class ARCTaskVisualizer:
         
         if save_path:
             plt.savefig(save_path, bbox_inches='tight', dpi=300)
-            print(f"   ✅ Saved to: {save_path}")
+            print(f"   Saved to: {save_path}")
         
         plt.close(fig)  # Close figure to free memory
     
@@ -113,11 +98,6 @@ class ARCTaskVisualizer:
                 transform=ax.transAxes, fontsize=8, 
                 verticalalignment='top', bbox=dict(boxstyle='round', 
                 facecolor='white', alpha=0.8))
-
-
-# ============================================================================
-# SECTION 2: Task Categorization Visualization
-# ============================================================================
 
 def plot_category_distribution(category_counts: Dict[str, int], 
                                save_path: Optional[str] = None):
@@ -188,11 +168,6 @@ def plot_category_difficulty_heatmap(category_data: Dict[str, Dict[str, float]],
         plt.savefig(save_path, bbox_inches='tight', dpi=300)
     
     plt.show()
-
-
-# ============================================================================
-# SECTION 3: Deep Learning Metrics Visualization
-# ============================================================================
 
 def plot_learning_curves(train_losses: List[float], val_losses: List[float],
                          train_accs: Optional[List[float]] = None,
@@ -411,11 +386,6 @@ def plot_scaling_laws(data_sizes: List[int], errors: List[float],
     
     plt.show()
 
-
-# ============================================================================
-# SECTION 4: Statistical Analysis Visualization
-# ============================================================================
-
 def plot_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray,
                          labels: Optional[List[str]] = None,
                          title: str = "Confusion Matrix",
@@ -512,10 +482,6 @@ def plot_results_comparison(baseline_scores: Dict[str, float],
     plt.show()
 
 
-# ============================================================================
-# DEMO / EXAMPLES
-# ============================================================================
-
 def run_demo():
     """Run demonstration of all visualization functions."""
     
@@ -573,7 +539,7 @@ def run_demo():
     plot_results_comparison(baseline, improved)
     
     print("\n" + "=" * 70)
-    print("✅ Demo Complete! All visualization functions working.")
+    print("Demo Complete! All visualization functions working.")
     print("=" * 70)
 
 
