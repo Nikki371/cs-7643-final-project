@@ -31,7 +31,8 @@ def main():
     print("Using device = " + device)
     if device == 'cpu':
         print("WARNING: Using CPU will cause slower train times")
-    configs = ["config_mymodel_task1"]
+    configs = ["config_mymodel_task1", "config_fullconv_task1"]
+    configs = ["config_fullconv_task1"]
     for config in configs:
         print(f"Running {config}")
         run_for_config(config)
