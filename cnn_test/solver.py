@@ -206,7 +206,8 @@ class Solver(object):
             data = data.to(self.device)
             target = target.to(self.device)
 
-            out, loss = self._compute_loss_update_params(data, target)
+            debug = (epoch == 99 and idx == -1)
+            out, loss = self._compute_loss_update_params(data, target, debug=debug)
 
             batch_acc = self._check_accuracy(out, target)
             batch_acc2 = self._check_exact_accuracy(out, target)
@@ -292,7 +293,7 @@ class Solver(object):
         matches = (pred == target).view(target.size(0), -1).all(dim=1)
         return matches.float().mean().item()
 
-    def _compute_loss_update_params(self, data, target):
+    def _compute_loss_update_params(self, data, target, debug = False):
         output = None
         loss = None
         if self.model.training:
@@ -304,6 +305,10 @@ class Solver(object):
             #############################################################################
 
             output = self.model(data)
+            if debug:
+                torch.set_printoptions(threshold=torch.inf)
+                print(f"\toutput={output[0]}\n\n\ttarget={target[0]}")
+                print(f"{output.shape} vs {target.shape}")
             loss = self.criterion(output, target)
             self.optimizer.zero_grad()
             loss.backward()
@@ -353,8 +358,15 @@ class Solver(object):
         self.model.eval()
         predictions = []
         with torch.no_grad():
-            for i in range(len(self.dataset.test_input)):
-                x = self.dataset.test_output[i].unsqueeze(0).to(self.device)
+            # for i in range(len(self.dataset.orig_test_inputs)):
+            #     x = self.dataset.orig_test_inputs[i].unsqueeze(0).to(self.device)
+            #     y = self.model(x)
+            #     # print(f"y={y}")
+            #     m = torch.argmax(y, dim=1).squeeze(0)
+            #     # print(f"max={m}")
+            #     predictions.append(m)
+            for i in range(len(self.dataset.orig_train_inputs)):
+                x = self.dataset.orig_train_inputs[i].unsqueeze(0).to(self.device)
                 y = self.model(x)
                 # print(f"y={y}")
                 m = torch.argmax(y, dim=1).squeeze(0)

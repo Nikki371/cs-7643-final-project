@@ -152,8 +152,8 @@ def add_title(img, title, height=30):
 def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
     os.makedirs(folder, exist_ok=True)
 
-    inp_grid = dataset.test_input[i].argmax(0).cpu().numpy()
-    out_grid = dataset.test_output[i].argmax(0).cpu().numpy()
+    inp_grid = dataset.orig_train_inputs[i].argmax(0).cpu().numpy()
+    out_grid = dataset.orig_train_outputs[i].argmax(0).cpu().numpy()
     pred_grid = preds[i].cpu().numpy()
     inp_img = grid_to_image(inp_grid)
     out_img = grid_to_image(out_grid)
@@ -164,10 +164,10 @@ def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
     pred_img = add_title(pred_img, "PREDICTION")
 
     border = 5
-    border_img = Image.new("RGB", (border, inp_img.height), (255, 255, 255))
 
     W = inp_img.width + out_img.width + pred_img.width + 2 * border
-    H = inp_img.height
+    H = max(inp_img.height, out_img.height)
+    border_img = Image.new("RGB", (border, H), (255, 255, 255))
 
     combined = Image.new("RGB", (W, H), (0, 0, 0))
 
@@ -185,6 +185,64 @@ def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
     # Save
     combined.save(f"{folder}/test_{i}.png")
     # print(f"Saved: {folder}/test_{i}.png")
+
+def save_examples_grid(dataset, preds, config_file, folder="outputs/", scale=20):
+    os.makedirs(folder, exist_ok=True)
+
+    example_imgs = []
+
+    for i in range(len(preds)):
+        inp_grid = dataset.orig_train_inputs[i].argmax(0).cpu().numpy()
+        out_grid = dataset.orig_train_outputs[i].argmax(0).cpu().numpy()
+        pred_grid = preds[i].cpu().numpy()
+
+        inp_img = add_title(grid_to_image(inp_grid, scale), "INPUT")
+        out_img = add_title(grid_to_image(out_grid, scale), "TRUE OUTPUT")
+        pred_img = add_title(grid_to_image(pred_grid, scale), "PREDICTION")
+
+        H = max(inp_img.height, out_img.height, pred_img.height)
+        if inp_img.height < H:
+            tmp = Image.new("RGB", (inp_img.width, H), (255, 255, 255))
+            tmp.paste(inp_img, (0, 0))
+            inp_img = tmp
+        if out_img.height < H:
+            tmp = Image.new("RGB", (out_img.width, H), (255, 255, 255))
+            tmp.paste(out_img, (0, 0))
+            out_img = tmp
+        if pred_img.height < H:
+            tmp = Image.new("RGB", (pred_img.width, H), (255, 255, 255))
+            tmp.paste(pred_img, (0, 0))
+            pred_img = tmp
+
+        border = 5
+        W = inp_img.width + out_img.width + pred_img.width + 2 * border
+        row = Image.new("RGB", (W, H), (0, 0, 0))
+
+        x = 0
+        row.paste(inp_img, (x, 0))
+        x += inp_img.width
+        border_img = Image.new("RGB", (border, H), (255, 255, 255))
+        row.paste(border_img, (x, 0))
+        x += border
+        row.paste(out_img, (x, 0))
+        x += out_img.width
+        row.paste(border_img, (x, 0))
+        x += border
+        row.paste(pred_img, (x, 0))
+
+        example_imgs.append(row)
+
+    total_height = sum(img.height for img in example_imgs)
+    total_width = max(img.width for img in example_imgs)
+    combined = Image.new("RGB", (total_width, total_height + 5*(len(example_imgs)-1)), (0, 0, 0))
+
+    y = 0
+    for row in example_imgs:
+        combined.paste(row, (0, y))
+        y += row.height + 5
+
+    combined.save(f"{folder}/all_examples.png")
+    # print(f"Saved combined image: {folder}/all_examples.png")
 
 def run_for_config(config_file1):
     config_file = "configs/" + config_file1 + ".yaml"
@@ -215,6 +273,8 @@ def run_for_config(config_file1):
     predictions = solver.run_test()
     for i in range(len(predictions)):
         save_example(solver.dataset, predictions, config_file, i, folder)
+
+    save_examples_grid(solver.dataset, predictions, config_file, folder=folder)
 
 if __name__ == "__main__":
     main()

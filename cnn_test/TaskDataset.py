@@ -20,6 +20,7 @@ class TaskDataset(Dataset):
         train_inputs, train_outputs = self._get_onehots(task["train"])
         test_inputs, test_outputs = self._get_onehots(task["test"])
         self.orig_test_inputs, self.orig_test_outputs = test_inputs, test_outputs
+        self.orig_train_inputs, self.orig_train_outputs = train_inputs, train_outputs
 
         arc_gen = task["arc-gen"]
         if use_arc_gen and len(arc_gen) > 0:

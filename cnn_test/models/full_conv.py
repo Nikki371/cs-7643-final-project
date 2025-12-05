@@ -34,7 +34,7 @@ def hello_do_you_copy():
 
 
 class FullConv(nn.Module):
-    def __init__(self, in_channels=10, hidden_channels=[32, 64, 128], input_shape=(32,32), target_shape=(32,32)):
+    def __init__(self, in_channels=10, hidden_channels=[32, 64, 128, 256], input_shape=(32,32), target_shape=(32,32)):
         super().__init__()
         self.input_shape = input_shape
         self.target_shape = target_shape
@@ -60,12 +60,17 @@ class FullConv(nn.Module):
         # TODO: Implement forward pass of the network                               #
         #############################################################################
 
+        # print("63:", x.shape)
         x = self.encoder(x)
+        # print("65:", x.shape)
         x = self.bottleneck(x)
+        # print("67:", x.shape)
         x = self.decoder(x)
+        # print("69:", x.shape)
 
         if x.size(2) != self.target_shape[0] or x.size(3) != self.target_shape[1]:
             x = nn.functional.interpolate(x, size=self.target_shape, mode='nearest')
+        # print("73:", x.shape)
 
         #############################################################################
         #                              END OF YOUR CODE                             #

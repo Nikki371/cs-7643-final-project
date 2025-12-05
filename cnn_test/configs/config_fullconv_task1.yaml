@@ -1,8 +1,8 @@
 Train:
   batch_size: 32
-  learning_rate: 0.001
+  learning_rate: 0.05
   reg: 0.0005
-  epochs: 100
+  epochs: 1000
   steps: [8, 12]
   warmup: 0
   momentum: 0.9
@@ -13,7 +13,7 @@ network:
 
 data:
   train_file: "../datasets/small_20/tasks/task001.json"
-  pad_size: 32
+  pad_size: 0
 
 loss:
   loss_type: CE # CE or Focal or CE_exact
