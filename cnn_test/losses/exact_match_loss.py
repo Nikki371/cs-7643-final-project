@@ -18,6 +18,8 @@ class ExactMatchCELoss(nn.Module):
         pred = torch.argmax(input, dim=1)
         exact_matches = (pred == target).view(target.size(0), -1).all(dim=1).float()
         em_loss = (1.0 - exact_matches).mean()
+        # if em_loss != 1.0:
+        #     print(em_loss)
         # print(f"ce_loss={ce_loss} em_loss={em_loss}")
 
         #Diff softmax

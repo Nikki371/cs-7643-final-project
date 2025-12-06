@@ -17,8 +17,11 @@ class TaskDataset(Dataset):
         with open(task_file, "r") as f:
             task = json.load(f)
 
-        train_inputs, train_outputs = self._get_onehots(task["train"])
-        test_inputs, test_outputs = self._get_onehots(task["test"])
+        trains = task["train"]
+        tests = task["test"]
+
+        train_inputs, train_outputs = self._get_onehots(trains)
+        test_inputs, test_outputs = self._get_onehots(tests)
         self.orig_test_inputs, self.orig_test_outputs = test_inputs, test_outputs
         self.orig_train_inputs, self.orig_train_outputs = train_inputs, train_outputs
 

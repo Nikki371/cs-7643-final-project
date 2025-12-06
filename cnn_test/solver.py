@@ -36,7 +36,7 @@ from torch.utils.data import Dataset
 
 from TaskDataset import TaskDataset
 from losses.exact_match_loss import ExactMatchCELoss
-from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv
+from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv, UNet
 from losses import FocalLoss, reweight
 
 class ARCWrapper(torch.utils.data.Dataset):
@@ -112,6 +112,13 @@ class Solver(object):
             shuffle=False
         )
 
+        # single_X = self.dataset.train_input[:1]
+        # single_Y = self.dataset.train_output[:1]
+        #
+        # self.train_loader = DataLoader(ARCWrapper(single_X, single_Y), batch_size=1, shuffle=True)
+        #
+        # self.val_loader = DataLoader(ARCWrapper(single_X, single_Y), batch_size=1, shuffle=True)
+
         if self.model_type == "TwoLayerNet":
             self.model = TwoLayerNet(3072, 256, 10)
         elif self.model_type == "VanillaCNN":
@@ -122,6 +129,18 @@ class Solver(object):
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "FullConv":
             self.model = FullConv(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
+        elif self.model_type == "UNet":
+            self.model = UNet(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
+        elif self.model_type == "Transformer":
+            self.model = UNet(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
+        elif self.model_type == "Attention":
+            self.model = UNet(in_channels=10,
                 input_shape=self.dataset.input_shape[-2:],
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "ResNet-32":
@@ -201,6 +220,7 @@ class Solver(object):
         self.model.train()
 
         for idx, (data, target) in enumerate(self.train_loader):
+            # print(f"epoch={epoch} idx={idx}")
             start = time.time()
 
             data = data.to(self.device)
@@ -285,7 +305,7 @@ class Solver(object):
         pred_labels = torch.argmax(output, dim=1)  # [B, H, W]
         correct = (pred_labels == target).float().sum()
         total = torch.numel(target)
-        return (correct / total).item()
+        return (correct / (total + 1e-12)).item()
 
     def _check_exact_accuracy(self, output, target):
         #Exact acc
@@ -357,6 +377,7 @@ class Solver(object):
     def run_test(self):
         self.model.eval()
         predictions = []
+        predictions_raw = []
         with torch.no_grad():
             # for i in range(len(self.dataset.orig_test_inputs)):
             #     x = self.dataset.orig_test_inputs[i].unsqueeze(0).to(self.device)
@@ -372,4 +393,5 @@ class Solver(object):
                 m = torch.argmax(y, dim=1).squeeze(0)
                 # print(f"max={m}")
                 predictions.append(m)
-        return predictions
+                predictions_raw.append(y)
+        return predictions, predictions_raw

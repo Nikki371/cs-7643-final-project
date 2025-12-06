@@ -31,8 +31,8 @@ def main():
     print("Using device = " + device)
     if device == 'cpu':
         print("WARNING: Using CPU will cause slower train times")
-    configs = ["config_mymodel_task1", "config_fullconv_task1"]
-    configs = ["config_fullconv_task1"]
+    configs = ["config_mymodel_task1", "config_fullconv_task1", "config_unet_task1", "config_transformer_task1", "config_attention_task1"]
+    configs = ["config_transformer_task1"]
     for config in configs:
         print(f"Running {config}")
         run_for_config(config)
@@ -270,8 +270,12 @@ def run_for_config(config_file1):
 
     plot_arc_learning_curves(solver.history, folder)
 
-    predictions = solver.run_test()
+    predictions, predictions_raw = solver.run_test()
     for i in range(len(predictions)):
+        # if i == 0:
+            # print(f"\tinput={solver.dataset.orig_train_inputs[i]}")
+            # print(f"\tpredictions={predictions[i]}\n\tactual={solver.dataset.orig_train_outputs[i].argmax(0)}\n\n")
+            # print(f"\traw predictions={predictions_raw[i]}\n\traw actual={solver.dataset.orig_train_outputs[i]}\n\n")
         save_example(solver.dataset, predictions, config_file, i, folder)
 
     save_examples_grid(solver.dataset, predictions, config_file, folder=folder)

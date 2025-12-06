@@ -1,8 +1,8 @@
 Train:
   batch_size: 32
-  learning_rate: 0.05
+  learning_rate: 0.025
   reg: 0.0005
-  epochs: 1000
+  epochs: 2000
   steps: [8, 12]
   warmup: 0
   momentum: 0.9
