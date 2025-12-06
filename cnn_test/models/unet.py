@@ -19,6 +19,7 @@ class CoordConv2d(nn.Module):
 
 class UNet(nn.Module):
     def __init__(self, in_channels=10, hidden_channels=[32,64,128], input_shape=(9,9), target_shape=(9,9)):
+        print("UNet")
         super().__init__()
         self.target_shape = target_shape
         self.enc1 = CoordConv2d(in_channels, hidden_channels[0])

@@ -10,6 +10,7 @@ Train:
 
 network:
   model: UNet
+  hidden_channels: [32, 64, 128]
 
 data:
   train_file: "../datasets/small_20/tasks/task001.json"

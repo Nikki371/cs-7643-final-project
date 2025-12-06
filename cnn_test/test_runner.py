@@ -31,11 +31,24 @@ def main():
     print("Using device = " + device)
     if device == 'cpu':
         print("WARNING: Using CPU will cause slower train times")
-    configs = ["config_mymodel_task1", "config_fullconv_task1", "config_unet_task1", "config_transformer_task1", "config_attention_task1"]
-    configs = ["config_transformer_task1"]
+    configs = ["config_fullconv_task1", "config_unet_task1", "config_transformer_task1", "config_attention_task1", "config_uber_task1"]
+    # configs = ["config_uber_task1"]
+
+    tasks = [
+        "../datasets/small_20/tasks/task001.json",
+        "../datasets/small_20/tasks/task002.json",
+        "../datasets/small_20/tasks/task003.json",
+        "../datasets/small_20/tasks/task004.json",
+        "../datasets/small_20/tasks/task005.json"
+    ]
+    # tasks = [
+    #     "../datasets/small_20/tasks/task001.json"
+    # ]
+
     for config in configs:
-        print(f"Running {config}")
-        run_for_config(config)
+        for task in tasks:
+            print(f"Running {config} for task {task}")
+            run_for_config(config, task)
 
 def plot_arc_learning_curves(history, save_dir=None, dpi=200, skip_epochs=15):
     epochs = range(1, len(history["train_loss"]) + 1)
@@ -244,13 +257,17 @@ def save_examples_grid(dataset, preds, config_file, folder="outputs/", scale=20)
     combined.save(f"{folder}/all_examples.png")
     # print(f"Saved combined image: {folder}/all_examples.png")
 
-def run_for_config(config_file1):
+def run_for_config(config_file1, task_file):
     config_file = "configs/" + config_file1 + ".yaml"
 
-    print("Training a model using configuration file " + config_file)
+    print("Training a model using configuration file " + config_file + " task " + task_file)
 
     with open(config_file, "r") as read_file:
       config = yaml.safe_load(read_file)
+
+    config['data']['train_file'] = task_file
+    task_name = os.path.splitext(os.path.basename(task_file))[0]
+    config_file = f"{config_file1}_{task_name}"
 
     kwargs = {}
     for key in config:

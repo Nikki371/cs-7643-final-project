@@ -53,13 +53,14 @@ class SlotDecoder(nn.Module):
         return grid
 
 class Attention(nn.Module):
-    def __init__(self, num_colors=10, slot_dim=64, num_slots=5, target_shape=(9,9)):
+    def __init__(self, in_channels=10, slot_dim=64, num_slots=5, input_shape=(3,3), target_shape=(9,9)):
+        print("Attention")
         super().__init__()
-        self.num_colors = num_colors
+        self.num_colors = in_channels
         self.target_shape = target_shape
-        self.input_emb = nn.Linear(num_colors, 128)
+        self.input_emb = nn.Linear(in_channels, 128)
         self.slot_attention = SlotAttention(num_slots=num_slots, in_dim=128, slot_dim=slot_dim)
-        self.slot_decoder = SlotDecoder(slot_dim=slot_dim, num_colors=num_colors, target_shape=target_shape)
+        self.slot_decoder = SlotDecoder(slot_dim=slot_dim, num_colors=in_channels, target_shape=target_shape)
 
     def forward(self, x):
         B, C, H, W = x.shape

@@ -36,7 +36,7 @@ from torch.utils.data import Dataset
 
 from TaskDataset import TaskDataset
 from losses.exact_match_loss import ExactMatchCELoss
-from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv, UNet
+from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv, UNet, Transformer, Attention, Uber
 from losses import FocalLoss, reweight
 
 class ARCWrapper(torch.utils.data.Dataset):
@@ -92,6 +92,7 @@ class Solver(object):
         self.pad_size = kwargs.pop("pad_size", 32)
         self.beta = kwargs.pop("beta", 0.9999)
         self.loss_alpha = kwargs.pop("loss_alpha", 2.0)
+        hidden_channels = kwargs.pop("hidden_channels", [32, 64, 128])
 
         self.dataset = TaskDataset(
             task_file=self.train_file,
@@ -133,14 +134,19 @@ class Solver(object):
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "UNet":
             self.model = UNet(in_channels=10,
+                hidden_channels=hidden_channels,
                 input_shape=self.dataset.input_shape[-2:],
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "Transformer":
-            self.model = UNet(in_channels=10,
+            self.model = Transformer(in_channels=10,
                 input_shape=self.dataset.input_shape[-2:],
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "Attention":
-            self.model = UNet(in_channels=10,
+            self.model = Attention(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
+        elif self.model_type == "Uber":
+            self.model = Uber(in_channels=10,
                 input_shape=self.dataset.input_shape[-2:],
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "ResNet-32":
@@ -295,7 +301,7 @@ class Solver(object):
 
 
         if epoch % 10 == 0:
-            print("* Prec : {top1.avg:.4f}".format(top1=acc))
+            print("* Prec : {top1.avg:.4f}\n".format(top1=acc))
         # print(acc2.avg)
         return acc.avg, acc2.avg
 
