@@ -497,10 +497,12 @@ class TrajectoryCollector:
         
         # Compute reward based on test results
         print(f"  [Worker] Computing reward...")
+        task_type = getattr(task, 'task_type', 'general')
         reward = self.reward_calculator.compute_reward(
             action,
             results,
-            task_difficulty=task.difficulty_score / 100.0 if hasattr(task, 'difficulty_score') else 0.5
+            task_difficulty=task.difficulty_score / 100.0 if hasattr(task, 'difficulty_score') else 0.5,
+            task_type=task_type
         )
         
         # Build trajectory
@@ -900,6 +902,12 @@ def parse_args():
         help="Directory containing tasks"
     )
     parser.add_argument(
+        "--task-filter",
+        type=str,
+        default=None,
+        help="Filter to specific task (e.g., 'task001', 'task002', or comma-separated list). Task type is auto-detected."
+    )
+    parser.add_argument(
         "--checkpoint-dir",
         type=str,
         default="checkpoints_distributed",
@@ -979,16 +987,45 @@ def main():
     loader = TaskLoader(task_dir=args.task_dir)
     all_tasks = loader.load_all_tasks()
     
+    # Filter for specific tasks if --task-filter is provided
+    if args.task_filter:
+        task_filters = [t.strip() for t in args.task_filter.split(',')]
+        filtered_tasks = []
+        
+        # Auto-detect task type from filter
+        task_type = "general"
+        if any('task1' in f.lower() or f == '1' or f == '001' for f in task_filters):
+            task_type = "task1"
+        
+        for task in all_tasks:
+            task_id_lower = task.task_id.lower()
+            for filter_str in task_filters:
+                filter_lower = filter_str.lower()
+                # Match task001, task1, or just 1
+                if (filter_lower in task_id_lower or 
+                    task_id_lower.endswith(filter_lower) or
+                    task_id_lower == f"task{filter_lower.replace('task', '')}"):
+                    filtered_tasks.append(task)
+                    # Set task type for reward calculation
+                    task.task_type = task_type
+                    break
+        all_tasks = filtered_tasks
+        print(f"✓ Filtered to {len(all_tasks)} tasks matching '{args.task_filter}'")
+        print(f"✓ Task type auto-detected: {task_type}")
     # Filter for specific task IDs if my_tasks.json exists
-    import json
-    my_tasks_file = Path("my_tasks.json")
-    if my_tasks_file.exists():
+    elif Path("my_tasks.json").exists():
+        import json
+        my_tasks_file = Path("my_tasks.json")
         with open(my_tasks_file) as f:
             my_task_ids = {t["task_id"] for t in json.load(f)}
         all_tasks = [t for t in all_tasks if t.task_id in my_task_ids]
         print(f"✓ Filtered to {len(all_tasks)} tasks from my_tasks.json")
     else:
         print(f"✓ Loaded {len(all_tasks)} tasks")
+    
+    if len(all_tasks) == 0:
+        print("ERROR: No tasks found! Check your --task-filter or task directory.")
+        return
     
     # Analyze difficulty
     print("\nAnalyzing task difficulty...")
