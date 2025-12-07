@@ -1,4 +1,5 @@
 import os
+import time
 
 import pandas as pd
 
@@ -25,30 +26,40 @@ ARC_COLORS = {
     9: (255, 255, 255),
 }
 
+config_to_time = {}
+
 def main():
     # task = TaskDataset("../datasets/small_20/tasks/task001.json")
     device = 'mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
     print("Using device = " + device)
     if device == 'cpu':
         print("WARNING: Using CPU will cause slower train times")
-    configs = ["config_fullconv_task1", "config_unet_task1", "config_transformer_task1", "config_attention_task1", "config_uber_task1"]
-    # configs = ["config_uber_task1"]
+    configs = ["config_fullconv_task1", "config_unet_task1", "config_attention_task1", "config_uber_task1", "config_transformer_task1"]
+    # configs = ["config_fullconv_task1"]
 
     tasks = [
-        "../datasets/small_20/tasks/task001.json",
-        "../datasets/small_20/tasks/task002.json",
-        "../datasets/small_20/tasks/task003.json",
-        "../datasets/small_20/tasks/task004.json",
-        "../datasets/small_20/tasks/task005.json"
+        "../datasets/small_20/tasks/task001.json", # Tiling
+        "../datasets/small_20/tasks/task003.json", # Size Change
+        "../datasets/small_20/tasks/task006.json", # Logic
+        "../datasets/small_20/tasks/task016.json" # Value Mapping
     ]
     # tasks = [
     #     "../datasets/small_20/tasks/task001.json"
     # ]
 
-    for config in configs:
-        for task in tasks:
+    for task in tasks:
+        for config in configs:
             print(f"Running {config} for task {task}")
             run_for_config(config, task)
+
+    for key, value in config_to_time.items():
+        print(f"Trained {key} in {value} seconds")
+
+    print("\n\n\n")
+
+    for key, value in sorted(config_to_time.items(), key=lambda x: x[1], reverse=True):
+        print(f"Trained {key} in {value} seconds")
+
 
 def plot_arc_learning_curves(history, save_dir=None, dpi=200, skip_epochs=15):
     epochs = range(1, len(history["train_loss"]) + 1)
@@ -255,7 +266,7 @@ def save_examples_grid(dataset, preds, config_file, inputs, outputs, folder="out
         y += row.height + 5
 
     combined.save(f"{folder}/all_examples.png")
-    # print(f"Saved combined image: {folder}/all_examples.png")
+    print(f"Saved combined image: {folder}/all_examples.png")
 
 def run_for_config(config_file1, task_file):
     config_file = "configs/" + config_file1 + ".yaml"
@@ -267,7 +278,7 @@ def run_for_config(config_file1, task_file):
 
     config['data']['train_file'] = task_file
     task_name = os.path.splitext(os.path.basename(task_file))[0]
-    config_file = f"{config_file1}_{task_name}"
+    config_file1 = f"{config_file1.split("_")[0]}_{config_file1.split("_")[1]}_{task_name}"
 
     kwargs = {}
     for key in config:
@@ -281,7 +292,11 @@ def run_for_config(config_file1, task_file):
     print(kwargs)
 
     solver = Solver(**kwargs)
+    start = time.time()
     solver.train()
+    end = time.time() - start
+    print(f"Trained {config_file1} in {end} seconds")
+    config_to_time[f"{config_file1}"] = end
     folder = f"outputs/{config_file1}"
     os.makedirs(folder, exist_ok=True)
 

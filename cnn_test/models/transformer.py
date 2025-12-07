@@ -23,7 +23,9 @@ class Transformer(nn.Module):
         encoder_layer = nn.TransformerEncoderLayer(d_model=hidden_dim, nhead=nhead)
         self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
         self.patch_decoder = nn.Linear(hidden_dim, in_channels * patch_size * patch_size)
-        self.pos_encoding = PositionalEncoding(hidden_dim)
+
+        seq_len = input_shape[0] * input_shape[1]
+        self.pos_encoding = PositionalEncoding(hidden_dim, max_len=seq_len)
 
     def forward(self, x):
         B, C, H, W = x.shape
