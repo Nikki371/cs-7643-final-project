@@ -155,6 +155,13 @@ class CodeSandbox:
         total = 0
         errors = []
         
+        # Task 1 specific metrics
+        total_pixel_accuracy = 0.0
+        total_exact_matches = 0
+        total_pattern_matches = 0
+        total_correct_shapes = 0
+        is_task1 = hasattr(task, 'task_type') and task.task_type == 'task1'
+        
         # Test on training examples
         for example in task.train_examples:
             total += 1
@@ -167,6 +174,16 @@ class CodeSandbox:
                     match_score = self._compute_grid_similarity(result, example.output_grid)
                     total_score += match_score
                     
+                    # Compute Task 1 specific metrics
+                    if is_task1:
+                        pixel_acc, exact, patterns, correct_shape = self._compute_task1_metrics(
+                            result, example.input_grid, example.output_grid
+                        )
+                        total_pixel_accuracy += pixel_acc
+                        total_exact_matches += (1 if exact else 0)
+                        total_pattern_matches += patterns
+                        total_correct_shapes += (1 if correct_shape else 0)
+                    
             except Exception as e:
                 errors.append(f"Example {total}: {type(e).__name__}: {str(e)}")
                 outputs.append(None)
@@ -178,13 +195,108 @@ class CodeSandbox:
         
         error_msg = "\n".join(errors) if errors else None
         
-        return ExecutionResults(
+        # Build results with Task 1 metrics if applicable
+        results = ExecutionResults(
             success=success,
             outputs=outputs,
             errors=error_msg,
             test_pass_rate=test_pass_rate,
             syntax_valid=True
         )
+        
+        if is_task1 and total > 0:
+            results.pixel_accuracy = total_pixel_accuracy / total
+            results.exact_match = (total_exact_matches == total)
+            results.pattern_matches = total_pattern_matches // total  # Average patterns matched
+            results.correct_shape = (total_correct_shapes == total)
+        
+        return results
+    
+    def _compute_task1_metrics(
+        self, 
+        output_grid: Any, 
+        input_grid: List[List[int]], 
+        expected_grid: List[List[int]]
+    ) -> tuple:
+        """
+        Compute Task 1 specific metrics for pattern replication.
+        
+        Task 1: 3x3 input -> 9x9 output with 0 or more copies of the pattern
+        
+        Args:
+            output_grid: Generated output grid
+            input_grid: 3x3 input pattern
+            expected_grid: Expected 9x9 output
+            
+        Returns:
+            (pixel_accuracy, exact_match, pattern_matches, correct_shape)
+        """
+        # Default values
+        pixel_accuracy = 0.0
+        exact_match = False
+        pattern_matches = 0
+        correct_shape = False
+        
+        # Validate output
+        if not isinstance(output_grid, list) or len(output_grid) == 0:
+            return (pixel_accuracy, exact_match, pattern_matches, correct_shape)
+        
+        if not isinstance(output_grid[0], list):
+            return (pixel_accuracy, exact_match, pattern_matches, correct_shape)
+        
+        # Check shape
+        out_rows = len(output_grid)
+        out_cols = len(output_grid[0]) if output_grid else 0
+        exp_rows = len(expected_grid)
+        exp_cols = len(expected_grid[0]) if expected_grid else 0
+        
+        correct_shape = (out_rows == exp_rows and out_cols == exp_cols)
+        
+        # Compute pixel accuracy
+        if correct_shape:
+            matching_pixels = 0
+            total_pixels = exp_rows * exp_cols
+            
+            for i in range(exp_rows):
+                for j in range(exp_cols):
+                    if i < len(output_grid) and j < len(output_grid[i]):
+                        if output_grid[i][j] == expected_grid[i][j]:
+                            matching_pixels += 1
+            
+            pixel_accuracy = matching_pixels / total_pixels if total_pixels > 0 else 0.0
+            exact_match = (matching_pixels == total_pixels)
+        
+        # Count correctly placed 3x3 patterns
+        # The 9x9 output is divided into 9 3x3 blocks
+        if correct_shape and exp_rows == 9 and exp_cols == 9:
+            in_rows = len(input_grid)
+            in_cols = len(input_grid[0]) if input_grid else 0
+            
+            if in_rows == 3 and in_cols == 3:
+                for block_i in range(3):  # 3 blocks vertically
+                    for block_j in range(3):  # 3 blocks horizontally
+                        # Check if this 3x3 block matches the input pattern
+                        block_matches = True
+                        expected_block_matches = True
+                        
+                        for i in range(3):
+                            for j in range(3):
+                                out_row = block_i * 3 + i
+                                out_col = block_j * 3 + j
+                                
+                                # Check if output block matches input pattern
+                                if output_grid[out_row][out_col] != input_grid[i][j]:
+                                    block_matches = False
+                                
+                                # Check if expected block has the pattern
+                                if expected_grid[out_row][out_col] != input_grid[i][j]:
+                                    expected_block_matches = False
+                        
+                        # Only count if both output and expected have the pattern here
+                        if block_matches and expected_block_matches:
+                            pattern_matches += 1
+        
+        return (pixel_accuracy, exact_match, pattern_matches, correct_shape)
     
     def _compute_grid_similarity(self, grid1: Any, grid2: List[List[int]]) -> float:
         """

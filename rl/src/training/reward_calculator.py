@@ -18,6 +18,12 @@ class ExecutionResults:
     syntax_valid: bool = True
     timeout: bool = False
     memory_exceeded: bool = False
+    
+    # Task 1 specific metrics
+    pixel_accuracy: Optional[float] = None  # Fraction of correct pixels (0-1)
+    exact_match: Optional[bool] = None  # True if output exactly matches expected
+    pattern_matches: Optional[int] = None  # Number of correctly placed 3x3 patterns (0-9)
+    correct_shape: Optional[bool] = None  # True if output shape is correct (9x9)
 
 
 class RewardCalculator:
@@ -31,7 +37,11 @@ class RewardCalculator:
         timeout_penalty: float = -0.4,
         memory_penalty: float = -0.4,
         code_length_weight: float = 0.1,
-        max_code_length: int = 1000
+        max_code_length: int = 1000,
+        # Task 1 specific parameters
+        pixel_accuracy_weight: float = 0.3,
+        exact_match_weight: float = 0.5,
+        partial_pattern_weight: float = 0.2
     ):
         """
         Initialize reward calculator.
@@ -44,6 +54,9 @@ class RewardCalculator:
             memory_penalty: Penalty for memory exceeded
             code_length_weight: Weight for code length component
             max_code_length: Maximum expected code length for normalization
+            pixel_accuracy_weight: Weight for pixel-level accuracy (Task 1)
+            exact_match_weight: Weight for exact grid match (Task 1)
+            partial_pattern_weight: Weight for partial pattern matching (Task 1)
         """
         self.max_reward = max_reward
         self.syntax_error_penalty = syntax_error_penalty
@@ -52,6 +65,11 @@ class RewardCalculator:
         self.memory_penalty = memory_penalty
         self.code_length_weight = code_length_weight
         self.max_code_length = max_code_length
+        
+        # Task 1 specific weights
+        self.pixel_accuracy_weight = pixel_accuracy_weight
+        self.exact_match_weight = exact_match_weight
+        self.partial_pattern_weight = partial_pattern_weight
         
         # Track reward statistics for normalization
         self.reward_history = []
@@ -62,7 +80,8 @@ class RewardCalculator:
         self,
         code: str,
         results: ExecutionResults,
-        task_difficulty: float = 1.0
+        task_difficulty: float = 1.0,
+        task_type: str = "general"
     ) -> float:
         """
         Compute reward for generated code.
@@ -71,12 +90,18 @@ class RewardCalculator:
             code: Generated code string
             results: Execution results
             task_difficulty: Task difficulty multiplier (0-1)
+            task_type: Type of task ("general", "task1", etc.)
             
         Returns:
             Reward value
         """
         # Start with base reward from test pass rate
         reward = self.compute_test_pass_reward(results)
+        
+        # Add Task 1 specific rewards if applicable
+        if task_type == "task1" and hasattr(results, 'pixel_accuracy'):
+            task1_reward = self.compute_task1_reward(results)
+            reward += task1_reward
         
         # Add code quality reward
         quality_reward = self.compute_code_quality_reward(code)
@@ -126,6 +151,45 @@ class RewardCalculator:
             base_reward += 0.05  # Small bonus for valid execution
         
         return base_reward
+    
+    def compute_task1_reward(self, results: ExecutionResults) -> float:
+        """
+        Compute Task 1 specific reward based on pattern replication accuracy.
+        
+        For Task 1 (3x3 -> 9x9 pattern replication), we reward:
+        1. Pixel-level accuracy: How many pixels are correct
+        2. Exact match: Perfect grid replication (highest reward)
+        3. Partial patterns: Correctly placed 3x3 patterns in the 9x9 grid
+        
+        Args:
+            results: Execution results with Task 1 metrics
+            
+        Returns:
+            Task 1 specific reward
+        """
+        reward = 0.0
+        
+        # 1. Pixel accuracy reward (gradual improvement)
+        if hasattr(results, 'pixel_accuracy'):
+            pixel_reward = results.pixel_accuracy * self.pixel_accuracy_weight
+            reward += pixel_reward
+        
+        # 2. Exact match reward (big bonus for perfect solution)
+        if hasattr(results, 'exact_match') and results.exact_match:
+            reward += self.exact_match_weight
+        
+        # 3. Partial pattern matching (reward for getting individual 3x3 blocks right)
+        if hasattr(results, 'pattern_matches'):
+            # pattern_matches is the number of correctly placed 3x3 patterns out of 9 possible
+            pattern_accuracy = results.pattern_matches / 9.0
+            pattern_reward = pattern_accuracy * self.partial_pattern_weight
+            reward += pattern_reward
+        
+        # 4. Shape correctness bonus (output is 9x9 as expected)
+        if hasattr(results, 'correct_shape') and results.correct_shape:
+            reward += 0.05  # Small bonus for correct output shape
+        
+        return reward
     
     def compute_code_quality_reward(self, code: str) -> float:
         """
