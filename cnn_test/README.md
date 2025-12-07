@@ -11,7 +11,7 @@ conda install --force-reinstall -y -q --name cs-7643-final --file ../requirement
 ```
 
 ```
-python3 test_runner
+clear && python3 -u test_runner.py | tee results.log
 ```
 
 ## Resources:

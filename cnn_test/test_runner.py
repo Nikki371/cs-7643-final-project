@@ -162,12 +162,12 @@ def add_title(img, title, height=30):
     combined.paste(img, (0, height))
     return combined
 
-def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
+def save_example(dataset, preds, config_file, i, folder, inval, output, pred):
     os.makedirs(folder, exist_ok=True)
 
-    inp_grid = dataset.orig_train_inputs[i].argmax(0).cpu().numpy()
-    out_grid = dataset.orig_train_outputs[i].argmax(0).cpu().numpy()
-    pred_grid = preds[i].cpu().numpy()
+    inp_grid = inval.argmax(0).cpu().numpy()
+    out_grid = output.argmax(0).cpu().numpy()
+    pred_grid = pred.cpu().numpy()
     inp_img = grid_to_image(inp_grid)
     out_img = grid_to_image(out_grid)
     pred_img = grid_to_image(pred_grid)
@@ -199,14 +199,14 @@ def save_example(dataset, preds, config_file, i, folder = f"outputs/"):
     combined.save(f"{folder}/test_{i}.png")
     # print(f"Saved: {folder}/test_{i}.png")
 
-def save_examples_grid(dataset, preds, config_file, folder="outputs/", scale=20):
+def save_examples_grid(dataset, preds, config_file, inputs, outputs, folder="outputs/", scale=20):
     os.makedirs(folder, exist_ok=True)
 
     example_imgs = []
 
     for i in range(len(preds)):
-        inp_grid = dataset.orig_train_inputs[i].argmax(0).cpu().numpy()
-        out_grid = dataset.orig_train_outputs[i].argmax(0).cpu().numpy()
+        inp_grid = inputs[i].argmax(0).cpu().numpy()
+        out_grid = outputs[i].argmax(0).cpu().numpy()
         pred_grid = preds[i].cpu().numpy()
 
         inp_img = add_title(grid_to_image(inp_grid, scale), "INPUT")
@@ -287,15 +287,30 @@ def run_for_config(config_file1, task_file):
 
     plot_arc_learning_curves(solver.history, folder)
 
-    predictions, predictions_raw = solver.run_test()
+    inputs = torch.cat([
+        solver.dataset.orig_train_inputs[1:2],
+        solver.dataset.orig_test_inputs,
+        solver.dataset.orig_arc_inputs[0:6]
+    ], dim=0)
+    outputs = torch.cat([
+        solver.dataset.orig_train_outputs[1:2],
+        solver.dataset.orig_test_outputs,
+        solver.dataset.orig_arc_outputs[0:6]
+    ], dim=0)
+
+    predictions, predictions_raw = solver.run_test(inputs)
+
     for i in range(len(predictions)):
         # if i == 0:
             # print(f"\tinput={solver.dataset.orig_train_inputs[i]}")
             # print(f"\tpredictions={predictions[i]}\n\tactual={solver.dataset.orig_train_outputs[i].argmax(0)}\n\n")
             # print(f"\traw predictions={predictions_raw[i]}\n\traw actual={solver.dataset.orig_train_outputs[i]}\n\n")
-        save_example(solver.dataset, predictions, config_file, i, folder)
+        inval = inputs[i]
+        output = outputs[i]
+        pred = predictions[i]
+        save_example(solver.dataset, predictions, config_file, i, folder, inval, output, pred)
 
-    save_examples_grid(solver.dataset, predictions, config_file, folder=folder)
+    save_examples_grid(solver.dataset, predictions, config_file, inputs, outputs, folder=folder)
 
 if __name__ == "__main__":
     main()

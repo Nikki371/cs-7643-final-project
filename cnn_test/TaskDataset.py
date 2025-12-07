@@ -26,6 +26,8 @@ class TaskDataset(Dataset):
         self.orig_train_inputs, self.orig_train_outputs = train_inputs, train_outputs
 
         arc_gen = task["arc-gen"]
+        self.orig_arc_inputs, self.orig_arc_outputs = self._get_onehots(arc_gen)
+
         if use_arc_gen and len(arc_gen) > 0:
             arc_gen_train, arc_gen_test = train_test_split(
                 arc_gen,

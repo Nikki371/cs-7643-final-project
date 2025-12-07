@@ -244,7 +244,7 @@ class Solver(object):
 
             iter_time.update(time.time() - start)
             if epoch % 10 == 0:
-                if idx % 1 == 0:
+                if idx % 10 == 0:
                     print(
                         (
                             "Epoch: [{0}][{1}/{2}]\t"
@@ -290,7 +290,7 @@ class Solver(object):
             iter_time.update(time.time() - start)
 
             if epoch % 10 == 0:
-                if idx % 1 == 0:
+                if idx % 10 == 0:
                     print(
                         f"Epoch: [{epoch}][{idx}/{len(self.val_loader)}] "
                         f"Time {iter_time.val:.3f} ({iter_time.avg:.3f}) "
@@ -380,7 +380,7 @@ class Solver(object):
 
         return ce_loss + alpha * em_loss
 
-    def run_test(self):
+    def run_test(self, inputs):
         self.model.eval()
         predictions = []
         predictions_raw = []
@@ -392,8 +392,8 @@ class Solver(object):
             #     m = torch.argmax(y, dim=1).squeeze(0)
             #     # print(f"max={m}")
             #     predictions.append(m)
-            for i in range(len(self.dataset.orig_train_inputs)):
-                x = self.dataset.orig_train_inputs[i].unsqueeze(0).to(self.device)
+            for i in range(len(inputs)):
+                x = inputs[i].unsqueeze(0).to(self.device)
                 y = self.model(x)
                 # print(f"y={y}")
                 m = torch.argmax(y, dim=1).squeeze(0)

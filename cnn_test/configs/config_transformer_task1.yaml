@@ -2,7 +2,7 @@ Train:
   batch_size: 32
   learning_rate: 0.025
   reg: 0.0005
-  epochs: 2000
+  epochs: 500
   steps: [8, 12]
   warmup: 0
   momentum: 0.9
@@ -16,5 +16,5 @@ data:
   pad_size: 0
 
 loss:
-  loss_type: CE_exact # CE or Focal or CE_exact
+  loss_type: CE # CE or Focal or CE_exact
   loss_alpha: 1024.0
