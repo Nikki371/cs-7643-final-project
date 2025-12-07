@@ -377,10 +377,17 @@ def create_model_server_class(num_gpus):
                         torch.cuda.empty_cache()
                 
                 # Update after accumulating all gradients
-                torch.nn.utils.clip_grad_norm_(
+                grad_norm = torch.nn.utils.clip_grad_norm_(
                     self.model.parameters(),
                     ppo_config.max_grad_norm
                 )
+                
+                # Check for NaN gradients
+                if torch.isnan(grad_norm) or torch.isinf(grad_norm):
+                    print(f"    WARNING: Invalid gradient norm: {grad_norm}, skipping update")
+                    self.optimizer.zero_grad()
+                    continue
+                
                 self.optimizer.step()
                 
                 # Compute KL divergence
@@ -498,6 +505,7 @@ class TrajectoryCollector:
         # Compute reward based on test results
         print(f"  [Worker] Computing reward...")
         task_type = getattr(task, 'task_type', 'general')
+        print(f"  [Worker] Task type for reward: {task_type}")
         reward = self.reward_calculator.compute_reward(
             action,
             results,
@@ -771,8 +779,16 @@ class DistributedPPOTrainer:
         advantages = torch.tensor(advantages, dtype=torch.float32)
         returns = torch.tensor(returns, dtype=torch.float32)
         
-        # Normalize advantages
-        advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+        # Normalize advantages (only if we have multiple samples)
+        if len(advantages) > 1:
+            adv_std = advantages.std()
+            if adv_std > 1e-8:
+                advantages = (advantages - advantages.mean()) / adv_std
+            else:
+                advantages = advantages - advantages.mean()
+        # For single sample, just center it
+        elif len(advantages) == 1:
+            advantages = torch.zeros_like(advantages)
         
         return states, actions, old_log_probs, advantages, returns
     
@@ -989,26 +1005,31 @@ def main():
     
     # Filter for specific tasks if --task-filter is provided
     if args.task_filter:
-        task_filters = [t.strip() for t in args.task_filter.split(',')]
+        task_filters = [t.strip().split('.')[0].lower() for t in args.task_filter.split(',')]
         filtered_tasks = []
         
         # Auto-detect task type from filter
         task_type = "general"
-        if any('task1' in f.lower() or f == '1' or f == '001' for f in task_filters):
+        if any('task001' in f or f == 'task1' or f == '1' or f == '001' for f in task_filters):
             task_type = "task1"
         
+        # Convert filters to task IDs (integers)
+        filter_ids = set()
+        for f in task_filters:
+            # Extract number from "task001" or "1" or "001"
+            num_str = f.replace('task', '').lstrip('0') or '0'
+            try:
+                filter_ids.add(int(num_str))
+            except ValueError:
+                continue
+        
         for task in all_tasks:
-            task_id_lower = task.task_id.lower()
-            for filter_str in task_filters:
-                filter_lower = filter_str.lower()
-                # Match task001, task1, or just 1
-                if (filter_lower in task_id_lower or 
-                    task_id_lower.endswith(filter_lower) or
-                    task_id_lower == f"task{filter_lower.replace('task', '')}"):
-                    filtered_tasks.append(task)
-                    # Set task type for reward calculation
-                    task.task_type = task_type
-                    break
+            # task.task_id is an integer
+            if task.task_id in filter_ids:
+                filtered_tasks.append(task)
+                task.task_type = task_type
+                print(f"  → Set task {task.task_id} type to: {task_type}")
+        
         all_tasks = filtered_tasks
         print(f"✓ Filtered to {len(all_tasks)} tasks matching '{args.task_filter}'")
         print(f"✓ Task type auto-detected: {task_type}")
@@ -1040,8 +1061,13 @@ def main():
     print(f"  Hard: {len(categories['hard'])}")
     
     # Train/val split
-    train_tasks = all_tasks[:int(0.8 * len(all_tasks))]
-    val_tasks = all_tasks[int(0.8 * len(all_tasks)):]
+    # For small datasets, ensure at least 1 training task
+    if len(all_tasks) <= 2:
+        train_tasks = all_tasks
+        val_tasks = all_tasks  # Use same for validation when dataset is tiny
+    else:
+        train_tasks = all_tasks[:int(0.8 * len(all_tasks))]
+        val_tasks = all_tasks[int(0.8 * len(all_tasks)):]
     print(f"\n✓ Split: {len(train_tasks)} train, {len(val_tasks)} val")
     
     # ------------------------------------------------------------------------
@@ -1128,12 +1154,31 @@ def main():
             print(f"EVALUATION AT STEP {step}")
             print(f"{'='*70}")
             
-            # TODO: Add proper evaluation
-            # For now, use training metrics as proxy
-            val_score = metrics.success_rate
+            # Proper holdout validation
+            val_batch = random.sample(val_tasks, min(args.batch_size, len(val_tasks)))
             
-            print(f"Validation success rate: {val_score:.2%}")
-            metrics_tracker.log_evaluation(step, {"success_rate": val_score})
+            # Collect trajectories on validation set (no training)
+            print(f"Evaluating on {len(val_batch)} validation tasks...")
+            val_trajectories = trainer.collect_trajectories_parallel(val_batch)
+            val_trajectories = [t for t in val_trajectories if not t.is_empty()]
+            
+            # Compute validation metrics
+            if val_trajectories:
+                val_rewards = [r for t in val_trajectories for r in t.rewards]
+                val_successes = sum(1 for r in val_rewards if r > 0)
+                val_score = val_successes / len(val_rewards) if val_rewards else 0.0
+                avg_val_reward = sum(val_rewards) / len(val_rewards) if val_rewards else 0.0
+                
+                print(f"Validation success rate: {val_score:.2%}")
+                print(f"Validation avg reward: {avg_val_reward:.3f}")
+                metrics_tracker.log_evaluation(step, {
+                    "success_rate": val_score,
+                    "avg_reward": avg_val_reward
+                })
+            else:
+                val_score = 0.0
+                print(f"Validation: No valid trajectories")
+                metrics_tracker.log_evaluation(step, {"success_rate": 0.0})
             
             # Check if best
             is_best = val_score > best_val_score

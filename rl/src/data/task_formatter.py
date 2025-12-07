@@ -67,10 +67,10 @@ class TaskFormatter:
         """
         formatted = []
         for example in examples:
-            formatted.append("Input:")
-            formatted.append(self._grid_to_text(example.input_grid))
-            formatted.append("\nOutput:")
-            formatted.append(self._grid_to_text(example.output_grid))
+            # Show as Python lists for clarity
+            formatted.append(f"Input: {example.input_grid}")
+            formatted.append(f"Output: {example.output_grid}")
+            formatted.append("")  # Blank line between examples
         return "\n".join(formatted)
     
     def create_training_batch(self, tasks: List[Task], batch_size: int = 8) -> List[List[Task]]:
@@ -122,13 +122,24 @@ class TaskFormatter:
     
     def _get_instructions(self) -> str:
         """Get the code generation instructions."""
-        return """# Code Golf Task
+        return """# ARC-AGI Code Golf Challenge
 
-You are given a pattern recognition task. Study the input-output examples and write a Python function that transforms the input to the output.
+SCORING: Correct solution = max(1, 2500 - byte_length) points | Incorrect = 0.001 points
 
-The function should:
-1. Take a 2D grid (list of lists) as input
-2. Return a 2D grid (list of lists) as output
-3. Work correctly for all provided examples
-4. Be as concise as possible (this is code golf!)
+Write a Python function that transforms the input grid to the output grid.
+
+CRITICAL REQUIREMENTS:
+1. Function MUST be named 'solve'
+2. Takes ONE parameter: grid (a 2D list of lists of integers)
+3. Returns a 2D list of lists of integers
+4. Must work for ALL examples shown
+5. SHORTER CODE = HIGHER SCORE (minimize bytes!)
+
+OUTPUT FORMAT:
+- Write ONLY Python code, NO markdown, NO explanations, NO comments
+- Do NOT use ```python``` code blocks
+- Start directly with: def solve(grid):
+- End with: return result
+
+Study the examples and write the shortest correct solution:
 """
