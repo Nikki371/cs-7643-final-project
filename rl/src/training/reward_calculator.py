@@ -84,7 +84,11 @@ class RewardCalculator:
         task_type: str = "general"
     ) -> float:
         """
-        Compute reward for generated code.
+        Compute reward for generated code using ARC-AGI code golf scoring.
+        
+        Scoring:
+        - Functionally correct: max(1, 2500 - byte_length) / 2500
+        - Functionally incorrect: 0.001 / 2500
         
         Args:
             code: Generated code string
@@ -95,29 +99,43 @@ class RewardCalculator:
         Returns:
             Reward value
         """
-        # Start with base reward from test pass rate
-        reward = self.compute_test_pass_reward(results)
+        print(f"  [RewardCalc] Computing reward for task_type={task_type}")
         
-        # Add Task 1 specific rewards if applicable
-        if task_type == "task1" and hasattr(results, 'pixel_accuracy'):
-            task1_reward = self.compute_task1_reward(results)
-            reward += task1_reward
+        code_length = len(code.encode('utf-8'))  # Byte length
         
-        # Add code quality reward
-        quality_reward = self.compute_code_quality_reward(code)
-        reward += quality_reward * self.code_length_weight
+        # Check if solution is functionally correct
+        is_correct = results.syntax_valid and results.success
         
-        # Apply error penalties
-        if not results.syntax_valid:
-            reward += self.syntax_error_penalty
-        elif results.timeout:
-            reward += self.timeout_penalty
-        elif results.memory_exceeded:
-            reward += self.memory_penalty
-        elif results.errors and not results.success:
-            # Runtime error
-            error_severity = self._assess_error_severity(results.errors)
-            reward += self.runtime_error_penalty * error_severity
+        # Add Task 1 specific correctness check
+        if task_type == "task1":
+            print(f"  [RewardCalc] Using Task 1 reward function")
+            if hasattr(results, 'pixel_accuracy'):
+                print(f"  [RewardCalc] pixel_accuracy={results.pixel_accuracy}")
+            # Consider correct if exact match or very high accuracy
+            if hasattr(results, 'exact_match') and results.exact_match:
+                is_correct = True
+            elif hasattr(results, 'pixel_accuracy') and results.pixel_accuracy is not None:
+                # High accuracy threshold for correctness
+                if results.pixel_accuracy >= 0.99:
+                    is_correct = True
+        
+        # Compute code golf score
+        if is_correct:
+            # Correct solution: max(1, 2500 - length)
+            golf_score = max(1, 2500 - code_length)
+            reward = golf_score / 2500.0  # Normalize to 0-1
+            print(f"  [RewardCalc] Correct! Golf score: {golf_score} (length: {code_length})")
+        else:
+            # Incorrect solution: 0.001
+            reward = 0.001 / 2500.0
+            print(f"  [RewardCalc] Incorrect. Minimal reward.")
+            
+            # Add partial credit for Task 1 based on accuracy
+            if task_type == "task1" and results.syntax_valid:
+                task1_partial = self.compute_task1_reward(results)
+                # Scale partial credit to be less than incorrect solution threshold
+                reward += task1_partial * 0.0001
+                print(f"  [RewardCalc] Task 1 partial credit: {task1_partial * 0.0001:.6f}")
         
         # Scale by task difficulty (harder tasks give more reward)
         reward *= (0.5 + 0.5 * task_difficulty)
@@ -170,7 +188,7 @@ class RewardCalculator:
         reward = 0.0
         
         # 1. Pixel accuracy reward (gradual improvement)
-        if hasattr(results, 'pixel_accuracy'):
+        if hasattr(results, 'pixel_accuracy') and results.pixel_accuracy is not None:
             pixel_reward = results.pixel_accuracy * self.pixel_accuracy_weight
             reward += pixel_reward
         
@@ -179,7 +197,7 @@ class RewardCalculator:
             reward += self.exact_match_weight
         
         # 3. Partial pattern matching (reward for getting individual 3x3 blocks right)
-        if hasattr(results, 'pattern_matches'):
+        if hasattr(results, 'pattern_matches') and results.pattern_matches is not None:
             # pattern_matches is the number of correctly placed 3x3 patterns out of 9 possible
             pattern_accuracy = results.pattern_matches / 9.0
             pattern_reward = pattern_accuracy * self.partial_pattern_weight
@@ -195,26 +213,29 @@ class RewardCalculator:
         """
         Compute reward based on code quality (primarily length).
         
-        Shorter code is better (code golf!), but we normalize to avoid
-        extreme penalties for reasonable solutions.
+        Uses ARC-AGI code golf scoring:
+        - Correct solution: max(1, 2500 - length) points
+        - Incorrect solution: 0.001 points
+        
+        We normalize this to a 0-1 scale for RL training.
         
         Args:
             code: Generated code string
             
         Returns:
-            Quality reward (0-1, higher is better)
+            Quality reward (normalized to 0-1 scale)
         """
-        code_length = len(code.strip())
+        code_length = len(code.encode('utf-8'))  # Use byte length
         
         if code_length == 0:
             return 0.0
         
-        # Normalize length (shorter is better)
-        # Use sigmoid-like function to avoid extreme values
-        normalized_length = code_length / self.max_code_length
-        quality = 1.0 / (1.0 + normalized_length)
+        # Code golf score: max(1, 2500 - length)
+        # Normalize to 0-1 scale by dividing by max possible score (2500)
+        golf_score = max(1, 2500 - code_length)
+        normalized_score = golf_score / 2500.0
         
-        return quality
+        return normalized_score
     
     def normalize_reward(self, reward: float) -> float:
         """

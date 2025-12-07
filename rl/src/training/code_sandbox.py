@@ -45,43 +45,66 @@ class CodeSandbox:
         Execute generated code and evaluate against task examples.
         
         Args:
-            code: Generated Python code
+            code: Generated Python code (may include markdown)
             task: Task with test examples
             
         Returns:
-            ExecutionResults with test outcomes
+            ExecutionResults with test outcomes (includes extracted_code for scoring)
         """
+        print(f"  [Sandbox] Executing code for task {task.task_id if hasattr(task, 'task_id') else 'unknown'}")
+        print(f"  [Sandbox] Task has task_type: {hasattr(task, 'task_type')}")
+        if hasattr(task, 'task_type'):
+            print(f"  [Sandbox] task_type = {task.task_type}")
+        print(f"  [Sandbox] Generated code:\n{code}\n[END CODE]")
+        
+        # Extract code from markdown if present
+        extracted_code = self._extract_code_from_markdown(code)
+        print(f"  [Sandbox] After markdown extraction:\n{extracted_code}\n[END EXTRACTED]")
+        
         # First validate syntax
-        if not self.validate_syntax(code):
+        if not self.validate_syntax(extracted_code):
+            print(f"  [Sandbox] Syntax validation FAILED")
+            try:
+                ast.parse(extracted_code)
+            except SyntaxError as e:
+                print(f"  [Sandbox] Syntax error: {e}")
             return ExecutionResults(
                 success=False,
                 outputs=[],
                 errors="Syntax error in generated code",
-                syntax_valid=False
+                syntax_valid=False,
+                extracted_code=extracted_code  # Store for code golf scoring
             )
+        print(f"  [Sandbox] Syntax validation passed")
         
         # Execute code and test against examples
         try:
             # Extract the function from code
             namespace = {}
             
+            print(f"  [Sandbox] Executing code to extract function...")
             with self._timeout_context(self.timeout):
                 with self._memory_limit_context(self.memory_limit):
                     with self._restricted_context():
-                        exec(code, namespace)
+                        exec(extracted_code, namespace)
             
             # Find the main function (assume it's the first function defined)
             func = self._extract_function(namespace)
             
             if func is None:
+                print(f"  [Sandbox] No function found in generated code")
                 return ExecutionResults(
                     success=False,
                     outputs=[],
-                    errors="No function found in generated code"
+                    errors="No function found in generated code",
+                    extracted_code=extracted_code
                 )
             
+            print(f"  [Sandbox] Function extracted, calling _test_function...")
             # Test against examples
             results = self._test_function(func, task)
+            # Add extracted code for scoring
+            results.extracted_code = extracted_code
             return results
             
         except TimeoutException:
@@ -89,20 +112,23 @@ class CodeSandbox:
                 success=False,
                 outputs=[],
                 errors="Execution timeout",
-                timeout=True
+                timeout=True,
+                extracted_code=extracted_code
             )
         except MemoryError:
             return ExecutionResults(
                 success=False,
                 outputs=[],
                 errors="Memory limit exceeded",
-                memory_exceeded=True
+                memory_exceeded=True,
+                extracted_code=extracted_code
             )
         except Exception as e:
             return ExecutionResults(
                 success=False,
                 outputs=[],
-                errors=f"{type(e).__name__}: {str(e)}\n{traceback.format_exc()}"
+                errors=f"{type(e).__name__}: {str(e)}\n{traceback.format_exc()}",
+                extracted_code=extracted_code
             )
     
     def validate_syntax(self, code: str) -> bool:
@@ -131,12 +157,20 @@ class CodeSandbox:
         Returns:
             Function object or None
         """
-        # Look for callable functions (not built-ins)
+        # First try to find 'solve' function (our standard name)
+        if 'solve' in namespace and callable(namespace['solve']):
+            print(f"  [Sandbox] Found 'solve' function")
+            return namespace['solve']
+        
+        # Otherwise look for any callable function (not built-ins)
         for name, obj in namespace.items():
             if (callable(obj) and 
                 not name.startswith('_') and 
                 name not in ['__builtins__', '__name__', '__doc__', '__package__', '__loader__', '__spec__']):
+                print(f"  [Sandbox] Found function: {name}")
                 return obj
+        
+        print(f"  [Sandbox] No function found in namespace. Available: {list(namespace.keys())}")
         return None
     
     def _test_function(self, func: callable, task: Task) -> ExecutionResults:
@@ -150,6 +184,7 @@ class CodeSandbox:
         Returns:
             ExecutionResults with test outcomes
         """
+        print(f"  [Sandbox._test_function] Starting test")
         outputs = []
         total_score = 0.0
         total = 0
@@ -161,6 +196,13 @@ class CodeSandbox:
         total_pattern_matches = 0
         total_correct_shapes = 0
         is_task1 = hasattr(task, 'task_type') and task.task_type == 'task1'
+        
+        # Debug: Check if task type is set
+        print(f"  [Sandbox._test_function] is_task1={is_task1}")
+        if hasattr(task, 'task_type'):
+            print(f"  [Sandbox._test_function] Task type: {task.task_type}")
+        else:
+            print(f"  [Sandbox._test_function] No task_type attribute found")
         
         # Test on training examples
         for example in task.train_examples:
@@ -459,6 +501,94 @@ class CodeSandbox:
             yield
         finally:
             pass
+    
+    def _extract_code_from_markdown(self, code: str) -> str:
+        """
+        Extract Python code from markdown code blocks.
+        
+        Args:
+            code: Raw code string that might contain markdown
+            
+        Returns:
+            Extracted Python code
+        """
+        # Remove markdown code fences
+        lines = code.strip().split('\n')
+        
+        # Check if there are any code fences
+        has_fences = any(line.strip().startswith('```') for line in lines)
+        
+        if not has_fences:
+            # No markdown, return as-is
+            return code
+        
+        # Find all code blocks and extract them separately
+        code_blocks = []
+        in_code_block = False
+        current_block = []
+        
+        for line in lines:
+            stripped = line.strip()
+            
+            # Check for code block start/end
+            if stripped.startswith('```'):
+                if in_code_block:
+                    # End of code block - save it
+                    if current_block:
+                        code_blocks.append('\n'.join(current_block))
+                    current_block = []
+                in_code_block = not in_code_block
+                continue
+            
+            # Only keep lines that are inside code blocks
+            if in_code_block:
+                current_block.append(line)
+        
+        # Filter out incomplete blocks (those without proper function definition)
+        complete_blocks = []
+        for block in code_blocks:
+            # A complete block should have 'def' and 'return'
+            if 'def ' in block and 'return' in block:
+                complete_blocks.append(block)
+        
+        # If no complete blocks, try all blocks
+        if not complete_blocks:
+            complete_blocks = code_blocks
+        
+        # If we have multiple code blocks, prefer the best one
+        if len(complete_blocks) > 1:
+            # Find the best block (longest complete function)
+            best_block = None
+            best_score = -1
+            
+            for block in complete_blocks:
+                score = 0
+                # Prefer blocks with 'def solve'
+                if 'def solve' in block:
+                    score += 100
+                # Prefer blocks with 'return'
+                if 'return' in block:
+                    score += 50
+                # Prefer longer blocks
+                score += len(block)
+                
+                # Check if it's syntactically valid
+                try:
+                    ast.parse(block)
+                    score += 200  # Big bonus for valid syntax
+                except:
+                    score -= 100  # Penalty for invalid syntax
+                
+                if score > best_score:
+                    best_score = score
+                    best_block = block
+            
+            return best_block if best_block else complete_blocks[0]
+        elif complete_blocks:
+            return complete_blocks[0]
+        else:
+            # No complete blocks found, return original
+            return code
     
     def capture_output(self, code: str, inputs: List[Any]) -> List[Any]:
         """
