@@ -1,0 +1,2316 @@
+Using device = cuda
+Running config_minimal_task1 for task ../datasets/small_20/tasks/task087.json
+Training a model using configuration file configs/config_minimal_task1.yaml task ../datasets/small_20/tasks/task087.json
+{'batch_size': 16, 'learning_rate': 0.075, 'reg': 0.0005, 'epochs': 2000, 'steps': [8, 12], 'warmup': 0, 'momentum': 0.9, 'gamma': 0.1, 'model': 'Minimal', 'hidden_channels': [32, 64, 128], 'train_file': '../datasets/small_20/tasks/task087.json', 'pad_size': 0, 'loss_type': 'CE', 'loss_alpha': 1024.0, 'device': 'cpu', 'path_prefix': ''}
+Minimal(
+  (net): Sequential(
+    (0): Conv2d(10, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): ReLU()
+    (4): Conv2d(64, 10, kernel_size=(1, 1), stride=(1, 1))
+  )
+)
+Using loss CE
+Epoch: [0][0/14]	Time 0.006 (0.006)	Loss 2.2970 (2.2970)	Pixel Prec 0.1042 (0.1042)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][10/14]	Time 0.002 (0.002)	Loss 2.2656 (2.2822)	Pixel Prec 0.1389 (0.1124)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][0/4] Time 0.001 (0.001) Loss 2.2382 (2.2382) Pixel Acc 0.1667 (0.1667) Exact Acc 0.0000 (0.0000)
+* Prec : 0.1934
+
+Epoch: [10][0/14]	Time 0.001 (0.001)	Loss 0.7634 (0.7634)	Pixel Prec 0.7222 (0.7222)	Exact Prec 0.0000 (0.0000)	
+Epoch: [10][10/14]	Time 0.001 (0.001)	Loss 0.7202 (0.7654)	Pixel Prec 0.7292 (0.7109)	Exact Prec 0.0000 (0.0057)	
+Epoch: [10][0/4] Time 0.001 (0.001) Loss 0.9558 (0.9558) Pixel Acc 0.6597 (0.6597) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6152
+
+Epoch: [20][0/14]	Time 0.002 (0.002)	Loss 0.7778 (0.7778)	Pixel Prec 0.7153 (0.7153)	Exact Prec 0.0000 (0.0000)	
+Epoch: [20][10/14]	Time 0.001 (0.001)	Loss 0.6808 (0.7043)	Pixel Prec 0.7917 (0.7437)	Exact Prec 0.1250 (0.0341)	
+Epoch: [20][0/4] Time 0.001 (0.001) Loss 0.9146 (0.9146) Pixel Acc 0.7014 (0.7014) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6379
+
+Epoch: [30][0/14]	Time 0.001 (0.001)	Loss 0.6128 (0.6128)	Pixel Prec 0.7986 (0.7986)	Exact Prec 0.1250 (0.1250)	
+Epoch: [30][10/14]	Time 0.002 (0.002)	Loss 0.6515 (0.6730)	Pixel Prec 0.7778 (0.7532)	Exact Prec 0.0000 (0.0398)	
+Epoch: [30][0/4] Time 0.001 (0.001) Loss 0.8958 (0.8958) Pixel Acc 0.7153 (0.7153) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6502
+
+Epoch: [40][0/14]	Time 0.001 (0.001)	Loss 0.6617 (0.6617)	Pixel Prec 0.7639 (0.7639)	Exact Prec 0.0625 (0.0625)	
+Epoch: [40][10/14]	Time 0.002 (0.001)	Loss 0.6984 (0.6755)	Pixel Prec 0.7431 (0.7513)	Exact Prec 0.0000 (0.0455)	
+Epoch: [40][0/4] Time 0.001 (0.001) Loss 0.8784 (0.8784) Pixel Acc 0.7292 (0.7292) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6667
+
+Epoch: [50][0/14]	Time 0.002 (0.002)	Loss 0.6307 (0.6307)	Pixel Prec 0.7778 (0.7778)	Exact Prec 0.0625 (0.0625)	
+Epoch: [50][10/14]	Time 0.002 (0.002)	Loss 0.6420 (0.6488)	Pixel Prec 0.7778 (0.7670)	Exact Prec 0.0625 (0.0455)	
+Epoch: [50][0/4] Time 0.000 (0.000) Loss 0.8606 (0.8606) Pixel Acc 0.7569 (0.7569) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6728
+
+Epoch: [60][0/14]	Time 0.002 (0.002)	Loss 0.6016 (0.6016)	Pixel Prec 0.7778 (0.7778)	Exact Prec 0.0000 (0.0000)	
+Epoch: [60][10/14]	Time 0.002 (0.001)	Loss 0.6324 (0.6259)	Pixel Prec 0.7917 (0.7879)	Exact Prec 0.0000 (0.0682)	
+Epoch: [60][0/4] Time 0.000 (0.000) Loss 0.8459 (0.8459) Pixel Acc 0.7708 (0.7708) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6872
+
+Epoch: [70][0/14]	Time 0.001 (0.001)	Loss 0.6594 (0.6594)	Pixel Prec 0.7917 (0.7917)	Exact Prec 0.0000 (0.0000)	
+Epoch: [70][10/14]	Time 0.001 (0.001)	Loss 0.6488 (0.6018)	Pixel Prec 0.7917 (0.7980)	Exact Prec 0.0625 (0.0966)	
+Epoch: [70][0/4] Time 0.000 (0.000) Loss 0.8295 (0.8295) Pixel Acc 0.7708 (0.7708) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6914
+
+Epoch: [80][0/14]	Time 0.001 (0.001)	Loss 0.6129 (0.6129)	Pixel Prec 0.7639 (0.7639)	Exact Prec 0.0000 (0.0000)	
+Epoch: [80][10/14]	Time 0.001 (0.001)	Loss 0.5363 (0.5833)	Pixel Prec 0.8472 (0.7980)	Exact Prec 0.1250 (0.0625)	
+Epoch: [80][0/4] Time 0.001 (0.001) Loss 0.8137 (0.8137) Pixel Acc 0.7708 (0.7708) Exact Acc 0.0000 (0.0000)
+* Prec : 0.7058
+
+Epoch: [90][0/14]	Time 0.002 (0.002)	Loss 0.5904 (0.5904)	Pixel Prec 0.7917 (0.7917)	Exact Prec 0.0625 (0.0625)	
+Epoch: [90][10/14]	Time 0.002 (0.002)	Loss 0.5925 (0.5641)	Pixel Prec 0.7917 (0.8131)	Exact Prec 0.1250 (0.1136)	
+Epoch: [90][0/4] Time 0.001 (0.001) Loss 0.7990 (0.7990) Pixel Acc 0.7708 (0.7708) Exact Acc 0.0000 (0.0000)
+* Prec : 0.7140
+
+Epoch: [100][0/14]	Time 0.002 (0.002)	Loss 0.5584 (0.5584)	Pixel Prec 0.8264 (0.8264)	Exact Prec 0.0625 (0.0625)	
+Epoch: [100][10/14]	Time 0.002 (0.002)	Loss 0.5545 (0.5393)	Pixel Prec 0.8056 (0.8220)	Exact Prec 0.1875 (0.1136)	
+Epoch: [100][0/4] Time 0.001 (0.001) Loss 0.7868 (0.7868) Pixel Acc 0.7778 (0.7778) Exact Acc 0.0000 (0.0000)
+* Prec : 0.7243
+
+Epoch: [110][0/14]	Time 0.002 (0.002)	Loss 0.5072 (0.5072)	Pixel Prec 0.8194 (0.8194)	Exact Prec 0.1250 (0.1250)	
+Epoch: [110][10/14]	Time 0.002 (0.002)	Loss 0.5612 (0.5378)	Pixel Prec 0.7847 (0.8232)	Exact Prec 0.0000 (0.1364)	
+Epoch: [110][0/4] Time 0.000 (0.000) Loss 0.7737 (0.7737) Pixel Acc 0.7847 (0.7847) Exact Acc 0.0000 (0.0000)
+* Prec : 0.7346
+
+Epoch: [120][0/14]	Time 0.002 (0.002)	Loss 0.4610 (0.4610)	Pixel Prec 0.8819 (0.8819)	Exact Prec 0.1250 (0.1250)	
+Epoch: [120][10/14]	Time 0.002 (0.002)	Loss 0.5553 (0.5153)	Pixel Prec 0.8472 (0.8340)	Exact Prec 0.1250 (0.1534)	
+Epoch: [120][0/4] Time 0.000 (0.000) Loss 0.7614 (0.7614) Pixel Acc 0.7917 (0.7917) Exact Acc 0.0000 (0.0000)
+* Prec : 0.7407
+
+Epoch: [130][0/14]	Time 0.002 (0.002)	Loss 0.4279 (0.4279)	Pixel Prec 0.8403 (0.8403)	Exact Prec 0.2500 (0.2500)	
+Epoch: [130][10/14]	Time 0.002 (0.002)	Loss 0.5936 (0.4990)	Pixel Prec 0.7986 (0.8378)	Exact Prec 0.0000 (0.1534)	
+Epoch: [130][0/4] Time 0.001 (0.001) Loss 0.7464 (0.7464) Pixel Acc 0.7986 (0.7986) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7510
+
+Epoch: [140][0/14]	Time 0.002 (0.002)	Loss 0.4713 (0.4713)	Pixel Prec 0.8472 (0.8472)	Exact Prec 0.1250 (0.1250)	
+Epoch: [140][10/14]	Time 0.002 (0.001)	Loss 0.5142 (0.4865)	Pixel Prec 0.8264 (0.8422)	Exact Prec 0.0625 (0.1648)	
+Epoch: [140][0/4] Time 0.001 (0.001) Loss 0.7345 (0.7345) Pixel Acc 0.7986 (0.7986) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7510
+
+Epoch: [150][0/14]	Time 0.002 (0.002)	Loss 0.4281 (0.4281)	Pixel Prec 0.8611 (0.8611)	Exact Prec 0.2500 (0.2500)	
+Epoch: [150][10/14]	Time 0.002 (0.002)	Loss 0.4300 (0.4710)	Pixel Prec 0.8542 (0.8504)	Exact Prec 0.2500 (0.1705)	
+Epoch: [150][0/4] Time 0.001 (0.001) Loss 0.7230 (0.7230) Pixel Acc 0.8056 (0.8056) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7572
+
+Epoch: [160][0/14]	Time 0.002 (0.002)	Loss 0.4962 (0.4962)	Pixel Prec 0.8542 (0.8542)	Exact Prec 0.2500 (0.2500)	
+Epoch: [160][10/14]	Time 0.002 (0.002)	Loss 0.5179 (0.4620)	Pixel Prec 0.8264 (0.8554)	Exact Prec 0.1875 (0.1932)	
+Epoch: [160][0/4] Time 0.001 (0.001) Loss 0.7122 (0.7122) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7634
+
+Epoch: [170][0/14]	Time 0.002 (0.002)	Loss 0.4761 (0.4761)	Pixel Prec 0.8403 (0.8403)	Exact Prec 0.0625 (0.0625)	
+Epoch: [170][10/14]	Time 0.002 (0.002)	Loss 0.4743 (0.4488)	Pixel Prec 0.8194 (0.8586)	Exact Prec 0.0625 (0.1875)	
+Epoch: [170][0/4] Time 0.000 (0.000) Loss 0.7014 (0.7014) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7613
+
+Epoch: [180][0/14]	Time 0.002 (0.002)	Loss 0.4631 (0.4631)	Pixel Prec 0.8403 (0.8403)	Exact Prec 0.1250 (0.1250)	
+Epoch: [180][10/14]	Time 0.002 (0.002)	Loss 0.3718 (0.4398)	Pixel Prec 0.8958 (0.8573)	Exact Prec 0.3125 (0.1932)	
+Epoch: [180][0/4] Time 0.001 (0.001) Loss 0.6929 (0.6929) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7654
+
+Epoch: [190][0/14]	Time 0.002 (0.002)	Loss 0.4516 (0.4516)	Pixel Prec 0.8264 (0.8264)	Exact Prec 0.1250 (0.1250)	
+Epoch: [190][10/14]	Time 0.002 (0.002)	Loss 0.4251 (0.4212)	Pixel Prec 0.8472 (0.8617)	Exact Prec 0.2500 (0.2102)	
+Epoch: [190][0/4] Time 0.001 (0.001) Loss 0.6833 (0.6833) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7675
+
+Epoch: [200][0/14]	Time 0.001 (0.001)	Loss 0.4714 (0.4714)	Pixel Prec 0.8264 (0.8264)	Exact Prec 0.1250 (0.1250)	
+Epoch: [200][10/14]	Time 0.002 (0.001)	Loss 0.4087 (0.4145)	Pixel Prec 0.8819 (0.8699)	Exact Prec 0.2500 (0.2443)	
+Epoch: [200][0/4] Time 0.000 (0.000) Loss 0.6755 (0.6755) Pixel Acc 0.8056 (0.8056) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7675
+
+Epoch: [210][0/14]	Time 0.002 (0.002)	Loss 0.3489 (0.3489)	Pixel Prec 0.9097 (0.9097)	Exact Prec 0.3125 (0.3125)	
+Epoch: [210][10/14]	Time 0.001 (0.001)	Loss 0.4115 (0.4055)	Pixel Prec 0.8611 (0.8687)	Exact Prec 0.2500 (0.2443)	
+Epoch: [210][0/4] Time 0.000 (0.000) Loss 0.6661 (0.6661) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7737
+
+Epoch: [220][0/14]	Time 0.002 (0.002)	Loss 0.3660 (0.3660)	Pixel Prec 0.9028 (0.9028)	Exact Prec 0.3125 (0.3125)	
+Epoch: [220][10/14]	Time 0.001 (0.001)	Loss 0.3458 (0.3794)	Pixel Prec 0.9097 (0.8801)	Exact Prec 0.4375 (0.2784)	
+Epoch: [220][0/4] Time 0.001 (0.001) Loss 0.6602 (0.6602) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7778
+
+Epoch: [230][0/14]	Time 0.001 (0.001)	Loss 0.2986 (0.2986)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.4375 (0.4375)	
+Epoch: [230][10/14]	Time 0.001 (0.002)	Loss 0.3719 (0.3762)	Pixel Prec 0.8958 (0.8813)	Exact Prec 0.3125 (0.2614)	
+Epoch: [230][0/4] Time 0.001 (0.001) Loss 0.6515 (0.6515) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7819
+
+Epoch: [240][0/14]	Time 0.001 (0.001)	Loss 0.3961 (0.3961)	Pixel Prec 0.8958 (0.8958)	Exact Prec 0.2500 (0.2500)	
+Epoch: [240][10/14]	Time 0.002 (0.001)	Loss 0.3980 (0.3633)	Pixel Prec 0.8750 (0.8864)	Exact Prec 0.1875 (0.2898)	
+Epoch: [240][0/4] Time 0.001 (0.001) Loss 0.6428 (0.6428) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7819
+
+Epoch: [250][0/14]	Time 0.002 (0.002)	Loss 0.2849 (0.2849)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.4375 (0.4375)	
+Epoch: [250][10/14]	Time 0.002 (0.001)	Loss 0.3084 (0.3481)	Pixel Prec 0.9375 (0.8965)	Exact Prec 0.5000 (0.3352)	
+Epoch: [250][0/4] Time 0.001 (0.001) Loss 0.6358 (0.6358) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7840
+
+Epoch: [260][0/14]	Time 0.001 (0.001)	Loss 0.3531 (0.3531)	Pixel Prec 0.8889 (0.8889)	Exact Prec 0.2500 (0.2500)	
+Epoch: [260][10/14]	Time 0.001 (0.001)	Loss 0.2960 (0.3463)	Pixel Prec 0.9028 (0.8895)	Exact Prec 0.3125 (0.3125)	
+Epoch: [260][0/4] Time 0.001 (0.001) Loss 0.6275 (0.6275) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7840
+
+Epoch: [270][0/14]	Time 0.002 (0.002)	Loss 0.3487 (0.3487)	Pixel Prec 0.9097 (0.9097)	Exact Prec 0.4375 (0.4375)	
+Epoch: [270][10/14]	Time 0.002 (0.002)	Loss 0.3732 (0.3394)	Pixel Prec 0.8681 (0.8958)	Exact Prec 0.3125 (0.3295)	
+Epoch: [270][0/4] Time 0.001 (0.001) Loss 0.6223 (0.6223) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7860
+
+Epoch: [280][0/14]	Time 0.002 (0.002)	Loss 0.3317 (0.3317)	Pixel Prec 0.8819 (0.8819)	Exact Prec 0.2500 (0.2500)	
+Epoch: [280][10/14]	Time 0.002 (0.002)	Loss 0.3056 (0.3326)	Pixel Prec 0.9028 (0.8965)	Exact Prec 0.3125 (0.3182)	
+Epoch: [280][0/4] Time 0.001 (0.001) Loss 0.6160 (0.6160) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7881
+
+Epoch: [290][0/14]	Time 0.002 (0.002)	Loss 0.2991 (0.2991)	Pixel Prec 0.9097 (0.9097)	Exact Prec 0.3750 (0.3750)	
+Epoch: [290][10/14]	Time 0.002 (0.002)	Loss 0.3019 (0.3176)	Pixel Prec 0.9028 (0.9028)	Exact Prec 0.5000 (0.3693)	
+Epoch: [290][0/4] Time 0.001 (0.001) Loss 0.6092 (0.6092) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7922
+
+Epoch: [300][0/14]	Time 0.002 (0.002)	Loss 0.3676 (0.3676)	Pixel Prec 0.8750 (0.8750)	Exact Prec 0.3750 (0.3750)	
+Epoch: [300][10/14]	Time 0.002 (0.002)	Loss 0.3127 (0.3068)	Pixel Prec 0.9167 (0.9047)	Exact Prec 0.3750 (0.3807)	
+Epoch: [300][0/4] Time 0.001 (0.001) Loss 0.6039 (0.6039) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7984
+
+Epoch: [310][0/14]	Time 0.002 (0.002)	Loss 0.2684 (0.2684)	Pixel Prec 0.9167 (0.9167)	Exact Prec 0.3750 (0.3750)	
+Epoch: [310][10/14]	Time 0.002 (0.002)	Loss 0.3052 (0.3023)	Pixel Prec 0.8889 (0.9072)	Exact Prec 0.2500 (0.3864)	
+Epoch: [310][0/4] Time 0.001 (0.001) Loss 0.5944 (0.5944) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7963
+
+Epoch: [320][0/14]	Time 0.001 (0.001)	Loss 0.2871 (0.2871)	Pixel Prec 0.9028 (0.9028)	Exact Prec 0.5000 (0.5000)	
+Epoch: [320][10/14]	Time 0.002 (0.001)	Loss 0.2231 (0.2787)	Pixel Prec 0.9444 (0.9230)	Exact Prec 0.5000 (0.5000)	
+Epoch: [320][0/4] Time 0.001 (0.001) Loss 0.5902 (0.5902) Pixel Acc 0.8194 (0.8194) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7984
+
+Epoch: [330][0/14]	Time 0.001 (0.001)	Loss 0.3045 (0.3045)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.3750 (0.3750)	
+Epoch: [330][10/14]	Time 0.002 (0.001)	Loss 0.2838 (0.2812)	Pixel Prec 0.9236 (0.9205)	Exact Prec 0.6250 (0.4773)	
+Epoch: [330][0/4] Time 0.000 (0.000) Loss 0.5852 (0.5852) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.7984
+
+Epoch: [340][0/14]	Time 0.001 (0.001)	Loss 0.2909 (0.2909)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.4375 (0.4375)	
+Epoch: [340][10/14]	Time 0.001 (0.001)	Loss 0.3004 (0.2774)	Pixel Prec 0.9028 (0.9198)	Exact Prec 0.3750 (0.4489)	
+Epoch: [340][0/4] Time 0.000 (0.000) Loss 0.5789 (0.5789) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8004
+
+Epoch: [350][0/14]	Time 0.002 (0.002)	Loss 0.2567 (0.2567)	Pixel Prec 0.9375 (0.9375)	Exact Prec 0.4375 (0.4375)	
+Epoch: [350][10/14]	Time 0.001 (0.001)	Loss 0.3230 (0.2622)	Pixel Prec 0.8889 (0.9255)	Exact Prec 0.4375 (0.4886)	
+Epoch: [350][0/4] Time 0.000 (0.000) Loss 0.5728 (0.5728) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8004
+
+Epoch: [360][0/14]	Time 0.001 (0.001)	Loss 0.2824 (0.2824)	Pixel Prec 0.8889 (0.8889)	Exact Prec 0.4375 (0.4375)	
+Epoch: [360][10/14]	Time 0.001 (0.002)	Loss 0.2763 (0.2490)	Pixel Prec 0.9097 (0.9268)	Exact Prec 0.3125 (0.5000)	
+Epoch: [360][0/4] Time 0.000 (0.000) Loss 0.5682 (0.5682) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8004
+
+Epoch: [370][0/14]	Time 0.002 (0.002)	Loss 0.2252 (0.2252)	Pixel Prec 0.9444 (0.9444)	Exact Prec 0.6250 (0.6250)	
+Epoch: [370][10/14]	Time 0.002 (0.002)	Loss 0.2246 (0.2582)	Pixel Prec 0.9375 (0.9287)	Exact Prec 0.5000 (0.5170)	
+Epoch: [370][0/4] Time 0.001 (0.001) Loss 0.5606 (0.5606) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8004
+
+Epoch: [380][0/14]	Time 0.002 (0.002)	Loss 0.2433 (0.2433)	Pixel Prec 0.9375 (0.9375)	Exact Prec 0.5625 (0.5625)	
+Epoch: [380][10/14]	Time 0.002 (0.001)	Loss 0.2560 (0.2479)	Pixel Prec 0.9167 (0.9331)	Exact Prec 0.5000 (0.5568)	
+Epoch: [380][0/4] Time 0.001 (0.001) Loss 0.5557 (0.5557) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8025
+
+Epoch: [390][0/14]	Time 0.001 (0.001)	Loss 0.2293 (0.2293)	Pixel Prec 0.9653 (0.9653)	Exact Prec 0.6875 (0.6875)	
+Epoch: [390][10/14]	Time 0.001 (0.001)	Loss 0.2486 (0.2309)	Pixel Prec 0.9583 (0.9438)	Exact Prec 0.6875 (0.6080)	
+Epoch: [390][0/4] Time 0.001 (0.001) Loss 0.5526 (0.5526) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8045
+
+Epoch: [400][0/14]	Time 0.001 (0.001)	Loss 0.1828 (0.1828)	Pixel Prec 0.9514 (0.9514)	Exact Prec 0.6250 (0.6250)	
+Epoch: [400][10/14]	Time 0.001 (0.002)	Loss 0.2412 (0.2229)	Pixel Prec 0.9375 (0.9451)	Exact Prec 0.5625 (0.6136)	
+Epoch: [400][0/4] Time 0.000 (0.000) Loss 0.5494 (0.5494) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8086
+
+Epoch: [410][0/14]	Time 0.001 (0.001)	Loss 0.2032 (0.2032)	Pixel Prec 0.9444 (0.9444)	Exact Prec 0.5625 (0.5625)	
+Epoch: [410][10/14]	Time 0.001 (0.002)	Loss 0.1785 (0.2206)	Pixel Prec 0.9583 (0.9444)	Exact Prec 0.6875 (0.6023)	
+Epoch: [410][0/4] Time 0.001 (0.001) Loss 0.5427 (0.5427) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8086
+
+Epoch: [420][0/14]	Time 0.002 (0.002)	Loss 0.2184 (0.2184)	Pixel Prec 0.9375 (0.9375)	Exact Prec 0.4375 (0.4375)	
+Epoch: [420][10/14]	Time 0.002 (0.002)	Loss 0.2345 (0.2178)	Pixel Prec 0.9167 (0.9457)	Exact Prec 0.5000 (0.6307)	
+Epoch: [420][0/4] Time 0.000 (0.000) Loss 0.5384 (0.5384) Pixel Acc 0.8125 (0.8125) Exact Acc 0.0625 (0.0625)
+* Prec : 0.8066
+
+Epoch: [430][0/14]	Time 0.002 (0.002)	Loss 0.2899 (0.2899)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.6250 (0.6250)	
+Epoch: [430][10/14]	Time 0.001 (0.002)	Loss 0.2184 (0.2142)	Pixel Prec 0.9514 (0.9463)	Exact Prec 0.7500 (0.6250)	
+Epoch: [430][0/4] Time 0.001 (0.001) Loss 0.5326 (0.5326) Pixel Acc 0.8194 (0.8194) Exact Acc 0.1250 (0.1250)
+* Prec : 0.8107
+
+Epoch: [440][0/14]	Time 0.002 (0.002)	Loss 0.2706 (0.2706)	Pixel Prec 0.9236 (0.9236)	Exact Prec 0.5625 (0.5625)	
+Epoch: [440][10/14]	Time 0.002 (0.002)	Loss 0.2119 (0.2130)	Pixel Prec 0.9306 (0.9419)	Exact Prec 0.5625 (0.6023)	
+Epoch: [440][0/4] Time 0.001 (0.001) Loss 0.5273 (0.5273) Pixel Acc 0.8194 (0.8194) Exact Acc 0.1250 (0.1250)
+* Prec : 0.8107
+
+Epoch: [450][0/14]	Time 0.002 (0.002)	Loss 0.2086 (0.2086)	Pixel Prec 0.9444 (0.9444)	Exact Prec 0.5625 (0.5625)	
+Epoch: [450][10/14]	Time 0.002 (0.001)	Loss 0.2150 (0.2033)	Pixel Prec 0.9583 (0.9476)	Exact Prec 0.6875 (0.6420)	
+Epoch: [450][0/4] Time 0.000 (0.000) Loss 0.5233 (0.5233) Pixel Acc 0.8264 (0.8264) Exact Acc 0.1250 (0.1250)
+* Prec : 0.8169
+
+Epoch: [460][0/14]	Time 0.001 (0.001)	Loss 0.1897 (0.1897)	Pixel Prec 0.9583 (0.9583)	Exact Prec 0.7500 (0.7500)	
+Epoch: [460][10/14]	Time 0.002 (0.002)	Loss 0.1815 (0.1894)	Pixel Prec 0.9792 (0.9577)	Exact Prec 0.8125 (0.6989)	
+Epoch: [460][0/4] Time 0.001 (0.001) Loss 0.5197 (0.5197) Pixel Acc 0.8264 (0.8264) Exact Acc 0.1250 (0.1250)
+* Prec : 0.8210
+
+Epoch: [470][0/14]	Time 0.001 (0.001)	Loss 0.1749 (0.1749)	Pixel Prec 0.9583 (0.9583)	Exact Prec 0.6875 (0.6875)	
+Epoch: [470][10/14]	Time 0.002 (0.002)	Loss 0.1470 (0.1858)	Pixel Prec 0.9861 (0.9564)	Exact Prec 0.8750 (0.6818)	
+Epoch: [470][0/4] Time 0.001 (0.001) Loss 0.5164 (0.5164) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8210
+
+Epoch: [480][0/14]	Time 0.002 (0.002)	Loss 0.1866 (0.1866)	Pixel Prec 0.9653 (0.9653)	Exact Prec 0.7500 (0.7500)	
+Epoch: [480][10/14]	Time 0.002 (0.002)	Loss 0.2045 (0.1883)	Pixel Prec 0.9444 (0.9527)	Exact Prec 0.6250 (0.6534)	
+Epoch: [480][0/4] Time 0.000 (0.000) Loss 0.5112 (0.5112) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8251
+
+Epoch: [490][0/14]	Time 0.001 (0.001)	Loss 0.1763 (0.1763)	Pixel Prec 0.9722 (0.9722)	Exact Prec 0.7500 (0.7500)	
+Epoch: [490][10/14]	Time 0.002 (0.001)	Loss 0.1626 (0.1793)	Pixel Prec 0.9792 (0.9558)	Exact Prec 0.8125 (0.6648)	
+Epoch: [490][0/4] Time 0.001 (0.001) Loss 0.5057 (0.5057) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8210
+
+Epoch: [500][0/14]	Time 0.001 (0.001)	Loss 0.1585 (0.1585)	Pixel Prec 0.9792 (0.9792)	Exact Prec 0.8125 (0.8125)	
+Epoch: [500][10/14]	Time 0.001 (0.001)	Loss 0.1828 (0.1673)	Pixel Prec 0.9583 (0.9646)	Exact Prec 0.6250 (0.7273)	
+Epoch: [500][0/4] Time 0.000 (0.000) Loss 0.5015 (0.5015) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8272
+
+Epoch: [510][0/14]	Time 0.002 (0.002)	Loss 0.1723 (0.1723)	Pixel Prec 0.9375 (0.9375)	Exact Prec 0.6250 (0.6250)	
+Epoch: [510][10/14]	Time 0.002 (0.002)	Loss 0.1245 (0.1667)	Pixel Prec 0.9931 (0.9646)	Exact Prec 0.9375 (0.7330)	
+Epoch: [510][0/4] Time 0.001 (0.001) Loss 0.4982 (0.4982) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8272
+
+Epoch: [520][0/14]	Time 0.002 (0.002)	Loss 0.1993 (0.1993)	Pixel Prec 0.9514 (0.9514)	Exact Prec 0.6875 (0.6875)	
+Epoch: [520][10/14]	Time 0.001 (0.002)	Loss 0.1330 (0.1584)	Pixel Prec 0.9792 (0.9684)	Exact Prec 0.8125 (0.7727)	
+Epoch: [520][0/4] Time 0.000 (0.000) Loss 0.4935 (0.4935) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8272
+
+Epoch: [530][0/14]	Time 0.002 (0.002)	Loss 0.1633 (0.1633)	Pixel Prec 0.9444 (0.9444)	Exact Prec 0.5625 (0.5625)	
+Epoch: [530][10/14]	Time 0.002 (0.002)	Loss 0.1600 (0.1568)	Pixel Prec 0.9722 (0.9665)	Exact Prec 0.7500 (0.7500)	
+Epoch: [530][0/4] Time 0.000 (0.000) Loss 0.4898 (0.4898) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8313
+
+Epoch: [540][0/14]	Time 0.002 (0.002)	Loss 0.1878 (0.1878)	Pixel Prec 0.9444 (0.9444)	Exact Prec 0.5625 (0.5625)	
+Epoch: [540][10/14]	Time 0.002 (0.002)	Loss 0.1503 (0.1490)	Pixel Prec 0.9653 (0.9710)	Exact Prec 0.7500 (0.7841)	
+Epoch: [540][0/4] Time 0.001 (0.001) Loss 0.4849 (0.4849) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8272
+
+Epoch: [550][0/14]	Time 0.002 (0.002)	Loss 0.1153 (0.1153)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [550][10/14]	Time 0.001 (0.002)	Loss 0.1651 (0.1533)	Pixel Prec 0.9444 (0.9684)	Exact Prec 0.6250 (0.7614)	
+Epoch: [550][0/4] Time 0.000 (0.000) Loss 0.4817 (0.4817) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8313
+
+Epoch: [560][0/14]	Time 0.001 (0.001)	Loss 0.1563 (0.1563)	Pixel Prec 0.9583 (0.9583)	Exact Prec 0.6250 (0.6250)	
+Epoch: [560][10/14]	Time 0.001 (0.001)	Loss 0.1235 (0.1491)	Pixel Prec 0.9861 (0.9741)	Exact Prec 0.8750 (0.8011)	
+Epoch: [560][0/4] Time 0.001 (0.001) Loss 0.4784 (0.4784) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [570][0/14]	Time 0.001 (0.001)	Loss 0.1136 (0.1136)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [570][10/14]	Time 0.002 (0.002)	Loss 0.1225 (0.1433)	Pixel Prec 0.9931 (0.9716)	Exact Prec 0.9375 (0.7784)	
+Epoch: [570][0/4] Time 0.001 (0.001) Loss 0.4757 (0.4757) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [580][0/14]	Time 0.002 (0.002)	Loss 0.1737 (0.1737)	Pixel Prec 0.9722 (0.9722)	Exact Prec 0.8125 (0.8125)	
+Epoch: [580][10/14]	Time 0.001 (0.002)	Loss 0.1196 (0.1385)	Pixel Prec 0.9931 (0.9779)	Exact Prec 0.9375 (0.8295)	
+Epoch: [580][0/4] Time 0.001 (0.001) Loss 0.4720 (0.4720) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [590][0/14]	Time 0.002 (0.002)	Loss 0.1463 (0.1463)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.9375 (0.9375)	
+Epoch: [590][10/14]	Time 0.002 (0.002)	Loss 0.1525 (0.1337)	Pixel Prec 0.9653 (0.9779)	Exact Prec 0.6875 (0.8295)	
+Epoch: [590][0/4] Time 0.001 (0.001) Loss 0.4687 (0.4687) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [600][0/14]	Time 0.002 (0.002)	Loss 0.1310 (0.1310)	Pixel Prec 0.9792 (0.9792)	Exact Prec 0.8125 (0.8125)	
+Epoch: [600][10/14]	Time 0.001 (0.001)	Loss 0.1341 (0.1307)	Pixel Prec 0.9722 (0.9792)	Exact Prec 0.7500 (0.8352)	
+Epoch: [600][0/4] Time 0.000 (0.000) Loss 0.4647 (0.4647) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [610][0/14]	Time 0.001 (0.001)	Loss 0.1321 (0.1321)	Pixel Prec 0.9792 (0.9792)	Exact Prec 0.8750 (0.8750)	
+Epoch: [610][10/14]	Time 0.001 (0.001)	Loss 0.1455 (0.1214)	Pixel Prec 0.9653 (0.9823)	Exact Prec 0.6875 (0.8523)	
+Epoch: [610][0/4] Time 0.001 (0.001) Loss 0.4620 (0.4620) Pixel Acc 0.8333 (0.8333) Exact Acc 0.1875 (0.1875)
+* Prec : 0.8333
+
+Epoch: [620][0/14]	Time 0.002 (0.002)	Loss 0.0973 (0.0973)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [620][10/14]	Time 0.002 (0.002)	Loss 0.1194 (0.1235)	Pixel Prec 0.9792 (0.9823)	Exact Prec 0.8125 (0.8523)	
+Epoch: [620][0/4] Time 0.000 (0.000) Loss 0.4583 (0.4583) Pixel Acc 0.8472 (0.8472) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8395
+
+Epoch: [630][0/14]	Time 0.002 (0.002)	Loss 0.1060 (0.1060)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [630][10/14]	Time 0.002 (0.002)	Loss 0.1320 (0.1203)	Pixel Prec 0.9792 (0.9855)	Exact Prec 0.8125 (0.8807)	
+Epoch: [630][0/4] Time 0.001 (0.001) Loss 0.4552 (0.4552) Pixel Acc 0.8472 (0.8472) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8395
+
+Epoch: [640][0/14]	Time 0.002 (0.002)	Loss 0.1219 (0.1219)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [640][10/14]	Time 0.002 (0.002)	Loss 0.1144 (0.1187)	Pixel Prec 0.9861 (0.9867)	Exact Prec 0.8750 (0.8807)	
+Epoch: [640][0/4] Time 0.001 (0.001) Loss 0.4535 (0.4535) Pixel Acc 0.8542 (0.8542) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8416
+
+Epoch: [650][0/14]	Time 0.001 (0.001)	Loss 0.0853 (0.0853)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [650][10/14]	Time 0.001 (0.001)	Loss 0.0875 (0.1100)	Pixel Prec 0.9861 (0.9874)	Exact Prec 0.8750 (0.8920)	
+Epoch: [650][0/4] Time 0.000 (0.000) Loss 0.4513 (0.4513) Pixel Acc 0.8542 (0.8542) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8416
+
+Epoch: [660][0/14]	Time 0.002 (0.002)	Loss 0.1321 (0.1321)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [660][10/14]	Time 0.001 (0.001)	Loss 0.1033 (0.1067)	Pixel Prec 0.9861 (0.9899)	Exact Prec 0.8750 (0.9148)	
+Epoch: [660][0/4] Time 0.000 (0.000) Loss 0.4464 (0.4464) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8436
+
+Epoch: [670][0/14]	Time 0.002 (0.002)	Loss 0.1302 (0.1302)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [670][10/14]	Time 0.002 (0.002)	Loss 0.1136 (0.1057)	Pixel Prec 0.9861 (0.9886)	Exact Prec 0.8750 (0.9034)	
+Epoch: [670][0/4] Time 0.000 (0.000) Loss 0.4431 (0.4431) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8457
+
+Epoch: [680][0/14]	Time 0.002 (0.002)	Loss 0.0835 (0.0835)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [680][10/14]	Time 0.001 (0.002)	Loss 0.1124 (0.1062)	Pixel Prec 0.9722 (0.9893)	Exact Prec 0.7500 (0.9034)	
+Epoch: [680][0/4] Time 0.001 (0.001) Loss 0.4400 (0.4400) Pixel Acc 0.8542 (0.8542) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8416
+
+Epoch: [690][0/14]	Time 0.002 (0.002)	Loss 0.0910 (0.0910)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [690][10/14]	Time 0.002 (0.002)	Loss 0.0906 (0.1018)	Pixel Prec 0.9792 (0.9899)	Exact Prec 0.8125 (0.9148)	
+Epoch: [690][0/4] Time 0.000 (0.000) Loss 0.4368 (0.4368) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8436
+
+Epoch: [700][0/14]	Time 0.002 (0.002)	Loss 0.0807 (0.0807)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [700][10/14]	Time 0.002 (0.002)	Loss 0.1052 (0.1023)	Pixel Prec 0.9931 (0.9886)	Exact Prec 0.9375 (0.9034)	
+Epoch: [700][0/4] Time 0.001 (0.001) Loss 0.4344 (0.4344) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8477
+
+Epoch: [710][0/14]	Time 0.001 (0.001)	Loss 0.0946 (0.0946)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [710][10/14]	Time 0.001 (0.001)	Loss 0.0984 (0.0957)	Pixel Prec 1.0000 (0.9924)	Exact Prec 1.0000 (0.9318)	
+Epoch: [710][0/4] Time 0.000 (0.000) Loss 0.4320 (0.4320) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8457
+
+Epoch: [720][0/14]	Time 0.002 (0.002)	Loss 0.0912 (0.0912)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [720][10/14]	Time 0.002 (0.002)	Loss 0.0963 (0.0931)	Pixel Prec 0.9792 (0.9899)	Exact Prec 0.8125 (0.9091)	
+Epoch: [720][0/4] Time 0.000 (0.000) Loss 0.4297 (0.4297) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8498
+
+Epoch: [730][0/14]	Time 0.002 (0.002)	Loss 0.0860 (0.0860)	Pixel Prec 0.9861 (0.9861)	Exact Prec 0.8750 (0.8750)	
+Epoch: [730][10/14]	Time 0.001 (0.001)	Loss 0.0691 (0.0914)	Pixel Prec 1.0000 (0.9918)	Exact Prec 1.0000 (0.9261)	
+Epoch: [730][0/4] Time 0.000 (0.000) Loss 0.4273 (0.4273) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8498
+
+Epoch: [740][0/14]	Time 0.001 (0.001)	Loss 0.0682 (0.0682)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [740][10/14]	Time 0.001 (0.001)	Loss 0.1437 (0.0904)	Pixel Prec 0.9653 (0.9918)	Exact Prec 0.6875 (0.9261)	
+Epoch: [740][0/4] Time 0.001 (0.001) Loss 0.4243 (0.4243) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8498
+
+Epoch: [750][0/14]	Time 0.002 (0.002)	Loss 0.0775 (0.0775)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [750][10/14]	Time 0.002 (0.002)	Loss 0.0914 (0.0848)	Pixel Prec 1.0000 (0.9943)	Exact Prec 1.0000 (0.9489)	
+Epoch: [750][0/4] Time 0.001 (0.001) Loss 0.4236 (0.4236) Pixel Acc 0.8611 (0.8611) Exact Acc 0.2500 (0.2500)
+* Prec : 0.8519
+
+Epoch: [760][0/14]	Time 0.002 (0.002)	Loss 0.0933 (0.0933)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [760][10/14]	Time 0.001 (0.001)	Loss 0.0975 (0.0851)	Pixel Prec 0.9792 (0.9949)	Exact Prec 0.8125 (0.9545)	
+Epoch: [760][0/4] Time 0.000 (0.000) Loss 0.4199 (0.4199) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [770][0/14]	Time 0.002 (0.002)	Loss 0.0676 (0.0676)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [770][10/14]	Time 0.001 (0.001)	Loss 0.0766 (0.0780)	Pixel Prec 1.0000 (0.9962)	Exact Prec 1.0000 (0.9659)	
+Epoch: [770][0/4] Time 0.000 (0.000) Loss 0.4179 (0.4179) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [780][0/14]	Time 0.002 (0.002)	Loss 0.0726 (0.0726)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [780][10/14]	Time 0.001 (0.001)	Loss 0.0958 (0.0813)	Pixel Prec 0.9861 (0.9968)	Exact Prec 0.8750 (0.9716)	
+Epoch: [780][0/4] Time 0.000 (0.000) Loss 0.4162 (0.4162) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [790][0/14]	Time 0.002 (0.002)	Loss 0.0720 (0.0720)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [790][10/14]	Time 0.001 (0.002)	Loss 0.0597 (0.0821)	Pixel Prec 1.0000 (0.9968)	Exact Prec 1.0000 (0.9716)	
+Epoch: [790][0/4] Time 0.000 (0.000) Loss 0.4146 (0.4146) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [800][0/14]	Time 0.001 (0.001)	Loss 0.0647 (0.0647)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [800][10/14]	Time 0.002 (0.002)	Loss 0.0780 (0.0742)	Pixel Prec 1.0000 (0.9987)	Exact Prec 1.0000 (0.9886)	
+Epoch: [800][0/4] Time 0.001 (0.001) Loss 0.4115 (0.4115) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [810][0/14]	Time 0.002 (0.002)	Loss 0.0561 (0.0561)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [810][10/14]	Time 0.001 (0.001)	Loss 0.0774 (0.0755)	Pixel Prec 0.9931 (0.9968)	Exact Prec 0.9375 (0.9716)	
+Epoch: [810][0/4] Time 0.000 (0.000) Loss 0.4099 (0.4099) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [820][0/14]	Time 0.001 (0.001)	Loss 0.0721 (0.0721)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [820][10/14]	Time 0.002 (0.001)	Loss 0.0867 (0.0711)	Pixel Prec 0.9931 (0.9968)	Exact Prec 0.9375 (0.9716)	
+Epoch: [820][0/4] Time 0.001 (0.001) Loss 0.4079 (0.4079) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [830][0/14]	Time 0.001 (0.001)	Loss 0.0581 (0.0581)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [830][10/14]	Time 0.001 (0.001)	Loss 0.0800 (0.0744)	Pixel Prec 1.0000 (0.9968)	Exact Prec 1.0000 (0.9716)	
+Epoch: [830][0/4] Time 0.000 (0.000) Loss 0.4060 (0.4060) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [840][0/14]	Time 0.002 (0.002)	Loss 0.0665 (0.0665)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [840][10/14]	Time 0.002 (0.002)	Loss 0.0666 (0.0692)	Pixel Prec 1.0000 (0.9968)	Exact Prec 1.0000 (0.9716)	
+Epoch: [840][0/4] Time 0.001 (0.001) Loss 0.4045 (0.4045) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [850][0/14]	Time 0.003 (0.003)	Loss 0.0653 (0.0653)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [850][10/14]	Time 0.001 (0.002)	Loss 0.0654 (0.0708)	Pixel Prec 1.0000 (0.9975)	Exact Prec 1.0000 (0.9773)	
+Epoch: [850][0/4] Time 0.000 (0.000) Loss 0.4025 (0.4025) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [860][0/14]	Time 0.002 (0.002)	Loss 0.0581 (0.0581)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [860][10/14]	Time 0.002 (0.002)	Loss 0.0647 (0.0677)	Pixel Prec 0.9931 (0.9975)	Exact Prec 0.9375 (0.9773)	
+Epoch: [860][0/4] Time 0.001 (0.001) Loss 0.4000 (0.4000) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [870][0/14]	Time 0.002 (0.002)	Loss 0.0610 (0.0610)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [870][10/14]	Time 0.002 (0.002)	Loss 0.0664 (0.0667)	Pixel Prec 1.0000 (0.9981)	Exact Prec 1.0000 (0.9830)	
+Epoch: [870][0/4] Time 0.001 (0.001) Loss 0.3987 (0.3987) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [880][0/14]	Time 0.001 (0.001)	Loss 0.0546 (0.0546)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [880][10/14]	Time 0.001 (0.001)	Loss 0.0527 (0.0662)	Pixel Prec 1.0000 (0.9975)	Exact Prec 1.0000 (0.9773)	
+Epoch: [880][0/4] Time 0.000 (0.000) Loss 0.3957 (0.3957) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [890][0/14]	Time 0.002 (0.002)	Loss 0.0562 (0.0562)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [890][10/14]	Time 0.001 (0.002)	Loss 0.0635 (0.0635)	Pixel Prec 0.9931 (0.9981)	Exact Prec 0.9375 (0.9830)	
+Epoch: [890][0/4] Time 0.001 (0.001) Loss 0.3932 (0.3932) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [900][0/14]	Time 0.001 (0.001)	Loss 0.0457 (0.0457)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [900][10/14]	Time 0.001 (0.001)	Loss 0.0588 (0.0620)	Pixel Prec 1.0000 (0.9975)	Exact Prec 1.0000 (0.9773)	
+Epoch: [900][0/4] Time 0.000 (0.000) Loss 0.3924 (0.3924) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [910][0/14]	Time 0.002 (0.002)	Loss 0.0634 (0.0634)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [910][10/14]	Time 0.002 (0.002)	Loss 0.0458 (0.0611)	Pixel Prec 1.0000 (0.9981)	Exact Prec 1.0000 (0.9830)	
+Epoch: [910][0/4] Time 0.002 (0.002) Loss 0.3910 (0.3910) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8539
+
+Epoch: [920][0/14]	Time 0.002 (0.002)	Loss 0.0735 (0.0735)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [920][10/14]	Time 0.002 (0.002)	Loss 0.0646 (0.0590)	Pixel Prec 0.9931 (0.9981)	Exact Prec 0.9375 (0.9830)	
+Epoch: [920][0/4] Time 0.001 (0.001) Loss 0.3897 (0.3897) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [930][0/14]	Time 0.002 (0.002)	Loss 0.0585 (0.0585)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [930][10/14]	Time 0.001 (0.002)	Loss 0.0844 (0.0565)	Pixel Prec 0.9931 (0.9987)	Exact Prec 0.9375 (0.9886)	
+Epoch: [930][0/4] Time 0.001 (0.001) Loss 0.3871 (0.3871) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [940][0/14]	Time 0.002 (0.002)	Loss 0.0705 (0.0705)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [940][10/14]	Time 0.001 (0.002)	Loss 0.0490 (0.0549)	Pixel Prec 1.0000 (0.9987)	Exact Prec 1.0000 (0.9886)	
+Epoch: [940][0/4] Time 0.000 (0.000) Loss 0.3863 (0.3863) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [950][0/14]	Time 0.001 (0.001)	Loss 0.0650 (0.0650)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [950][10/14]	Time 0.001 (0.001)	Loss 0.0484 (0.0535)	Pixel Prec 1.0000 (0.9987)	Exact Prec 1.0000 (0.9886)	
+Epoch: [950][0/4] Time 0.000 (0.000) Loss 0.3841 (0.3841) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [960][0/14]	Time 0.001 (0.001)	Loss 0.0378 (0.0378)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [960][10/14]	Time 0.002 (0.002)	Loss 0.0627 (0.0539)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [960][0/4] Time 0.000 (0.000) Loss 0.3834 (0.3834) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [970][0/14]	Time 0.002 (0.002)	Loss 0.0614 (0.0614)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [970][10/14]	Time 0.002 (0.001)	Loss 0.0530 (0.0536)	Pixel Prec 1.0000 (0.9981)	Exact Prec 1.0000 (0.9830)	
+Epoch: [970][0/4] Time 0.001 (0.001) Loss 0.3818 (0.3818) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8560
+
+Epoch: [980][0/14]	Time 0.002 (0.002)	Loss 0.0273 (0.0273)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [980][10/14]	Time 0.001 (0.001)	Loss 0.0470 (0.0503)	Pixel Prec 1.0000 (0.9987)	Exact Prec 1.0000 (0.9886)	
+Epoch: [980][0/4] Time 0.000 (0.000) Loss 0.3810 (0.3810) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8580
+
+Epoch: [990][0/14]	Time 0.002 (0.002)	Loss 0.0573 (0.0573)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [990][10/14]	Time 0.002 (0.002)	Loss 0.0521 (0.0513)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [990][0/4] Time 0.000 (0.000) Loss 0.3791 (0.3791) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8580
+
+Epoch: [1000][0/14]	Time 0.002 (0.002)	Loss 0.0438 (0.0438)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1000][10/14]	Time 0.002 (0.002)	Loss 0.0369 (0.0505)	Pixel Prec 1.0000 (0.9987)	Exact Prec 1.0000 (0.9886)	
+Epoch: [1000][0/4] Time 0.001 (0.001) Loss 0.3773 (0.3773) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8580
+
+Epoch: [1010][0/14]	Time 0.002 (0.002)	Loss 0.0456 (0.0456)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1010][10/14]	Time 0.002 (0.002)	Loss 0.0337 (0.0481)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [1010][0/4] Time 0.001 (0.001) Loss 0.3761 (0.3761) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8580
+
+Epoch: [1020][0/14]	Time 0.001 (0.001)	Loss 0.0599 (0.0599)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1020][10/14]	Time 0.001 (0.001)	Loss 0.0459 (0.0466)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [1020][0/4] Time 0.001 (0.001) Loss 0.3740 (0.3740) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8621
+
+Epoch: [1030][0/14]	Time 0.001 (0.001)	Loss 0.0425 (0.0425)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1030][10/14]	Time 0.002 (0.001)	Loss 0.0663 (0.0478)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [1030][0/4] Time 0.000 (0.000) Loss 0.3741 (0.3741) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8642
+
+Epoch: [1040][0/14]	Time 0.002 (0.002)	Loss 0.0429 (0.0429)	Pixel Prec 0.9931 (0.9931)	Exact Prec 0.9375 (0.9375)	
+Epoch: [1040][10/14]	Time 0.002 (0.002)	Loss 0.0389 (0.0455)	Pixel Prec 1.0000 (0.9994)	Exact Prec 1.0000 (0.9943)	
+Epoch: [1040][0/4] Time 0.001 (0.001) Loss 0.3728 (0.3728) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8642
+
+Epoch: [1050][0/14]	Time 0.002 (0.002)	Loss 0.0360 (0.0360)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1050][10/14]	Time 0.002 (0.002)	Loss 0.0496 (0.0469)	Pixel Prec 0.9931 (0.9994)	Exact Prec 0.9375 (0.9943)	
+Epoch: [1050][0/4] Time 0.001 (0.001) Loss 0.3714 (0.3714) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8621
+
+Epoch: [1060][0/14]	Time 0.001 (0.001)	Loss 0.0454 (0.0454)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1060][10/14]	Time 0.001 (0.002)	Loss 0.0408 (0.0466)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1060][0/4] Time 0.000 (0.000) Loss 0.3708 (0.3708) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8642
+
+Epoch: [1070][0/14]	Time 0.002 (0.002)	Loss 0.0440 (0.0440)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1070][10/14]	Time 0.001 (0.002)	Loss 0.0445 (0.0444)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1070][0/4] Time 0.000 (0.000) Loss 0.3693 (0.3693) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8663
+
+Epoch: [1080][0/14]	Time 0.002 (0.002)	Loss 0.0404 (0.0404)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1080][10/14]	Time 0.002 (0.002)	Loss 0.0343 (0.0424)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1080][0/4] Time 0.001 (0.001) Loss 0.3676 (0.3676) Pixel Acc 0.8681 (0.8681) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8642
+
+Epoch: [1090][0/14]	Time 0.002 (0.002)	Loss 0.0507 (0.0507)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1090][10/14]	Time 0.001 (0.002)	Loss 0.0336 (0.0427)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1090][0/4] Time 0.001 (0.001) Loss 0.3669 (0.3669) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1100][0/14]	Time 0.001 (0.001)	Loss 0.0423 (0.0423)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1100][10/14]	Time 0.002 (0.002)	Loss 0.0372 (0.0429)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1100][0/4] Time 0.000 (0.000) Loss 0.3663 (0.3663) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8663
+
+Epoch: [1110][0/14]	Time 0.002 (0.002)	Loss 0.0422 (0.0422)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1110][10/14]	Time 0.002 (0.002)	Loss 0.0402 (0.0412)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1110][0/4] Time 0.001 (0.001) Loss 0.3648 (0.3648) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1120][0/14]	Time 0.002 (0.002)	Loss 0.0419 (0.0419)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1120][10/14]	Time 0.001 (0.001)	Loss 0.0362 (0.0398)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1120][0/4] Time 0.001 (0.001) Loss 0.3640 (0.3640) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1130][0/14]	Time 0.001 (0.001)	Loss 0.0430 (0.0430)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1130][10/14]	Time 0.001 (0.002)	Loss 0.0347 (0.0402)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1130][0/4] Time 0.001 (0.001) Loss 0.3634 (0.3634) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1140][0/14]	Time 0.001 (0.001)	Loss 0.0354 (0.0354)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1140][10/14]	Time 0.002 (0.001)	Loss 0.0478 (0.0388)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1140][0/4] Time 0.001 (0.001) Loss 0.3624 (0.3624) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1150][0/14]	Time 0.001 (0.001)	Loss 0.0494 (0.0494)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1150][10/14]	Time 0.002 (0.001)	Loss 0.0365 (0.0391)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1150][0/4] Time 0.000 (0.000) Loss 0.3614 (0.3614) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1160][0/14]	Time 0.002 (0.002)	Loss 0.0408 (0.0408)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1160][10/14]	Time 0.002 (0.002)	Loss 0.0246 (0.0391)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1160][0/4] Time 0.001 (0.001) Loss 0.3604 (0.3604) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1170][0/14]	Time 0.001 (0.001)	Loss 0.0420 (0.0420)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1170][10/14]	Time 0.001 (0.001)	Loss 0.0321 (0.0379)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1170][0/4] Time 0.001 (0.001) Loss 0.3597 (0.3597) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1180][0/14]	Time 0.001 (0.001)	Loss 0.0417 (0.0417)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1180][10/14]	Time 0.002 (0.002)	Loss 0.0395 (0.0376)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1180][0/4] Time 0.001 (0.001) Loss 0.3592 (0.3592) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3125 (0.3125)
+* Prec : 0.8683
+
+Epoch: [1190][0/14]	Time 0.002 (0.002)	Loss 0.0296 (0.0296)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1190][10/14]	Time 0.002 (0.002)	Loss 0.0344 (0.0365)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1190][0/4] Time 0.000 (0.000) Loss 0.3582 (0.3582) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8704
+
+Epoch: [1200][0/14]	Time 0.001 (0.001)	Loss 0.0398 (0.0398)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1200][10/14]	Time 0.001 (0.001)	Loss 0.0323 (0.0369)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1200][0/4] Time 0.001 (0.001) Loss 0.3576 (0.3576) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8704
+
+Epoch: [1210][0/14]	Time 0.001 (0.001)	Loss 0.0321 (0.0321)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1210][10/14]	Time 0.002 (0.001)	Loss 0.0256 (0.0350)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1210][0/4] Time 0.001 (0.001) Loss 0.3569 (0.3569) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1220][0/14]	Time 0.001 (0.001)	Loss 0.0297 (0.0297)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1220][10/14]	Time 0.002 (0.001)	Loss 0.0283 (0.0337)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1220][0/4] Time 0.001 (0.001) Loss 0.3556 (0.3556) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8704
+
+Epoch: [1230][0/14]	Time 0.001 (0.001)	Loss 0.0354 (0.0354)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1230][10/14]	Time 0.001 (0.001)	Loss 0.0420 (0.0344)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1230][0/4] Time 0.001 (0.001) Loss 0.3550 (0.3550) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1240][0/14]	Time 0.002 (0.002)	Loss 0.0322 (0.0322)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1240][10/14]	Time 0.001 (0.002)	Loss 0.0396 (0.0342)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1240][0/4] Time 0.000 (0.000) Loss 0.3541 (0.3541) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1250][0/14]	Time 0.002 (0.002)	Loss 0.0414 (0.0414)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1250][10/14]	Time 0.002 (0.002)	Loss 0.0375 (0.0332)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1250][0/4] Time 0.001 (0.001) Loss 0.3531 (0.3531) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8704
+
+Epoch: [1260][0/14]	Time 0.001 (0.001)	Loss 0.0321 (0.0321)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1260][10/14]	Time 0.002 (0.002)	Loss 0.0259 (0.0333)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1260][0/4] Time 0.001 (0.001) Loss 0.3525 (0.3525) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1270][0/14]	Time 0.001 (0.001)	Loss 0.0417 (0.0417)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1270][10/14]	Time 0.002 (0.001)	Loss 0.0320 (0.0320)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1270][0/4] Time 0.001 (0.001) Loss 0.3520 (0.3520) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1280][0/14]	Time 0.001 (0.001)	Loss 0.0530 (0.0530)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1280][10/14]	Time 0.001 (0.001)	Loss 0.0298 (0.0323)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1280][0/4] Time 0.000 (0.000) Loss 0.3510 (0.3510) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1290][0/14]	Time 0.002 (0.002)	Loss 0.0368 (0.0368)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1290][10/14]	Time 0.002 (0.002)	Loss 0.0257 (0.0312)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1290][0/4] Time 0.000 (0.000) Loss 0.3505 (0.3505) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1300][0/14]	Time 0.002 (0.002)	Loss 0.0258 (0.0258)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1300][10/14]	Time 0.001 (0.002)	Loss 0.0275 (0.0303)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1300][0/4] Time 0.000 (0.000) Loss 0.3497 (0.3497) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8704
+
+Epoch: [1310][0/14]	Time 0.001 (0.001)	Loss 0.0301 (0.0301)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1310][10/14]	Time 0.001 (0.001)	Loss 0.0299 (0.0308)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1310][0/4] Time 0.000 (0.000) Loss 0.3483 (0.3483) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1320][0/14]	Time 0.001 (0.001)	Loss 0.0342 (0.0342)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1320][10/14]	Time 0.001 (0.001)	Loss 0.0289 (0.0301)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1320][0/4] Time 0.000 (0.000) Loss 0.3480 (0.3480) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1330][0/14]	Time 0.001 (0.001)	Loss 0.0259 (0.0259)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1330][10/14]	Time 0.001 (0.001)	Loss 0.0289 (0.0307)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1330][0/4] Time 0.001 (0.001) Loss 0.3479 (0.3479) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1340][0/14]	Time 0.002 (0.002)	Loss 0.0337 (0.0337)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1340][10/14]	Time 0.001 (0.002)	Loss 0.0356 (0.0296)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1340][0/4] Time 0.000 (0.000) Loss 0.3471 (0.3471) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8683
+
+Epoch: [1350][0/14]	Time 0.002 (0.002)	Loss 0.0290 (0.0290)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1350][10/14]	Time 0.001 (0.001)	Loss 0.0280 (0.0296)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1350][0/4] Time 0.000 (0.000) Loss 0.3464 (0.3464) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1360][0/14]	Time 0.001 (0.001)	Loss 0.0321 (0.0321)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1360][10/14]	Time 0.001 (0.001)	Loss 0.0293 (0.0292)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1360][0/4] Time 0.000 (0.000) Loss 0.3457 (0.3457) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8642
+
+Epoch: [1370][0/14]	Time 0.001 (0.001)	Loss 0.0329 (0.0329)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1370][10/14]	Time 0.001 (0.001)	Loss 0.0308 (0.0287)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1370][0/4] Time 0.000 (0.000) Loss 0.3452 (0.3452) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1380][0/14]	Time 0.002 (0.002)	Loss 0.0227 (0.0227)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1380][10/14]	Time 0.002 (0.002)	Loss 0.0251 (0.0283)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1380][0/4] Time 0.000 (0.000) Loss 0.3449 (0.3449) Pixel Acc 0.8750 (0.8750) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1390][0/14]	Time 0.002 (0.002)	Loss 0.0285 (0.0285)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1390][10/14]	Time 0.002 (0.001)	Loss 0.0277 (0.0280)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1390][0/4] Time 0.001 (0.001) Loss 0.3432 (0.3432) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1400][0/14]	Time 0.001 (0.001)	Loss 0.0263 (0.0263)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1400][10/14]	Time 0.002 (0.002)	Loss 0.0322 (0.0275)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1400][0/4] Time 0.001 (0.001) Loss 0.3420 (0.3420) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1410][0/14]	Time 0.002 (0.002)	Loss 0.0217 (0.0217)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1410][10/14]	Time 0.002 (0.002)	Loss 0.0285 (0.0272)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1410][0/4] Time 0.001 (0.001) Loss 0.3427 (0.3427) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1420][0/14]	Time 0.001 (0.001)	Loss 0.0227 (0.0227)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1420][10/14]	Time 0.001 (0.001)	Loss 0.0222 (0.0269)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1420][0/4] Time 0.001 (0.001) Loss 0.3420 (0.3420) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1430][0/14]	Time 0.001 (0.001)	Loss 0.0220 (0.0220)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1430][10/14]	Time 0.001 (0.001)	Loss 0.0279 (0.0265)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1430][0/4] Time 0.000 (0.000) Loss 0.3416 (0.3416) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1440][0/14]	Time 0.002 (0.002)	Loss 0.0297 (0.0297)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1440][10/14]	Time 0.001 (0.001)	Loss 0.0239 (0.0261)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1440][0/4] Time 0.000 (0.000) Loss 0.3413 (0.3413) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1450][0/14]	Time 0.002 (0.002)	Loss 0.0223 (0.0223)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1450][10/14]	Time 0.002 (0.002)	Loss 0.0280 (0.0266)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1450][0/4] Time 0.001 (0.001) Loss 0.3407 (0.3407) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1460][0/14]	Time 0.002 (0.002)	Loss 0.0289 (0.0289)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1460][10/14]	Time 0.002 (0.002)	Loss 0.0315 (0.0267)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1460][0/4] Time 0.001 (0.001) Loss 0.3406 (0.3406) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1470][0/14]	Time 0.002 (0.002)	Loss 0.0251 (0.0251)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1470][10/14]	Time 0.001 (0.002)	Loss 0.0276 (0.0254)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1470][0/4] Time 0.001 (0.001) Loss 0.3395 (0.3395) Pixel Acc 0.8819 (0.8819) Exact Acc 0.3750 (0.3750)
+* Prec : 0.8663
+
+Epoch: [1480][0/14]	Time 0.002 (0.002)	Loss 0.0303 (0.0303)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1480][10/14]	Time 0.002 (0.002)	Loss 0.0239 (0.0249)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1480][0/4] Time 0.001 (0.001) Loss 0.3394 (0.3394) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1490][0/14]	Time 0.001 (0.001)	Loss 0.0298 (0.0298)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1490][10/14]	Time 0.002 (0.002)	Loss 0.0268 (0.0252)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1490][0/4] Time 0.001 (0.001) Loss 0.3389 (0.3389) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1500][0/14]	Time 0.002 (0.002)	Loss 0.0268 (0.0268)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1500][10/14]	Time 0.002 (0.001)	Loss 0.0286 (0.0242)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1500][0/4] Time 0.001 (0.001) Loss 0.3376 (0.3376) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1510][0/14]	Time 0.001 (0.001)	Loss 0.0255 (0.0255)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1510][10/14]	Time 0.001 (0.001)	Loss 0.0263 (0.0247)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1510][0/4] Time 0.001 (0.001) Loss 0.3375 (0.3375) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1520][0/14]	Time 0.001 (0.001)	Loss 0.0251 (0.0251)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1520][10/14]	Time 0.001 (0.001)	Loss 0.0237 (0.0247)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1520][0/4] Time 0.001 (0.001) Loss 0.3373 (0.3373) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1530][0/14]	Time 0.002 (0.002)	Loss 0.0341 (0.0341)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1530][10/14]	Time 0.002 (0.001)	Loss 0.0200 (0.0240)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1530][0/4] Time 0.001 (0.001) Loss 0.3369 (0.3369) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1540][0/14]	Time 0.002 (0.002)	Loss 0.0235 (0.0235)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1540][10/14]	Time 0.001 (0.001)	Loss 0.0242 (0.0239)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1540][0/4] Time 0.001 (0.001) Loss 0.3362 (0.3362) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1550][0/14]	Time 0.002 (0.002)	Loss 0.0243 (0.0243)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1550][10/14]	Time 0.001 (0.001)	Loss 0.0250 (0.0240)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1550][0/4] Time 0.001 (0.001) Loss 0.3351 (0.3351) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1560][0/14]	Time 0.001 (0.001)	Loss 0.0235 (0.0235)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1560][10/14]	Time 0.001 (0.001)	Loss 0.0238 (0.0231)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1560][0/4] Time 0.000 (0.000) Loss 0.3345 (0.3345) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1570][0/14]	Time 0.002 (0.002)	Loss 0.0301 (0.0301)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1570][10/14]	Time 0.002 (0.002)	Loss 0.0241 (0.0230)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1570][0/4] Time 0.001 (0.001) Loss 0.3336 (0.3336) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1580][0/14]	Time 0.002 (0.002)	Loss 0.0243 (0.0243)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1580][10/14]	Time 0.001 (0.001)	Loss 0.0217 (0.0232)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1580][0/4] Time 0.000 (0.000) Loss 0.3334 (0.3334) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1590][0/14]	Time 0.002 (0.002)	Loss 0.0204 (0.0204)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1590][10/14]	Time 0.001 (0.001)	Loss 0.0261 (0.0226)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1590][0/4] Time 0.001 (0.001) Loss 0.3330 (0.3330) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1600][0/14]	Time 0.002 (0.002)	Loss 0.0214 (0.0214)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1600][10/14]	Time 0.001 (0.002)	Loss 0.0230 (0.0224)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1600][0/4] Time 0.001 (0.001) Loss 0.3330 (0.3330) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1610][0/14]	Time 0.002 (0.002)	Loss 0.0219 (0.0219)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1610][10/14]	Time 0.002 (0.002)	Loss 0.0235 (0.0226)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1610][0/4] Time 0.000 (0.000) Loss 0.3332 (0.3332) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1620][0/14]	Time 0.002 (0.002)	Loss 0.0227 (0.0227)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1620][10/14]	Time 0.002 (0.003)	Loss 0.0252 (0.0224)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1620][0/4] Time 0.001 (0.001) Loss 0.3326 (0.3326) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1630][0/14]	Time 0.001 (0.001)	Loss 0.0187 (0.0187)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1630][10/14]	Time 0.002 (0.002)	Loss 0.0228 (0.0216)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1630][0/4] Time 0.001 (0.001) Loss 0.3320 (0.3320) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1640][0/14]	Time 0.001 (0.001)	Loss 0.0228 (0.0228)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1640][10/14]	Time 0.001 (0.001)	Loss 0.0255 (0.0220)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1640][0/4] Time 0.001 (0.001) Loss 0.3312 (0.3312) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1650][0/14]	Time 0.001 (0.001)	Loss 0.0199 (0.0199)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1650][10/14]	Time 0.002 (0.002)	Loss 0.0214 (0.0212)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1650][0/4] Time 0.001 (0.001) Loss 0.3305 (0.3305) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1660][0/14]	Time 0.001 (0.001)	Loss 0.0170 (0.0170)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1660][10/14]	Time 0.001 (0.001)	Loss 0.0207 (0.0217)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1660][0/4] Time 0.001 (0.001) Loss 0.3305 (0.3305) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1670][0/14]	Time 0.001 (0.001)	Loss 0.0195 (0.0195)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1670][10/14]	Time 0.002 (0.002)	Loss 0.0242 (0.0210)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1670][0/4] Time 0.000 (0.000) Loss 0.3297 (0.3297) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1680][0/14]	Time 0.001 (0.001)	Loss 0.0152 (0.0152)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1680][10/14]	Time 0.001 (0.001)	Loss 0.0200 (0.0209)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1680][0/4] Time 0.000 (0.000) Loss 0.3295 (0.3295) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1690][0/14]	Time 0.002 (0.002)	Loss 0.0203 (0.0203)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1690][10/14]	Time 0.002 (0.002)	Loss 0.0235 (0.0202)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1690][0/4] Time 0.001 (0.001) Loss 0.3290 (0.3290) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8683
+
+Epoch: [1700][0/14]	Time 0.001 (0.001)	Loss 0.0224 (0.0224)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1700][10/14]	Time 0.002 (0.001)	Loss 0.0225 (0.0207)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1700][0/4] Time 0.001 (0.001) Loss 0.3286 (0.3286) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1710][0/14]	Time 0.001 (0.001)	Loss 0.0215 (0.0215)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1710][10/14]	Time 0.002 (0.001)	Loss 0.0194 (0.0199)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1710][0/4] Time 0.001 (0.001) Loss 0.3279 (0.3279) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1720][0/14]	Time 0.001 (0.001)	Loss 0.0214 (0.0214)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1720][10/14]	Time 0.001 (0.001)	Loss 0.0204 (0.0210)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1720][0/4] Time 0.000 (0.000) Loss 0.3279 (0.3279) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1730][0/14]	Time 0.001 (0.001)	Loss 0.0163 (0.0163)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1730][10/14]	Time 0.001 (0.001)	Loss 0.0239 (0.0195)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1730][0/4] Time 0.000 (0.000) Loss 0.3273 (0.3273) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1740][0/14]	Time 0.002 (0.002)	Loss 0.0212 (0.0212)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1740][10/14]	Time 0.001 (0.001)	Loss 0.0161 (0.0198)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1740][0/4] Time 0.000 (0.000) Loss 0.3268 (0.3268) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1750][0/14]	Time 0.001 (0.001)	Loss 0.0196 (0.0196)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1750][10/14]	Time 0.001 (0.001)	Loss 0.0229 (0.0202)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1750][0/4] Time 0.001 (0.001) Loss 0.3268 (0.3268) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1760][0/14]	Time 0.002 (0.002)	Loss 0.0235 (0.0235)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1760][10/14]	Time 0.002 (0.001)	Loss 0.0217 (0.0197)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1760][0/4] Time 0.001 (0.001) Loss 0.3262 (0.3262) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1770][0/14]	Time 0.001 (0.001)	Loss 0.0224 (0.0224)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1770][10/14]	Time 0.002 (0.002)	Loss 0.0207 (0.0193)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1770][0/4] Time 0.001 (0.001) Loss 0.3261 (0.3261) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1780][0/14]	Time 0.001 (0.001)	Loss 0.0201 (0.0201)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1780][10/14]	Time 0.001 (0.001)	Loss 0.0198 (0.0193)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1780][0/4] Time 0.000 (0.000) Loss 0.3253 (0.3253) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1790][0/14]	Time 0.001 (0.001)	Loss 0.0195 (0.0195)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1790][10/14]	Time 0.002 (0.002)	Loss 0.0197 (0.0199)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1790][0/4] Time 0.001 (0.001) Loss 0.3250 (0.3250) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1800][0/14]	Time 0.001 (0.001)	Loss 0.0219 (0.0219)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1800][10/14]	Time 0.001 (0.001)	Loss 0.0163 (0.0196)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1800][0/4] Time 0.000 (0.000) Loss 0.3246 (0.3246) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1810][0/14]	Time 0.001 (0.001)	Loss 0.0223 (0.0223)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1810][10/14]	Time 0.001 (0.001)	Loss 0.0166 (0.0190)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1810][0/4] Time 0.001 (0.001) Loss 0.3249 (0.3249) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1820][0/14]	Time 0.002 (0.002)	Loss 0.0160 (0.0160)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1820][10/14]	Time 0.002 (0.001)	Loss 0.0177 (0.0186)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1820][0/4] Time 0.001 (0.001) Loss 0.3241 (0.3241) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1830][0/14]	Time 0.001 (0.001)	Loss 0.0177 (0.0177)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1830][10/14]	Time 0.002 (0.002)	Loss 0.0184 (0.0189)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1830][0/4] Time 0.001 (0.001) Loss 0.3238 (0.3238) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1840][0/14]	Time 0.002 (0.002)	Loss 0.0184 (0.0184)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1840][10/14]	Time 0.001 (0.002)	Loss 0.0137 (0.0189)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1840][0/4] Time 0.000 (0.000) Loss 0.3234 (0.3234) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1850][0/14]	Time 0.002 (0.002)	Loss 0.0181 (0.0181)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1850][10/14]	Time 0.002 (0.001)	Loss 0.0195 (0.0188)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1850][0/4] Time 0.001 (0.001) Loss 0.3233 (0.3233) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1860][0/14]	Time 0.001 (0.001)	Loss 0.0211 (0.0211)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1860][10/14]	Time 0.001 (0.001)	Loss 0.0168 (0.0187)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1860][0/4] Time 0.000 (0.000) Loss 0.3231 (0.3231) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1870][0/14]	Time 0.001 (0.001)	Loss 0.0173 (0.0173)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1870][10/14]	Time 0.001 (0.001)	Loss 0.0201 (0.0182)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1870][0/4] Time 0.000 (0.000) Loss 0.3226 (0.3226) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1880][0/14]	Time 0.002 (0.002)	Loss 0.0204 (0.0204)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1880][10/14]	Time 0.002 (0.001)	Loss 0.0194 (0.0187)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1880][0/4] Time 0.001 (0.001) Loss 0.3221 (0.3221) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1890][0/14]	Time 0.002 (0.002)	Loss 0.0192 (0.0192)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1890][10/14]	Time 0.001 (0.002)	Loss 0.0192 (0.0186)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1890][0/4] Time 0.000 (0.000) Loss 0.3222 (0.3222) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1900][0/14]	Time 0.001 (0.001)	Loss 0.0140 (0.0140)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1900][10/14]	Time 0.002 (0.002)	Loss 0.0220 (0.0182)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1900][0/4] Time 0.001 (0.001) Loss 0.3218 (0.3218) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1910][0/14]	Time 0.001 (0.001)	Loss 0.0131 (0.0131)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1910][10/14]	Time 0.001 (0.001)	Loss 0.0169 (0.0171)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1910][0/4] Time 0.001 (0.001) Loss 0.3213 (0.3213) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1920][0/14]	Time 0.002 (0.002)	Loss 0.0163 (0.0163)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1920][10/14]	Time 0.002 (0.002)	Loss 0.0170 (0.0179)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1920][0/4] Time 0.001 (0.001) Loss 0.3210 (0.3210) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1930][0/14]	Time 0.002 (0.002)	Loss 0.0193 (0.0193)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1930][10/14]	Time 0.001 (0.002)	Loss 0.0192 (0.0181)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1930][0/4] Time 0.000 (0.000) Loss 0.3205 (0.3205) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1940][0/14]	Time 0.001 (0.001)	Loss 0.0146 (0.0146)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1940][10/14]	Time 0.002 (0.001)	Loss 0.0213 (0.0175)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1940][0/4] Time 0.001 (0.001) Loss 0.3203 (0.3203) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1950][0/14]	Time 0.001 (0.001)	Loss 0.0180 (0.0180)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1950][10/14]	Time 0.002 (0.001)	Loss 0.0181 (0.0176)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1950][0/4] Time 0.001 (0.001) Loss 0.3194 (0.3194) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1960][0/14]	Time 0.002 (0.002)	Loss 0.0181 (0.0181)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1960][10/14]	Time 0.002 (0.002)	Loss 0.0186 (0.0171)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1960][0/4] Time 0.001 (0.001) Loss 0.3193 (0.3193) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1970][0/14]	Time 0.001 (0.001)	Loss 0.0159 (0.0159)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1970][10/14]	Time 0.001 (0.001)	Loss 0.0180 (0.0168)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1970][0/4] Time 0.000 (0.000) Loss 0.3190 (0.3190) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1980][0/14]	Time 0.002 (0.002)	Loss 0.0182 (0.0182)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1980][10/14]	Time 0.002 (0.001)	Loss 0.0168 (0.0168)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1980][0/4] Time 0.001 (0.001) Loss 0.3189 (0.3189) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Epoch: [1990][0/14]	Time 0.001 (0.001)	Loss 0.0149 (0.0149)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1990][10/14]	Time 0.002 (0.002)	Loss 0.0214 (0.0171)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1990][0/4] Time 0.000 (0.000) Loss 0.3185 (0.3185) Pixel Acc 0.8889 (0.8889) Exact Acc 0.4375 (0.4375)
+* Prec : 0.8663
+
+Best Prec Acccuracy: 0.8704
+Trained config_minimal_task087 in 51.10168480873108 seconds
+Saved combined image: outputs/config_minimal_task087/all_examples.png
+Running config_minimal_task1 for task ../datasets/small_20/tasks/task016.json
+Training a model using configuration file configs/config_minimal_task1.yaml task ../datasets/small_20/tasks/task016.json
+{'batch_size': 16, 'learning_rate': 0.075, 'reg': 0.0005, 'epochs': 2000, 'steps': [8, 12], 'warmup': 0, 'momentum': 0.9, 'gamma': 0.1, 'model': 'Minimal', 'hidden_channels': [32, 64, 128], 'train_file': '../datasets/small_20/tasks/task016.json', 'pad_size': 0, 'loss_type': 'CE', 'loss_alpha': 1024.0, 'device': 'cpu', 'path_prefix': ''}
+Minimal(
+  (net): Sequential(
+    (0): Conv2d(10, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): ReLU()
+    (4): Conv2d(64, 10, kernel_size=(1, 1), stride=(1, 1))
+  )
+)
+Using loss CE
+Epoch: [0][0/14]	Time 0.001 (0.001)	Loss 2.2786 (2.2786)	Pixel Prec 0.2083 (0.2083)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][10/14]	Time 0.001 (0.001)	Loss 2.1678 (2.2368)	Pixel Prec 0.4236 (0.1989)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][0/4] Time 0.001 (0.001) Loss 2.0798 (2.0798) Pixel Acc 0.6181 (0.6181) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6049
+
+Epoch: [10][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [10][10/14]	Time 0.002 (0.001)	Loss 0.0004 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [10][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [20][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [20][10/14]	Time 0.002 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [20][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [30][0/14]	Time 0.001 (0.001)	Loss 0.0004 (0.0004)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [30][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [30][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [40][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [40][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [40][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [50][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [50][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [50][0/4] Time 0.000 (0.000) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [60][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [60][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [60][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [70][0/14]	Time 0.002 (0.002)	Loss 0.0004 (0.0004)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [70][10/14]	Time 0.002 (0.002)	Loss 0.0004 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [70][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [80][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [80][10/14]	Time 0.001 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [80][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [90][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [90][10/14]	Time 0.001 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [90][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [100][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [100][10/14]	Time 0.002 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [100][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [110][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [110][10/14]	Time 0.002 (0.002)	Loss 0.0004 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [110][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [120][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [120][10/14]	Time 0.002 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [120][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [130][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [130][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [130][0/4] Time 0.001 (0.001) Loss 0.0006 (0.0006) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [140][0/14]	Time 0.001 (0.001)	Loss 0.0004 (0.0004)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [140][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [140][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [150][0/14]	Time 0.002 (0.002)	Loss 0.0004 (0.0004)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [150][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [150][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [160][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [160][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [160][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [170][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [170][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [170][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [180][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [180][10/14]	Time 0.002 (0.002)	Loss 0.0004 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [180][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [190][0/14]	Time 0.001 (0.001)	Loss 0.0004 (0.0004)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [190][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [190][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [200][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [200][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [200][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [210][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [210][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [210][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [220][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [220][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [220][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [230][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [230][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [230][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [240][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [240][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [240][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [250][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [250][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [250][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [260][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [260][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [260][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [270][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [270][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [270][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [280][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [280][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [280][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [290][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [290][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [290][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [300][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [300][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [300][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [310][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [310][10/14]	Time 0.002 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [310][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [320][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [320][10/14]	Time 0.002 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [320][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [330][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [330][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [330][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [340][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [340][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [340][0/4] Time 0.001 (0.001) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [350][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [350][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [350][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [360][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [360][10/14]	Time 0.001 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [360][0/4] Time 0.000 (0.000) Loss 0.0007 (0.0007) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [370][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [370][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [370][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [380][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [380][10/14]	Time 0.002 (0.001)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [380][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [390][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [390][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [390][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [400][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [400][10/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [400][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [410][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [410][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [410][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [420][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [420][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [420][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [430][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [430][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [430][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [440][0/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [440][10/14]	Time 0.002 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [440][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [450][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [450][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [450][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [460][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [460][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [460][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [470][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [470][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [470][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [480][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [480][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [480][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [490][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [490][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [490][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [500][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [500][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [500][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [510][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [510][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [510][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [520][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [520][10/14]	Time 0.001 (0.002)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [520][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [530][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [530][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [530][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [540][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [540][10/14]	Time 0.001 (0.002)	Loss 0.0005 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [540][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [550][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [550][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [550][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [560][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [560][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [560][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [570][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [570][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [570][0/4] Time 0.000 (0.000) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [580][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [580][10/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [580][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [590][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [590][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [590][0/4] Time 0.001 (0.001) Loss 0.0008 (0.0008) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [600][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [600][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [600][0/4] Time 0.000 (0.000) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [610][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [610][10/14]	Time 0.001 (0.001)	Loss 0.0005 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [610][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [620][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [620][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [620][0/4] Time 0.000 (0.000) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [630][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [630][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [630][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [640][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [640][10/14]	Time 0.001 (0.002)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [640][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [650][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [650][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [650][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [660][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [660][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [660][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [670][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [670][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [670][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [680][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [680][10/14]	Time 0.002 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [680][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [690][0/14]	Time 0.002 (0.002)	Loss 0.0005 (0.0005)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [690][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [690][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [700][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [700][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [700][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [710][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [710][10/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [710][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [720][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [720][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [720][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [730][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [730][10/14]	Time 0.002 (0.001)	Loss 0.0006 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [730][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [740][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [740][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [740][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [750][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [750][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [750][0/4] Time 0.000 (0.000) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [760][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [760][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [760][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [770][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [770][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [770][0/4] Time 0.000 (0.000) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [780][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [780][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [780][0/4] Time 0.000 (0.000) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [790][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [790][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [790][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [800][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [800][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [800][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [810][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [810][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [810][0/4] Time 0.001 (0.001) Loss 0.0009 (0.0009) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [820][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [820][10/14]	Time 0.002 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [820][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [830][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [830][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [830][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [840][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [840][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [840][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [850][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [850][10/14]	Time 0.002 (0.001)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [850][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [860][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [860][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [860][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [870][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [870][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [870][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [880][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [880][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [880][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [890][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [890][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [890][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [900][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [900][10/14]	Time 0.002 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [900][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [910][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [910][10/14]	Time 0.002 (0.001)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [910][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [920][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [920][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [920][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [930][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [930][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [930][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [940][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [940][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [940][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [950][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [950][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [950][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [960][0/14]	Time 0.002 (0.002)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [960][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [960][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [970][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [970][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [970][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [980][0/14]	Time 0.001 (0.001)	Loss 0.0006 (0.0006)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [980][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [980][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [990][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [990][10/14]	Time 0.002 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [990][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1000][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1000][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1000][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1010][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1010][10/14]	Time 0.001 (0.002)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1010][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1020][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1020][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1020][0/4] Time 0.000 (0.000) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1030][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1030][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1030][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1040][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1040][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1040][0/4] Time 0.001 (0.001) Loss 0.0010 (0.0010) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1050][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1050][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1050][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1060][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1060][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1060][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1070][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1070][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1070][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1080][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1080][10/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1080][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1090][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1090][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1090][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1100][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1100][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1100][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1110][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1110][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1110][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1120][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1120][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1120][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1130][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1130][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1130][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1140][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1140][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1140][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1150][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1150][10/14]	Time 0.002 (0.001)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1150][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1160][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1160][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1160][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1170][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1170][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1170][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1180][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1180][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1180][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1190][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1190][10/14]	Time 0.002 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1190][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1200][0/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1200][10/14]	Time 0.002 (0.001)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1200][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1210][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1210][10/14]	Time 0.001 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1210][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1220][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1220][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1220][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1230][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1230][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1230][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1240][0/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1240][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1240][0/4] Time 0.001 (0.001) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1250][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1250][10/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1250][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1260][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1260][10/14]	Time 0.002 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1260][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1270][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1270][10/14]	Time 0.002 (0.002)	Loss 0.0007 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1270][0/4] Time 0.000 (0.000) Loss 0.0011 (0.0011) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1280][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1280][10/14]	Time 0.001 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1280][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1290][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1290][10/14]	Time 0.001 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1290][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1300][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1300][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1300][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1310][0/14]	Time 0.001 (0.001)	Loss 0.0008 (0.0008)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1310][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1310][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1320][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1320][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1320][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1330][0/14]	Time 0.001 (0.001)	Loss 0.0007 (0.0007)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1330][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1330][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1340][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1340][10/14]	Time 0.001 (0.002)	Loss 0.0008 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1340][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1350][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1350][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1350][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1360][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1360][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1360][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1370][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1370][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1370][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1380][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1380][10/14]	Time 0.002 (0.001)	Loss 0.0008 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1380][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1390][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1390][10/14]	Time 0.002 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1390][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1400][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1400][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1400][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1410][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1410][10/14]	Time 0.001 (0.002)	Loss 0.0011 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1410][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1420][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1420][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1420][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1430][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1430][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1430][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1440][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1440][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1440][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1450][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1450][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1450][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1460][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1460][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1460][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1470][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1470][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1470][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1480][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1480][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1480][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1490][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1490][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1490][0/4] Time 0.000 (0.000) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1500][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1500][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1500][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1510][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1510][10/14]	Time 0.001 (0.002)	Loss 0.0012 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1510][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1520][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1520][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1520][0/4] Time 0.001 (0.001) Loss 0.0012 (0.0012) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1530][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1530][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1530][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1540][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1540][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1540][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1550][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1550][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1550][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1560][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1560][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1560][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1570][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1570][10/14]	Time 0.002 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1570][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1580][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1580][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1580][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1590][0/14]	Time 0.002 (0.002)	Loss 0.0013 (0.0013)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1590][10/14]	Time 0.001 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1590][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1600][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1600][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1600][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1610][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1610][10/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1610][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1620][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1620][10/14]	Time 0.002 (0.001)	Loss 0.0011 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1620][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1630][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1630][10/14]	Time 0.001 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1630][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1640][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1640][10/14]	Time 0.001 (0.001)	Loss 0.0013 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1640][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1650][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1650][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1650][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1660][0/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0012)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1660][10/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1660][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1670][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1670][10/14]	Time 0.002 (0.002)	Loss 0.0008 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1670][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1680][0/14]	Time 0.001 (0.001)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1680][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1680][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1690][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1690][10/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1690][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1700][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1700][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1700][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1710][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1710][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1710][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1720][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1720][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1720][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1730][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1730][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1730][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1740][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1740][10/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1740][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1750][0/14]	Time 0.003 (0.003)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1750][10/14]	Time 0.002 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1750][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1760][0/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0012)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1760][10/14]	Time 0.002 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1760][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1770][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1770][10/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1770][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1780][0/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0012)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1780][10/14]	Time 0.002 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1780][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1790][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1790][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1790][0/4] Time 0.001 (0.001) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1800][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1800][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1800][0/4] Time 0.000 (0.000) Loss 0.0013 (0.0013) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1810][0/14]	Time 0.001 (0.001)	Loss 0.0013 (0.0013)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1810][10/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1810][0/4] Time 0.000 (0.000) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1820][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1820][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1820][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1830][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1830][10/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1830][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1840][0/14]	Time 0.002 (0.002)	Loss 0.0013 (0.0013)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1840][10/14]	Time 0.001 (0.001)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1840][0/4] Time 0.000 (0.000) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1850][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1850][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1850][0/4] Time 0.000 (0.000) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1860][0/14]	Time 0.002 (0.002)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1860][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1860][0/4] Time 0.000 (0.000) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1870][0/14]	Time 0.002 (0.002)	Loss 0.0009 (0.0009)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1870][10/14]	Time 0.001 (0.002)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1870][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1880][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1880][10/14]	Time 0.001 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1880][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1890][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1890][10/14]	Time 0.002 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1890][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1900][0/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1900][10/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1900][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1910][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1910][10/14]	Time 0.001 (0.001)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1910][0/4] Time 0.000 (0.000) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1920][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1920][10/14]	Time 0.001 (0.001)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1920][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1930][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1930][10/14]	Time 0.001 (0.001)	Loss 0.0013 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1930][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1940][0/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0012)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1940][10/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1940][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1950][0/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1950][10/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1950][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1960][0/14]	Time 0.002 (0.002)	Loss 0.0013 (0.0013)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1960][10/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1960][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1970][0/14]	Time 0.002 (0.002)	Loss 0.0012 (0.0012)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1970][10/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1970][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1980][0/14]	Time 0.002 (0.002)	Loss 0.0014 (0.0014)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1980][10/14]	Time 0.001 (0.002)	Loss 0.0012 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1980][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Epoch: [1990][0/14]	Time 0.001 (0.001)	Loss 0.0010 (0.0010)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1990][10/14]	Time 0.002 (0.002)	Loss 0.0011 (0.0011)	Pixel Prec 1.0000 (1.0000)	Exact Prec 1.0000 (1.0000)	
+Epoch: [1990][0/4] Time 0.001 (0.001) Loss 0.0014 (0.0014) Pixel Acc 1.0000 (1.0000) Exact Acc 1.0000 (1.0000)
+* Prec : 1.0000
+
+Best Prec Acccuracy: 1.0000
+Trained config_minimal_task016 in 49.92623472213745 seconds
+Saved combined image: outputs/config_minimal_task016/all_examples.png
+Running config_minimal_task1 for task ../datasets/small_20/tasks/task001.json
+Training a model using configuration file configs/config_minimal_task1.yaml task ../datasets/small_20/tasks/task001.json
+{'batch_size': 16, 'learning_rate': 0.075, 'reg': 0.0005, 'epochs': 2000, 'steps': [8, 12], 'warmup': 0, 'momentum': 0.9, 'gamma': 0.1, 'model': 'Minimal', 'hidden_channels': [32, 64, 128], 'train_file': '../datasets/small_20/tasks/task001.json', 'pad_size': 0, 'loss_type': 'CE', 'loss_alpha': 1024.0, 'device': 'cpu', 'path_prefix': ''}
+Minimal(
+  (net): Sequential(
+    (0): Conv2d(10, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): ReLU()
+    (4): Conv2d(64, 10, kernel_size=(1, 1), stride=(1, 1))
+  )
+)
+Using loss CE
+Epoch: [0][0/14]	Time 0.006 (0.006)	Loss 2.3095 (2.3095)	Pixel Prec 0.0926 (0.0926)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][10/14]	Time 0.003 (0.003)	Loss 1.2442 (1.8539)	Pixel Prec 0.7060 (0.5650)	Exact Prec 0.0000 (0.0000)	
+Epoch: [0][0/4] Time 0.001 (0.001) Loss 1.7759 (1.7759) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [10][0/14]	Time 0.003 (0.003)	Loss 1.5820 (1.5820)	Pixel Prec 0.5934 (0.5934)	Exact Prec 0.0000 (0.0000)	
+Epoch: [10][10/14]	Time 0.002 (0.002)	Loss 1.1933 (1.3215)	Pixel Prec 0.7253 (0.6810)	Exact Prec 0.0000 (0.0000)	
+Epoch: [10][0/4] Time 0.001 (0.001) Loss 1.5313 (1.5313) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [20][0/14]	Time 0.003 (0.003)	Loss 1.2500 (1.2500)	Pixel Prec 0.7037 (0.7037)	Exact Prec 0.0000 (0.0000)	
+Epoch: [20][10/14]	Time 0.002 (0.003)	Loss 1.6544 (1.3762)	Pixel Prec 0.5833 (0.6604)	Exact Prec 0.0000 (0.0000)	
+Epoch: [20][0/4] Time 0.001 (0.001) Loss 1.5301 (1.5301) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [30][0/14]	Time 0.003 (0.003)	Loss 1.6820 (1.6820)	Pixel Prec 0.5463 (0.5463)	Exact Prec 0.0000 (0.0000)	
+Epoch: [30][10/14]	Time 0.002 (0.003)	Loss 1.2962 (1.3130)	Pixel Prec 0.6952 (0.6835)	Exact Prec 0.0000 (0.0000)	
+Epoch: [30][0/4] Time 0.001 (0.001) Loss 1.5304 (1.5304) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [40][0/14]	Time 0.003 (0.003)	Loss 1.4744 (1.4744)	Pixel Prec 0.6211 (0.6211)	Exact Prec 0.0000 (0.0000)	
+Epoch: [40][10/14]	Time 0.003 (0.002)	Loss 1.4764 (1.3462)	Pixel Prec 0.6235 (0.6700)	Exact Prec 0.0000 (0.0000)	
+Epoch: [40][0/4] Time 0.001 (0.001) Loss 1.5306 (1.5306) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [50][0/14]	Time 0.002 (0.002)	Loss 1.6827 (1.6827)	Pixel Prec 0.5710 (0.5710)	Exact Prec 0.0000 (0.0000)	
+Epoch: [50][10/14]	Time 0.003 (0.002)	Loss 1.3155 (1.3120)	Pixel Prec 0.6674 (0.6815)	Exact Prec 0.0000 (0.0000)	
+Epoch: [50][0/4] Time 0.002 (0.002) Loss 1.5307 (1.5307) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [60][0/14]	Time 0.002 (0.002)	Loss 1.0668 (1.0668)	Pixel Prec 0.7492 (0.7492)	Exact Prec 0.0000 (0.0000)	
+Epoch: [60][10/14]	Time 0.004 (0.003)	Loss 1.4296 (1.3172)	Pixel Prec 0.6512 (0.6794)	Exact Prec 0.0000 (0.0000)	
+Epoch: [60][0/4] Time 0.001 (0.001) Loss 1.5304 (1.5304) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [70][0/14]	Time 0.003 (0.003)	Loss 1.4331 (1.4331)	Pixel Prec 0.6296 (0.6296)	Exact Prec 0.0000 (0.0000)	
+Epoch: [70][10/14]	Time 0.003 (0.003)	Loss 1.4800 (1.3325)	Pixel Prec 0.6188 (0.6766)	Exact Prec 0.0000 (0.0000)	
+Epoch: [70][0/4] Time 0.001 (0.001) Loss 1.5304 (1.5304) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [80][0/14]	Time 0.003 (0.003)	Loss 1.3071 (1.3071)	Pixel Prec 0.6713 (0.6713)	Exact Prec 0.0000 (0.0000)	
+Epoch: [80][10/14]	Time 0.002 (0.003)	Loss 1.4750 (1.3301)	Pixel Prec 0.6273 (0.6763)	Exact Prec 0.0000 (0.0000)	
+Epoch: [80][0/4] Time 0.001 (0.001) Loss 1.5306 (1.5306) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [90][0/14]	Time 0.002 (0.002)	Loss 1.2247 (1.2247)	Pixel Prec 0.7191 (0.7191)	Exact Prec 0.0000 (0.0000)	
+Epoch: [90][10/14]	Time 0.003 (0.002)	Loss 1.0852 (1.3372)	Pixel Prec 0.7523 (0.6746)	Exact Prec 0.0000 (0.0000)	
+Epoch: [90][0/4] Time 0.001 (0.001) Loss 1.5305 (1.5305) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [100][0/14]	Time 0.002 (0.002)	Loss 1.3595 (1.3595)	Pixel Prec 0.6829 (0.6829)	Exact Prec 0.0000 (0.0000)	
+Epoch: [100][10/14]	Time 0.003 (0.003)	Loss 1.2643 (1.3064)	Pixel Prec 0.7037 (0.6831)	Exact Prec 0.0000 (0.0000)	
+Epoch: [100][0/4] Time 0.001 (0.001) Loss 1.5301 (1.5301) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [110][0/14]	Time 0.002 (0.002)	Loss 1.0349 (1.0349)	Pixel Prec 0.7801 (0.7801)	Exact Prec 0.0000 (0.0000)	
+Epoch: [110][10/14]	Time 0.003 (0.003)	Loss 1.3805 (1.3158)	Pixel Prec 0.6466 (0.6788)	Exact Prec 0.0000 (0.0000)	
+Epoch: [110][0/4] Time 0.001 (0.001) Loss 1.5300 (1.5300) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [120][0/14]	Time 0.003 (0.003)	Loss 1.2818 (1.2818)	Pixel Prec 0.6890 (0.6890)	Exact Prec 0.0000 (0.0000)	
+Epoch: [120][10/14]	Time 0.002 (0.003)	Loss 1.0597 (1.3191)	Pixel Prec 0.7708 (0.6785)	Exact Prec 0.0000 (0.0000)	
+Epoch: [120][0/4] Time 0.001 (0.001) Loss 1.5296 (1.5296) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [130][0/14]	Time 0.003 (0.003)	Loss 1.5218 (1.5218)	Pixel Prec 0.6026 (0.6026)	Exact Prec 0.0000 (0.0000)	
+Epoch: [130][10/14]	Time 0.003 (0.003)	Loss 1.1035 (1.3375)	Pixel Prec 0.7492 (0.6720)	Exact Prec 0.0000 (0.0000)	
+Epoch: [130][0/4] Time 0.001 (0.001) Loss 1.5294 (1.5294) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [140][0/14]	Time 0.003 (0.003)	Loss 1.4171 (1.4171)	Pixel Prec 0.6412 (0.6412)	Exact Prec 0.0000 (0.0000)	
+Epoch: [140][10/14]	Time 0.003 (0.003)	Loss 1.7199 (1.3175)	Pixel Prec 0.5610 (0.6802)	Exact Prec 0.0000 (0.0000)	
+Epoch: [140][0/4] Time 0.001 (0.001) Loss 1.5293 (1.5293) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [150][0/14]	Time 0.002 (0.002)	Loss 1.1835 (1.1835)	Pixel Prec 0.7253 (0.7253)	Exact Prec 0.0000 (0.0000)	
+Epoch: [150][10/14]	Time 0.003 (0.003)	Loss 1.2735 (1.3330)	Pixel Prec 0.6898 (0.6731)	Exact Prec 0.0000 (0.0000)	
+Epoch: [150][0/4] Time 0.001 (0.001) Loss 1.5288 (1.5288) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [160][0/14]	Time 0.002 (0.002)	Loss 1.3951 (1.3951)	Pixel Prec 0.6590 (0.6590)	Exact Prec 0.0000 (0.0000)	
+Epoch: [160][10/14]	Time 0.003 (0.002)	Loss 1.5734 (1.3313)	Pixel Prec 0.6019 (0.6744)	Exact Prec 0.0000 (0.0000)	
+Epoch: [160][0/4] Time 0.001 (0.001) Loss 1.5287 (1.5287) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [170][0/14]	Time 0.002 (0.002)	Loss 1.4585 (1.4585)	Pixel Prec 0.6281 (0.6281)	Exact Prec 0.0000 (0.0000)	
+Epoch: [170][10/14]	Time 0.003 (0.002)	Loss 1.2898 (1.3092)	Pixel Prec 0.6898 (0.6816)	Exact Prec 0.0000 (0.0000)	
+Epoch: [170][0/4] Time 0.001 (0.001) Loss 1.5287 (1.5287) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [180][0/14]	Time 0.003 (0.003)	Loss 1.3532 (1.3532)	Pixel Prec 0.6620 (0.6620)	Exact Prec 0.0000 (0.0000)	
+Epoch: [180][10/14]	Time 0.003 (0.003)	Loss 1.5549 (1.3641)	Pixel Prec 0.5949 (0.6634)	Exact Prec 0.0000 (0.0000)	
+Epoch: [180][0/4] Time 0.001 (0.001) Loss 1.5284 (1.5284) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [190][0/14]	Time 0.003 (0.003)	Loss 1.2059 (1.2059)	Pixel Prec 0.7091 (0.7091)	Exact Prec 0.0000 (0.0000)	
+Epoch: [190][10/14]	Time 0.003 (0.003)	Loss 1.5296 (1.3211)	Pixel Prec 0.6080 (0.6775)	Exact Prec 0.0000 (0.0000)	
+Epoch: [190][0/4] Time 0.001 (0.001) Loss 1.5284 (1.5284) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [200][0/14]	Time 0.002 (0.002)	Loss 1.1537 (1.1537)	Pixel Prec 0.7330 (0.7330)	Exact Prec 0.0000 (0.0000)	
+Epoch: [200][10/14]	Time 0.002 (0.002)	Loss 1.3747 (1.3378)	Pixel Prec 0.6620 (0.6730)	Exact Prec 0.0000 (0.0000)	
+Epoch: [200][0/4] Time 0.001 (0.001) Loss 1.5280 (1.5280) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [210][0/14]	Time 0.003 (0.003)	Loss 0.9759 (0.9759)	Pixel Prec 0.7917 (0.7917)	Exact Prec 0.0000 (0.0000)	
+Epoch: [210][10/14]	Time 0.003 (0.003)	Loss 1.3553 (1.3323)	Pixel Prec 0.6705 (0.6740)	Exact Prec 0.0000 (0.0000)	
+Epoch: [210][0/4] Time 0.001 (0.001) Loss 1.5277 (1.5277) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [220][0/14]	Time 0.003 (0.003)	Loss 1.6704 (1.6704)	Pixel Prec 0.5610 (0.5610)	Exact Prec 0.0000 (0.0000)	
+Epoch: [220][10/14]	Time 0.003 (0.003)	Loss 1.3341 (1.3635)	Pixel Prec 0.6705 (0.6629)	Exact Prec 0.0000 (0.0000)	
+Epoch: [220][0/4] Time 0.001 (0.001) Loss 1.5276 (1.5276) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [230][0/14]	Time 0.003 (0.003)	Loss 1.2841 (1.2841)	Pixel Prec 0.6875 (0.6875)	Exact Prec 0.0000 (0.0000)	
+Epoch: [230][10/14]	Time 0.003 (0.002)	Loss 1.3502 (1.3257)	Pixel Prec 0.6590 (0.6741)	Exact Prec 0.0000 (0.0000)	
+Epoch: [230][0/4] Time 0.001 (0.001) Loss 1.5273 (1.5273) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [240][0/14]	Time 0.002 (0.002)	Loss 1.5349 (1.5349)	Pixel Prec 0.5957 (0.5957)	Exact Prec 0.0000 (0.0000)	
+Epoch: [240][10/14]	Time 0.003 (0.002)	Loss 1.1735 (1.3468)	Pixel Prec 0.7238 (0.6685)	Exact Prec 0.0000 (0.0000)	
+Epoch: [240][0/4] Time 0.001 (0.001) Loss 1.5268 (1.5268) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [250][0/14]	Time 0.003 (0.003)	Loss 1.2340 (1.2340)	Pixel Prec 0.6983 (0.6983)	Exact Prec 0.0000 (0.0000)	
+Epoch: [250][10/14]	Time 0.003 (0.003)	Loss 1.3861 (1.3358)	Pixel Prec 0.6481 (0.6716)	Exact Prec 0.0000 (0.0000)	
+Epoch: [250][0/4] Time 0.001 (0.001) Loss 1.5268 (1.5268) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [260][0/14]	Time 0.003 (0.003)	Loss 1.4403 (1.4403)	Pixel Prec 0.6350 (0.6350)	Exact Prec 0.0000 (0.0000)	
+Epoch: [260][10/14]	Time 0.003 (0.003)	Loss 1.0282 (1.3399)	Pixel Prec 0.7762 (0.6705)	Exact Prec 0.0000 (0.0000)	
+Epoch: [260][0/4] Time 0.001 (0.001) Loss 1.5262 (1.5262) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [270][0/14]	Time 0.002 (0.002)	Loss 1.3639 (1.3639)	Pixel Prec 0.6644 (0.6644)	Exact Prec 0.0000 (0.0000)	
+Epoch: [270][10/14]	Time 0.003 (0.002)	Loss 1.7281 (1.3353)	Pixel Prec 0.5309 (0.6722)	Exact Prec 0.0000 (0.0000)	
+Epoch: [270][0/4] Time 0.001 (0.001) Loss 1.5258 (1.5258) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [280][0/14]	Time 0.002 (0.002)	Loss 1.3222 (1.3222)	Pixel Prec 0.6782 (0.6782)	Exact Prec 0.0000 (0.0000)	
+Epoch: [280][10/14]	Time 0.002 (0.003)	Loss 1.5090 (1.3544)	Pixel Prec 0.6096 (0.6653)	Exact Prec 0.0000 (0.0000)	
+Epoch: [280][0/4] Time 0.001 (0.001) Loss 1.5254 (1.5254) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [290][0/14]	Time 0.003 (0.003)	Loss 1.1434 (1.1434)	Pixel Prec 0.7461 (0.7461)	Exact Prec 0.0000 (0.0000)	
+Epoch: [290][10/14]	Time 0.002 (0.002)	Loss 1.2538 (1.3193)	Pixel Prec 0.6875 (0.6766)	Exact Prec 0.0000 (0.0000)	
+Epoch: [290][0/4] Time 0.001 (0.001) Loss 1.5251 (1.5251) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [300][0/14]	Time 0.002 (0.002)	Loss 1.3210 (1.3210)	Pixel Prec 0.6944 (0.6944)	Exact Prec 0.0000 (0.0000)	
+Epoch: [300][10/14]	Time 0.003 (0.002)	Loss 1.4746 (1.3456)	Pixel Prec 0.6350 (0.6688)	Exact Prec 0.0000 (0.0000)	
+Epoch: [300][0/4] Time 0.001 (0.001) Loss 1.5248 (1.5248) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [310][0/14]	Time 0.002 (0.002)	Loss 1.4744 (1.4744)	Pixel Prec 0.6227 (0.6227)	Exact Prec 0.0000 (0.0000)	
+Epoch: [310][10/14]	Time 0.002 (0.002)	Loss 1.3531 (1.3164)	Pixel Prec 0.6590 (0.6773)	Exact Prec 0.0000 (0.0000)	
+Epoch: [310][0/4] Time 0.001 (0.001) Loss 1.5241 (1.5241) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [320][0/14]	Time 0.003 (0.003)	Loss 1.5852 (1.5852)	Pixel Prec 0.5856 (0.5856)	Exact Prec 0.0000 (0.0000)	
+Epoch: [320][10/14]	Time 0.003 (0.003)	Loss 1.3587 (1.3650)	Pixel Prec 0.6659 (0.6611)	Exact Prec 0.0000 (0.0000)	
+Epoch: [320][0/4] Time 0.001 (0.001) Loss 1.5237 (1.5237) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [330][0/14]	Time 0.003 (0.003)	Loss 1.3139 (1.3139)	Pixel Prec 0.6744 (0.6744)	Exact Prec 0.0000 (0.0000)	
+Epoch: [330][10/14]	Time 0.003 (0.003)	Loss 1.3506 (1.3181)	Pixel Prec 0.6690 (0.6782)	Exact Prec 0.0000 (0.0000)	
+Epoch: [330][0/4] Time 0.001 (0.001) Loss 1.5231 (1.5231) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [340][0/14]	Time 0.003 (0.003)	Loss 1.1905 (1.1905)	Pixel Prec 0.7037 (0.7037)	Exact Prec 0.0000 (0.0000)	
+Epoch: [340][10/14]	Time 0.003 (0.002)	Loss 1.2404 (1.2877)	Pixel Prec 0.7022 (0.6846)	Exact Prec 0.0000 (0.0000)	
+Epoch: [340][0/4] Time 0.001 (0.001) Loss 1.5226 (1.5226) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [350][0/14]	Time 0.003 (0.003)	Loss 1.2420 (1.2420)	Pixel Prec 0.7083 (0.7083)	Exact Prec 0.0000 (0.0000)	
+Epoch: [350][10/14]	Time 0.003 (0.003)	Loss 1.2528 (1.3148)	Pixel Prec 0.6929 (0.6822)	Exact Prec 0.0000 (0.0000)	
+Epoch: [350][0/4] Time 0.006 (0.006) Loss 1.5221 (1.5221) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [360][0/14]	Time 0.003 (0.003)	Loss 1.2592 (1.2592)	Pixel Prec 0.6921 (0.6921)	Exact Prec 0.0000 (0.0000)	
+Epoch: [360][10/14]	Time 0.003 (0.003)	Loss 1.3085 (1.2892)	Pixel Prec 0.6759 (0.6850)	Exact Prec 0.0000 (0.0000)	
+Epoch: [360][0/4] Time 0.001 (0.001) Loss 1.5215 (1.5215) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [370][0/14]	Time 0.003 (0.003)	Loss 1.2057 (1.2057)	Pixel Prec 0.7261 (0.7261)	Exact Prec 0.0000 (0.0000)	
+Epoch: [370][10/14]	Time 0.003 (0.003)	Loss 1.5719 (1.3160)	Pixel Prec 0.5887 (0.6779)	Exact Prec 0.0000 (0.0000)	
+Epoch: [370][0/4] Time 0.001 (0.001) Loss 1.5211 (1.5211) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [380][0/14]	Time 0.002 (0.002)	Loss 1.2835 (1.2835)	Pixel Prec 0.6821 (0.6821)	Exact Prec 0.0000 (0.0000)	
+Epoch: [380][10/14]	Time 0.003 (0.003)	Loss 1.2760 (1.3085)	Pixel Prec 0.6875 (0.6785)	Exact Prec 0.0000 (0.0000)	
+Epoch: [380][0/4] Time 0.001 (0.001) Loss 1.5206 (1.5206) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [390][0/14]	Time 0.003 (0.003)	Loss 1.0557 (1.0557)	Pixel Prec 0.7623 (0.7623)	Exact Prec 0.0000 (0.0000)	
+Epoch: [390][10/14]	Time 0.003 (0.003)	Loss 1.1555 (1.3189)	Pixel Prec 0.7307 (0.6754)	Exact Prec 0.0000 (0.0000)	
+Epoch: [390][0/4] Time 0.001 (0.001) Loss 1.5202 (1.5202) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [400][0/14]	Time 0.002 (0.002)	Loss 1.3338 (1.3338)	Pixel Prec 0.6636 (0.6636)	Exact Prec 0.0000 (0.0000)	
+Epoch: [400][10/14]	Time 0.003 (0.003)	Loss 1.4697 (1.3185)	Pixel Prec 0.6420 (0.6759)	Exact Prec 0.0000 (0.0000)	
+Epoch: [400][0/4] Time 0.001 (0.001) Loss 1.5196 (1.5196) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [410][0/14]	Time 0.003 (0.003)	Loss 1.3558 (1.3558)	Pixel Prec 0.6582 (0.6582)	Exact Prec 0.0000 (0.0000)	
+Epoch: [410][10/14]	Time 0.003 (0.003)	Loss 1.4974 (1.3484)	Pixel Prec 0.6227 (0.6665)	Exact Prec 0.0000 (0.0000)	
+Epoch: [410][0/4] Time 0.001 (0.001) Loss 1.5188 (1.5188) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [420][0/14]	Time 0.003 (0.003)	Loss 1.0991 (1.0991)	Pixel Prec 0.7384 (0.7384)	Exact Prec 0.0000 (0.0000)	
+Epoch: [420][10/14]	Time 0.002 (0.003)	Loss 1.3109 (1.2801)	Pixel Prec 0.6890 (0.6867)	Exact Prec 0.0000 (0.0000)	
+Epoch: [420][0/4] Time 0.001 (0.001) Loss 1.5179 (1.5179) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [430][0/14]	Time 0.003 (0.003)	Loss 1.3172 (1.3172)	Pixel Prec 0.6752 (0.6752)	Exact Prec 0.0000 (0.0000)	
+Epoch: [430][10/14]	Time 0.003 (0.003)	Loss 1.4335 (1.3023)	Pixel Prec 0.6497 (0.6810)	Exact Prec 0.0000 (0.0000)	
+Epoch: [430][0/4] Time 0.001 (0.001) Loss 1.5173 (1.5173) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [440][0/14]	Time 0.003 (0.003)	Loss 1.1035 (1.1035)	Pixel Prec 0.7384 (0.7384)	Exact Prec 0.0000 (0.0000)	
+Epoch: [440][10/14]	Time 0.002 (0.002)	Loss 1.1488 (1.3219)	Pixel Prec 0.7330 (0.6739)	Exact Prec 0.0000 (0.0000)	
+Epoch: [440][0/4] Time 0.001 (0.001) Loss 1.5162 (1.5162) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [450][0/14]	Time 0.002 (0.002)	Loss 1.1732 (1.1732)	Pixel Prec 0.7199 (0.7199)	Exact Prec 0.0000 (0.0000)	
+Epoch: [450][10/14]	Time 0.002 (0.002)	Loss 1.3137 (1.3107)	Pixel Prec 0.6705 (0.6782)	Exact Prec 0.0000 (0.0000)	
+Epoch: [450][0/4] Time 0.001 (0.001) Loss 1.5151 (1.5151) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [460][0/14]	Time 0.003 (0.003)	Loss 1.0716 (1.0716)	Pixel Prec 0.7577 (0.7577)	Exact Prec 0.0000 (0.0000)	
+Epoch: [460][10/14]	Time 0.002 (0.003)	Loss 1.5053 (1.3099)	Pixel Prec 0.6042 (0.6763)	Exact Prec 0.0000 (0.0000)	
+Epoch: [460][0/4] Time 0.001 (0.001) Loss 1.5140 (1.5140) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [470][0/14]	Time 0.002 (0.002)	Loss 1.6043 (1.6043)	Pixel Prec 0.5787 (0.5787)	Exact Prec 0.0000 (0.0000)	
+Epoch: [470][10/14]	Time 0.003 (0.003)	Loss 1.2936 (1.2947)	Pixel Prec 0.6883 (0.6805)	Exact Prec 0.0000 (0.0000)	
+Epoch: [470][0/4] Time 0.002 (0.002) Loss 1.5132 (1.5132) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [480][0/14]	Time 0.002 (0.002)	Loss 1.2630 (1.2630)	Pixel Prec 0.6867 (0.6867)	Exact Prec 0.0000 (0.0000)	
+Epoch: [480][10/14]	Time 0.002 (0.002)	Loss 1.3269 (1.3141)	Pixel Prec 0.6644 (0.6752)	Exact Prec 0.0000 (0.0000)	
+Epoch: [480][0/4] Time 0.001 (0.001) Loss 1.5121 (1.5121) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [490][0/14]	Time 0.002 (0.002)	Loss 1.1876 (1.1876)	Pixel Prec 0.7106 (0.7106)	Exact Prec 0.0000 (0.0000)	
+Epoch: [490][10/14]	Time 0.002 (0.003)	Loss 1.2381 (1.3244)	Pixel Prec 0.7184 (0.6731)	Exact Prec 0.0000 (0.0000)	
+Epoch: [490][0/4] Time 0.001 (0.001) Loss 1.5112 (1.5112) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [500][0/14]	Time 0.002 (0.002)	Loss 1.3823 (1.3823)	Pixel Prec 0.6613 (0.6613)	Exact Prec 0.0000 (0.0000)	
+Epoch: [500][10/14]	Time 0.003 (0.003)	Loss 1.0719 (1.3670)	Pixel Prec 0.7446 (0.6560)	Exact Prec 0.0000 (0.0000)	
+Epoch: [500][0/4] Time 0.001 (0.001) Loss 1.5102 (1.5102) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [510][0/14]	Time 0.003 (0.003)	Loss 1.1550 (1.1550)	Pixel Prec 0.7315 (0.7315)	Exact Prec 0.0000 (0.0000)	
+Epoch: [510][10/14]	Time 0.003 (0.003)	Loss 1.3138 (1.2739)	Pixel Prec 0.6713 (0.6903)	Exact Prec 0.0000 (0.0000)	
+Epoch: [510][0/4] Time 0.001 (0.001) Loss 1.5091 (1.5091) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [520][0/14]	Time 0.003 (0.003)	Loss 1.3290 (1.3290)	Pixel Prec 0.6713 (0.6713)	Exact Prec 0.0000 (0.0000)	
+Epoch: [520][10/14]	Time 0.003 (0.002)	Loss 1.3042 (1.3376)	Pixel Prec 0.6867 (0.6649)	Exact Prec 0.0000 (0.0000)	
+Epoch: [520][0/4] Time 0.001 (0.001) Loss 1.5077 (1.5077) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+
+Epoch: [530][0/14]	Time 0.003 (0.003)	Loss 1.2775 (1.2775)	Pixel Prec 0.6944 (0.6944)	Exact Prec 0.0000 (0.0000)	
+Epoch: [530][10/14]	Time 0.002 (0.003)	Loss 1.3110 (1.3106)	Pixel Prec 0.6806 (0.6738)	Exact Prec 0.0000 (0.0000)	
+Epoch: [530][0/4] Time 0.001 (0.001) Loss 1.5069 (1.5069) Pixel Acc 0.6057 (0.6057) Exact Acc 0.0000 (0.0000)
+* Prec : 0.6308
+

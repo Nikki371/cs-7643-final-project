@@ -36,7 +36,7 @@ from torch.utils.data import Dataset
 
 from TaskDataset import TaskDataset
 from losses.exact_match_loss import ExactMatchCELoss
-from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv, UNet, Transformer, Attention, Uber
+from models import TwoLayerNet, VanillaCNN, MyModel, resnet32, FullConv, UNet, Transformer, Attention, Uber, Minimal
 from losses import FocalLoss, reweight
 
 class ARCWrapper(torch.utils.data.Dataset):
@@ -147,6 +147,10 @@ class Solver(object):
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "Uber":
             self.model = Uber(in_channels=10,
+                input_shape=self.dataset.input_shape[-2:],
+                target_shape=self.dataset.output_shape[-2:])
+        elif self.model_type == "Minimal":
+            self.model = Minimal(in_channels=10,
                 input_shape=self.dataset.input_shape[-2:],
                 target_shape=self.dataset.output_shape[-2:])
         elif self.model_type == "ResNet-32":

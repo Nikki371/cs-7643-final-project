@@ -34,14 +34,22 @@ def main():
     print("Using device = " + device)
     if device == 'cpu':
         print("WARNING: Using CPU will cause slower train times")
-    configs = ["config_fullconv_task1", "config_unet_task1", "config_attention_task1", "config_uber_task1", "config_transformer_task1"]
-    # configs = ["config_fullconv_task1"]
+    configs = [
+        "config_minimal_task1",
+        "config_fullconv_task1",
+        "config_unet_task1",
+        "config_attention_task1",
+        "config_uber_task1",
+        "config_transformer_task1"
+    ]
+    # configs = ["config_minimal_task1"]
 
     tasks = [
+        "../datasets/small_20/tasks/task087.json", # Geometric
+        "../datasets/small_20/tasks/task016.json",  # Value Mapping
         "../datasets/small_20/tasks/task001.json", # Tiling
         "../datasets/small_20/tasks/task003.json", # Size Change
         "../datasets/small_20/tasks/task006.json", # Logic
-        "../datasets/small_20/tasks/task016.json" # Value Mapping
     ]
     # tasks = [
     #     "../datasets/small_20/tasks/task001.json"

@@ -7,3 +7,4 @@ from .unet import *
 from .transformer import *
 from .attention import *
 from .uber import *
+from .minimal import *

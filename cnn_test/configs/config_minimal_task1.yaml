@@ -1,0 +1,21 @@
+Train:
+  batch_size: 16
+  learning_rate: 0.075
+  reg: 0.0005
+  epochs: 1200
+  steps: [8, 12]
+  warmup: 0
+  momentum: 0.9
+  gamma: 0.1
+
+network:
+  model: Minimal
+  hidden_channels: [32, 64, 128]
+
+data:
+  train_file: "../datasets/small_20/tasks/task001.json"
+  pad_size: 0
+
+loss:
+  loss_type: CE # CE or Focal or CE_exact
+  loss_alpha: 1024.0
