@@ -1,0 +1,1 @@
+p=lambda g:[[x for c in r for x in(g[i]if c else[0]*len(g[0]))]for r in g for i in range(len(g))]
