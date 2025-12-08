@@ -13,7 +13,7 @@ class PositionalEncoding(nn.Module):
         return x + self.pe[:seq_len, :].unsqueeze(1)
 
 class Transformer(nn.Module):
-    def __init__(self, in_channels=10, patch_size=3, hidden_dim=256, nhead=4, num_layers=4, input_shape=(3,3), target_shape=(9,9)):
+    def __init__(self, in_channels=10, patch_size=1, hidden_dim=256, nhead=4, num_layers=4, input_shape=(3,3), target_shape=(9,9)):
         super().__init__()
         self.in_channels = in_channels
         self.patch_size = patch_size

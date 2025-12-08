@@ -42,7 +42,7 @@ def main():
         "config_uber_task1",
         "config_transformer_task1"
     ]
-    # configs = ["config_minimal_task1"]
+    configs = ["config_transformer_task1"]
 
     tasks = [
         "../datasets/small_20/tasks/task087.json", # Geometric
