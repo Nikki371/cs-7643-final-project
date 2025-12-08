@@ -47,29 +47,3 @@ class FullConv(nn.Module):
         #                              END OF YOUR CODE                             #
         #############################################################################
         return x
-
-
-# class FullConv(nn.Module):
-#     def __init__(self, in_channels=10, hidden_channels=[32, 64, 128, 256, 512], input_shape=(3,3), target_shape=(9,9)):
-#         super().__init__()
-#         self.target_shape = target_shape
-#
-#         layers = []
-#         prev_ch = in_channels
-#         for h in hidden_channels:
-#             layers.append(nn.Conv2d(prev_ch, h, kernel_size=3, padding=1))
-#             layers.append(nn.ReLU())
-#             prev_ch = h
-#
-#         self.encoder = nn.Sequential(*layers)
-#         self.bottleneck = nn.Conv2d(prev_ch, prev_ch, kernel_size=1)
-#
-#         self.decoder = nn.Conv2d(prev_ch, in_channels * 3 * 3, kernel_size=3, padding=1)
-#         self.pixel_shuffle = nn.PixelShuffle(3)
-#
-#     def forward(self, x):
-#         x = self.encoder(x)
-#         x = self.bottleneck(x)
-#         x = self.decoder(x)
-#         x = self.pixel_shuffle(x)
-#         return x
