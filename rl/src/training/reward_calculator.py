@@ -18,6 +18,7 @@ class ExecutionResults:
     syntax_valid: bool = True
     timeout: bool = False
     memory_exceeded: bool = False
+    extracted_code: Optional[str] = None  # Extracted Python code for scoring
     
     # Task 1 specific metrics
     pixel_accuracy: Optional[float] = None  # Fraction of correct pixels (0-1)

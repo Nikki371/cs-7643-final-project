@@ -22,7 +22,7 @@ import torch.nn.functional as F
 from typing import List, Tuple, Dict
 from dataclasses import dataclass
 
-from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
+from transformers import AutoModelForCausalLM, GenerationConfig, Qwen2TokenizerFast
 from peft import LoraConfig, get_peft_model, TaskType
 import deepspeed
 from src.models import ModelConfig, PolicyNetwork, ValueNetwork
@@ -68,7 +68,7 @@ def create_model_server_class(num_gpus):
             
             # Load tokenizer
             print("\nLoading tokenizer...")
-            self.tokenizer = AutoTokenizer.from_pretrained(
+            self.tokenizer = Qwen2TokenizerFast.from_pretrained(
                 model_config.model_name,
                 trust_remote_code=True
             )
@@ -106,7 +106,7 @@ def create_model_server_class(num_gpus):
             
             # Generation config
             self.generation_config = GenerationConfig(
-                max_new_tokens=512,
+                max_new_tokens=256,  # Reduced for code golf - solutions are short
                 temperature=0.7,
                 top_p=0.95,
                 do_sample=True,
