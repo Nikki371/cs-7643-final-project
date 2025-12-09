@@ -10,6 +10,8 @@ import traceback
 from contextlib import contextmanager
 from typing import List, Any, Optional, Dict
 import resource
+import os
+import numpy as np
 from .reward_calculator import ExecutionResults
 from src.data import Task
 
@@ -105,6 +107,11 @@ class CodeSandbox:
             results = self._test_function(func, task)
             # Add extracted code for scoring
             results.extracted_code = extracted_code
+            
+            # Generate visualization after LLM response
+            print(f"  [Sandbox] Generating visualization...")
+            self.save_visualization(task, results, step=0)
+            
             return results
             
         except TimeoutException:
@@ -623,3 +630,83 @@ class CodeSandbox:
             pass
         
         return outputs
+    
+    def save_visualization(
+        self,
+        task: Task,
+        results: ExecutionResults,
+        step: int,
+        output_dir: str = "outputs/visualizations"
+    ):
+        """
+        Save visualization of task input/output and generated output.
+        
+        Args:
+            task: Task with examples
+            results: Execution results with outputs
+            step: Training step number
+            output_dir: Directory to save visualizations
+        """
+        try:
+            # Import visualization utilities
+            import sys
+            sys.path.append('.')
+            from viz.visualization_utils import ARCTaskVisualizer
+            
+            # Create output directory
+            os.makedirs(output_dir, exist_ok=True)
+            
+            visualizer = ARCTaskVisualizer()
+            
+            # Visualize first training example
+            if task.train_examples and results.outputs:
+                example = task.train_examples[0]
+                generated_output = results.outputs[0]
+                
+                # Convert to numpy arrays
+                input_grid = np.array(example.input_grid)
+                expected_output = np.array(example.output_grid)
+                
+                # Handle generated output
+                if generated_output is not None and isinstance(generated_output, list):
+                    try:
+                        generated_output = np.array(generated_output)
+                    except:
+                        generated_output = None
+                
+                # Create comparison visualization
+                if generated_output is not None:
+                    import matplotlib.pyplot as plt
+                    fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+                    
+                    # Plot input
+                    visualizer._plot_grid(axes[0], input_grid, "Input")
+                    
+                    # Plot expected output
+                    visualizer._plot_grid(axes[1], expected_output, "Expected Output")
+                    
+                    # Plot generated output
+                    visualizer._plot_grid(axes[2], generated_output, "Generated Output")
+                    
+                    # Add metrics if available
+                    title = f"Step {step}"
+                    if hasattr(results, 'pixel_accuracy') and results.pixel_accuracy is not None:
+                        title += f" | Pixel Acc: {results.pixel_accuracy:.2%}"
+                    if hasattr(results, 'exact_match') and results.exact_match:
+                        title += " | ✓ EXACT MATCH"
+                    
+                    fig.suptitle(title, fontsize=14, fontweight='bold')
+                    plt.tight_layout()
+                    
+                    # Save
+                    task_id = task.task_id if hasattr(task, 'task_id') else 'unknown'
+                    save_path = os.path.join(output_dir, f"step_{step:04d}_task_{task_id}.png")
+                    plt.savefig(save_path, bbox_inches='tight', dpi=150)
+                    plt.close(fig)
+                    
+                    print(f"  [Viz] Saved visualization to {save_path}")
+                
+        except Exception as e:
+            print(f"  [Viz] Failed to save visualization: {e}")
+            # Don't fail training if visualization fails
+            pass

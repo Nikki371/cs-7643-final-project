@@ -122,22 +122,18 @@ class TaskFormatter:
     
     def _get_instructions(self) -> str:
         """Get the code generation instructions."""
-        return """# ARC-AGI Code Golf Challenge
-
+        return """
 SCORING: Correct solution = max(1, 2500 - byte_length) points | Incorrect = 0.001 points
-
-Write a Python function that transforms the input grid to the output grid.
 
 CRITICAL REQUIREMENTS:
 1. Function MUST be named 'solve'
 2. Takes ONE parameter: grid (a 2D list of lists of integers)
-3. Returns a 2D list of lists of integers
-4. Must work for ALL examples shown
-5. SHORTER CODE = HIGHER SCORE (minimize bytes!)
+3. Must work for ALL examples shown
 
-OUTPUT FORMAT:
-- Write ONLY Python code, NO markdown, NO explanations, NO comments
-- Do NOT use ```python``` code blocks
+OUTPUT FORMAT - STRICTLY FOLLOW:
+- NO explanations, NO reasoning, NO commentary
+- NO markdown code blocks, NO comments
+- ONLY output raw Python code
 - Start directly with: def solve(grid):
 - End with: return result
 
