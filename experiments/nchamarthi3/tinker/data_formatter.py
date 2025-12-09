@@ -2,8 +2,10 @@
 
 import json
 from pathlib import Path
-from typing import List, Dict, Any, Tuple, Optional
-from tinker import types
+from typing import List, Dict, Any, Tuple, Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tinker import types
 
 
 def grid_to_text(grid: List[List[int]]) -> str:
@@ -129,7 +131,8 @@ def create_datum_from_task(
     tokenizer, 
     example_idx: int = 0,
     solution_code: Optional[str] = None
-) -> types.Datum:
+):
+    from tinker import types
     input_prompt, target_output = create_training_prompt(task, example_idx, solution_code)
     
     input_tokens = tokenizer.encode(input_prompt, add_special_tokens=True)
@@ -166,7 +169,8 @@ def create_datum_list(
     tokenizer, 
     max_examples_per_task: int = 5,
     solutions_dir: Optional[str] = None
-) -> List[types.Datum]:
+):
+    from tinker import types
     datum_list = []
     
     def load_solution(task_id: str) -> Optional[str]:

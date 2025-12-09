@@ -1,0 +1,532 @@
+[
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:19",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 128,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:19/weights/checkpoint_step_20_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:19/weights/checkpoint_step_40_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:19/weights/checkpoint_step_60_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:19/weights/checkpoint_step_80_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:19/weights/checkpoint_step_100_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:18",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 128,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:17",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 128,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:17/weights/checkpoint_step_20_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:17/weights/checkpoint_step_40_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:17/weights/checkpoint_step_60_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:17/weights/checkpoint_step_80_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_128",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:17/weights/checkpoint_step_100_rank_128",
+        "created_at": null,
+        "size_bytes": 13126266771
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:16",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 128,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:15",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 64,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:15/weights/checkpoint_step_20_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:15/weights/checkpoint_step_40_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:15/weights/checkpoint_step_60_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:15/weights/checkpoint_step_80_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:15/weights/checkpoint_step_100_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:14",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 64,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:13",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 64,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:13/weights/checkpoint_step_20_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:13/weights/checkpoint_step_40_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:13/weights/checkpoint_step_60_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:13/weights/checkpoint_step_80_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_64",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:13/weights/checkpoint_step_100_rank_64",
+        "created_at": null,
+        "size_bytes": 6563196819
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:12",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 64,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:11",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 32,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:11/weights/checkpoint_step_20_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:11/weights/checkpoint_step_40_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:11/weights/checkpoint_step_60_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:11/weights/checkpoint_step_80_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:11/weights/checkpoint_step_100_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:10",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 32,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:9",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 32,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:9/weights/checkpoint_step_20_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:9/weights/checkpoint_step_40_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:9/weights/checkpoint_step_60_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:9/weights/checkpoint_step_80_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_32",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:9/weights/checkpoint_step_100_rank_32",
+        "created_at": null,
+        "size_bytes": 3281661843
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:8",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 32,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:7",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 16,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:7/weights/checkpoint_step_20_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:7/weights/checkpoint_step_40_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:7/weights/checkpoint_step_60_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:7/weights/checkpoint_step_80_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:7/weights/checkpoint_step_100_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:6",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 16,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:5",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 16,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:5/weights/checkpoint_step_20_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:5/weights/checkpoint_step_40_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:5/weights/checkpoint_step_60_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:5/weights/checkpoint_step_80_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_16",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:5/weights/checkpoint_step_100_rank_16",
+        "created_at": null,
+        "size_bytes": 1640894355
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:4",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 16,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:3",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 8,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:3/weights/checkpoint_step_20_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:3/weights/checkpoint_step_40_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:3/weights/checkpoint_step_60_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:3/weights/checkpoint_step_80_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:3/weights/checkpoint_step_100_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:2",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 8,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:1",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 8,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [
+      {
+        "checkpoint_id": "weights/checkpoint_step_20_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:1/weights/checkpoint_step_20_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_40_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:1/weights/checkpoint_step_40_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_60_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:1/weights/checkpoint_step_60_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_80_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:1/weights/checkpoint_step_80_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      },
+      {
+        "checkpoint_id": "weights/checkpoint_step_100_rank_8",
+        "tinker_path": "tinker://99459f6e-c15a-5616-a784-120e0451f277:train:1/weights/checkpoint_step_100_rank_8",
+        "created_at": null,
+        "size_bytes": 820510611
+      }
+    ],
+    "num_checkpoints": 5
+  },
+  {
+    "training_run_id": "99459f6e-c15a-5616-a784-120e0451f277:train:0",
+    "base_model": "Qwen/Qwen3-32B",
+    "is_lora": true,
+    "lora_rank": 8,
+    "created_at": null,
+    "updated_at": null,
+    "status": null,
+    "checkpoints": [],
+    "num_checkpoints": 0
+  }
+]

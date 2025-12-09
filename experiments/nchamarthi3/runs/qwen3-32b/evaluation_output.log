@@ -1,0 +1,102 @@
+
+============================================================
+TASK EVALUATION - Code Generation Models
+============================================================
+Start time: 2025-12-09 11:38:15
+Models to evaluate: 10
+Validation tasks: ['008', '009', '001', '004']
+============================================================
+
+
+============================================================
+[1/10] Evaluating: Rank=8, Seed=42
+Elapsed: 0.0 min | Est. remaining: 0.0 min
+Time: 11:38:19
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (39.7s)
+  [3/4] Task 001... ✗ (35.8s)
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 146.9s
+  Progress saved: 1/10 models evaluated
+
+============================================================
+[2/10] Evaluating: Rank=8, Seed=43
+Elapsed: 2.4 min | Est. remaining: 9.8 min
+Time: 11:40:46
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (41.8s)
+  [3/4] Task 001... ✗ (41.3s)
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 161.2s
+  Progress saved: 2/10 models evaluated
+
+============================================================
+[3/10] Evaluating: Rank=16, Seed=42
+Elapsed: 5.1 min | Est. remaining: 12.0 min
+Time: 11:43:27
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (32.0s)
+  [3/4] Task 001...   ✗ Task 001: Could not extract code
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 132.5s
+  Progress saved: 3/10 models evaluated
+
+============================================================
+[4/10] Evaluating: Rank=16, Seed=43
+Elapsed: 7.3 min | Est. remaining: 11.0 min
+Time: 11:45:39
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (41.0s)
+  [3/4] Task 001... ✗ (42.4s)
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 163.5s
+  Progress saved: 4/10 models evaluated
+
+============================================================
+[5/10] Evaluating: Rank=32, Seed=42
+Elapsed: 10.1 min | Est. remaining: 10.1 min
+Time: 11:48:23
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (38.9s)
+  [3/4] Task 001...   ✗ Task 001: Could not extract code
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 163.9s
+  Progress saved: 5/10 models evaluated
+
+============================================================
+[6/10] Evaluating: Rank=32, Seed=43
+Elapsed: 12.8 min | Est. remaining: 8.5 min
+Time: 11:51:07
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (49.1s)
+  [3/4] Task 001... ✗ (27.9s)
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 163.6s
+  Progress saved: 6/10 models evaluated
+
+============================================================
+[7/10] Evaluating: Rank=64, Seed=42
+Elapsed: 15.5 min | Est. remaining: 6.7 min
+Time: 11:53:51
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (40.5s)
+  [3/4] Task 001...   ✗ Task 001: Could not extract code
+  [4/4] Task 004...   ✗ Task 004: Could not extract code
+Results: 0/4 solved, Accuracy: 0.00%, Time: 160.6s
+  Progress saved: 7/10 models evaluated
+
+============================================================
+[8/10] Evaluating: Rank=64, Seed=43
+Elapsed: 18.2 min | Est. remaining: 4.6 min
+Time: 11:56:31
+============================================================
+  [1/4] Task 008...   ✗ Task 008: Could not extract code
+  [2/4] Task 009... ✗ (33.6s)
+  [3/4] Task 001... 

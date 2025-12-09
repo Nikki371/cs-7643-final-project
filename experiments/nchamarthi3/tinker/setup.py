@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 
 import os
-import tinker
-from tinker import types
 
 
 def check_api_key():
@@ -14,6 +12,29 @@ def check_api_key():
 
 def initialize_service_client():
     check_api_key()
+    import sys
+    import importlib
+    from pathlib import Path
+    
+    local_tinker = sys.modules.get('tinker')
+    if local_tinker is not None and not hasattr(local_tinker, 'ServiceClient'):
+        del sys.modules['tinker']
+        if 'tinker.setup' in sys.modules:
+            del sys.modules['tinker.setup']
+        if 'tinker.data_formatter' in sys.modules:
+            del sys.modules['tinker.data_formatter']
+    
+    tinker_pkg_path = Path(__file__).parent.parent / "runs" / "gpt-oss-20b" / "venv" / "lib" / "python3.13" / "site-packages"
+    if tinker_pkg_path.exists() and str(tinker_pkg_path) not in sys.path:
+        sys.path.insert(0, str(tinker_pkg_path))
+    
+    try:
+        tinker = importlib.import_module('tinker')
+        if not hasattr(tinker, 'ServiceClient'):
+            raise ImportError("Installed tinker package does not have ServiceClient")
+    except ImportError:
+        raise RuntimeError("Could not import installed tinker package. Make sure it's installed: pip install tinker")
+    
     try:
         service_client = tinker.ServiceClient()
         return service_client

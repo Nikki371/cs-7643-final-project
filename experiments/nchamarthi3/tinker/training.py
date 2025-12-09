@@ -3,17 +3,19 @@
 import json
 import time
 from pathlib import Path
-from typing import List, Dict, Any
-import tinker
-from tinker import types
+from typing import List, Dict, Any, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import tinker
+    from tinker import types
 
 
 def train_with_tinker(
-    service_client: tinker.ServiceClient,
+    service_client,
     base_model: str,
     rank: int,
-    train_data: List[types.Datum],
-    val_data: List[types.Datum],
+    train_data: List["types.Datum"],
+    val_data: List["types.Datum"],
     learning_rate: float = 1e-4,
     num_steps: int = 100,
     eval_steps: int = 10,
@@ -50,6 +52,7 @@ def train_with_tinker(
             loss = fwd_bwd_result.metrics.get('loss:sum', 0.0)
             train_losses.append(loss)
             
+            from tinker import types
             optim_future = training_client.optim_step(
                 types.AdamParams(learning_rate=learning_rate)
             )
@@ -90,10 +93,27 @@ def train_with_tinker(
         print(f"Final val loss: {final_val_loss:.4f}")
     
     model_name = f"lora_rank_{rank}_steps_{num_steps}"
+    model_path = None
     try:
-        sampling_client = training_client.save_weights_and_get_sampling_client(name=model_name)
-    except:
-        sampling_client = None
+        save_result = training_client.save_weights_and_get_sampling_client(name=model_name)
+        if hasattr(save_result, 'path'):
+            model_path = save_result.path
+        elif hasattr(save_result, 'result'):
+            result = save_result.result()
+            if hasattr(result, 'path'):
+                model_path = result.path
+    except Exception as e:
+        print(f"Warning: Could not save model weights: {e}")
+        pass
+    finally:
+        try:
+            if hasattr(training_client, 'close'):
+                training_client.close()
+        except:
+            pass
+    
+    if model_path is None:
+        model_path = f"tinker://{model_name}"
     
     results = {
         "rank": rank,
@@ -107,7 +127,8 @@ def train_with_tinker(
         "final_val_loss": final_val_loss,
         "total_time": total_time,
         "avg_step_time": sum(step_times) / len(step_times) if step_times else None,
-        "model_name": model_name
+        "model_name": model_name,
+        "model_path": model_path
     }
     
     results_file = output_path / f"results_rank_{rank}_seed_{seed}.json"
@@ -117,7 +138,8 @@ def train_with_tinker(
     return results
 
 
-def evaluate_model(training_client, val_data: List[types.Datum]) -> float:
+def evaluate_model(training_client, val_data) -> float:
+    from tinker import types
     if not val_data:
         return 0.0
     

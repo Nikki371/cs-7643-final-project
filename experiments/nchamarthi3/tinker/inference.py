@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
 import re
-from typing import Optional
-import tinker
-from tinker import types
+from typing import Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import tinker
 
 
 def load_saved_model(
-    service_client: tinker.ServiceClient, 
+    service_client, 
     model_path: Optional[str] = None, 
     model_name: Optional[str] = None
 ):
@@ -35,7 +36,7 @@ def load_saved_model(
 
 
 def generate_code(
-    sampling_client: tinker.SamplingClient,
+    sampling_client,
     prompt: str,
     tokenizer,
     max_tokens: int = 320,
@@ -44,6 +45,7 @@ def generate_code(
     top_k: int = 20,
     stop_sequences: Optional[list] = None
 ) -> str:
+    from tinker import types
     if stop_sequences is None:
         stop_sequences = [
             "\n\n",
