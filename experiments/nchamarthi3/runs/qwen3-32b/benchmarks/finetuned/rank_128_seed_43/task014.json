@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 683,
+  "task_results": [
+    {
+      "task_id": "014",
+      "success": false,
+      "score": 0,
+      "code_length": 683,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    height = len(g)\n    width = len(g[0]) if height > 0 else 0\n    min_row, max_row = height, -1\n    min_col, max_col = width, -1\n    for i in range(height):\n        for j in range(width):\n            if g[i][j] != 0:\n                min_row = min(min_row, i)\n                max_row = max(max_row, i)\n                min_col = min(min_col, j)\n                max_col = max(max_col, j)\n    region = [row[min_col:max_col+1] for row in g[min_row:max_row+1]]\n    result = []\n    for i in range",
+      "pattern_description": "Based on the examples, the transformation pattern is to extract a region of non-zero values from the input grid and then downscale it by approximately half the size in both dimensions. This is done by taking every other cell in each row and column, effectively halving the dimensions. The extracted region appears to be the lower-left quadrant of the non-zero region in the input grid. The values within this region are preserved during the downscaling process.\nBased on the examples, the transformat",
+      "time_seconds": 325.3724992275238,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n        for i in range((height + 1) // 2):\n        row = []\n        for j in range((width + 1) // 2):\n            row.append(region[i * 2][j * 2])\n        result.append(row)\n    return result",
+          "error": "Execution error: expected an indented block after 'for' statement on line 2 (<string>, line 3)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    height = len(g)\n    width = len(g[0]) if height > 0 else 0\n    min_row, max_row = height, -1\n    min_col, max_col = width, -1\n    for i in range(height):\n        for j in range(width):\n            if g[i][j] != 0:\n                min_row = min(min_row, i)\n                max_row = max(max_row, i)\n                min_col = min(min_col, j)\n                max_col = max(max_col, j)\n    region = [row[min_col:max_col+1] for row in g[min_row:max_row+1]]\n    result = []\n    for i in range((len(region) + 1) // 2):\n        row = []\n        for j in range((len(region[0]) + 1) // 2):\n            row.append(region[i * 2][j * 2])\n        result.append(row)\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 683.0,
+  "total_time_seconds": 333.10256791114807
+}

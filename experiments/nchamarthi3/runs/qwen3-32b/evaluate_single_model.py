@@ -21,7 +21,13 @@ from tinker import (
 )
 from tinker.inference import load_saved_model, generate_code, extract_code_from_response
 from tinker.data_formatter import load_arc_tasks, split_tasks
-from evaluation_utils import create_inference_prompt_for_task, test_solution_on_task
+from evaluation_utils import (
+    create_pattern_recognition_prompt, 
+    create_code_generation_prompt,
+    create_fix_prompt,
+    extract_pattern_description,
+    test_solution_on_task
+)
 
 
 def evaluate_single_model(
@@ -31,8 +37,8 @@ def evaluate_single_model(
     task_ids: List[str],
     task_dir: str = "datasets/small_20/tasks",
     base_model: str = None,
-    max_tokens: int = 512,
-    temperature: float = 0.2
+    max_tokens: int = 3000,
+    temperature: float = 0.6
 ) -> Dict[str, Any]:
     print(f"\nEval: rank={rank} seed={seed}, model={model_path}, tasks={len(task_ids)}")
     
@@ -74,64 +80,116 @@ def evaluate_single_model(
         task_start = time.time()
         print(f"task {task_id}...", end=" ")
         
-        prompt = create_inference_prompt_for_task(task)
-        
         try:
-            generated_text = generate_code(
+            pattern_prompt = create_pattern_recognition_prompt(task)
+            
+            pattern_stop_sequences = [
+                "\n\n\n",
+                "\n\nPattern description:",
+                "\n\nCode:",
+                "\n<CODE_START>",
+            ]
+            
+            pattern_text = generate_code(
                 sampling_client=sampling_client,
-                prompt=prompt,
+                prompt=pattern_prompt,
                 tokenizer=tokenizer,
                 max_tokens=max_tokens,
-                temperature=temperature
+                temperature=temperature,
+                stop_sequences=pattern_stop_sequences
             )
             
-            solution_code = extract_code_from_response(generated_text)
+            pattern_description = extract_pattern_description(pattern_text)
             
-            if solution_code is None:
-                solution_code = generated_text
-                if "def p(" not in solution_code and "def solve(" not in solution_code:
-                    solution_code = None
+            max_attempts = 2
+            attempt = 0
+            last_code = None
+            last_error = None
+            success = False
+            score = 0
+            generated_text = ""
+            attempt_logs = []
             
-            if solution_code:
+            while attempt < max_attempts:
+                attempt += 1
+                if attempt == 1:
+                    code_prompt = create_code_generation_prompt(task, pattern_description)
+                else:
+                    previous_code = last_code if last_code else generated_text[:500]
+                    code_prompt = create_fix_prompt(task, pattern_description, previous_code, last_error or "Failed on example")
+                
+                print(f"  attempt {attempt}...", end=" ")
+                generated_text = generate_code(
+                    sampling_client=sampling_client,
+                    prompt=code_prompt,
+                    tokenizer=tokenizer,
+                    max_tokens=max_tokens,
+                    temperature=temperature
+                )
+                
+                solution_code = extract_code_from_response(generated_text)
+                
+                if solution_code is None:
+                    solution_code = generated_text
+                    if "def p(" not in solution_code and "def solve(" not in solution_code:
+                        last_error = "Could not extract code"
+                        last_code = generated_text[:500]
+                        attempt_logs.append({
+                            "attempt": attempt,
+                            "code": last_code,
+                            "error": last_error
+                        })
+                        continue
+                
                 if "def solve(" in solution_code:
                     solution_code = solution_code.replace("def solve(", "def p(")
                 
+                last_code = solution_code
                 success, score, error = test_solution_on_task(solution_code, task)
-                code_length = len(solution_code.encode('utf-8'))
-                task_time = time.time() - task_start
-                
-                task_result = {
-                    "task_id": task_id,
-                    "success": success,
-                    "score": score,
-                    "code_length": code_length,
-                    "error": error,
-                    "generated_code": solution_code[:500],
-                    "time_seconds": task_time
-                }
                 
                 if success:
-                    results["tasks_solved"] += 1
-                    results["total_score"] += score
+                    last_error = None
+                    attempt_logs.append({
+                        "attempt": attempt,
+                        "code": solution_code,
+                        "error": None
+                    })
+                    print("pass")
+                    break
                 
-                results["total_code_length"] += code_length
-                results["task_results"].append(task_result)
-                
-                status = "ok" if success else "fail"
-                print(f"{status} ({task_time:.1f}s)")
-            else:
-                task_time = time.time() - task_start
-                task_result = {
-                    "task_id": task_id,
-                    "success": False,
-                    "score": 0,
-                    "code_length": 0,
-                    "error": "Could not extract code",
-                    "generated_code": generated_text[:500],
-                    "time_seconds": task_time
-                }
-                results["task_results"].append(task_result)
-                print(f"fail: no code ({task_time:.1f}s)")
+                last_error = error or "Failed on example"
+                attempt_logs.append({
+                    "attempt": attempt,
+                    "code": solution_code,
+                    "error": last_error
+                })
+                print(f"fail: {last_error}")
+            
+            task_time = time.time() - task_start
+            code_length = len(last_code.encode('utf-8')) if last_code else 0
+            
+            task_result = {
+                "task_id": task_id,
+                "success": success,
+                "score": score if success else 0,
+                "code_length": code_length,
+                "error": last_error,
+                "generated_code": (last_code or generated_text)[:500],
+                "pattern_description": pattern_description[:500],
+                "time_seconds": task_time,
+                "attempts": attempt,
+                "attempt_logs": attempt_logs
+            }
+            
+            if success:
+                results["tasks_solved"] += 1
+                results["total_score"] += score
+            
+            results["total_code_length"] += code_length
+            results["task_results"].append(task_result)
+            
+            status = "ok" if success else "fail"
+            print(f"{status} ({task_time:.1f}s, try {attempt})")
         
         except Exception as e:
             task_time = time.time() - task_start
@@ -142,6 +200,7 @@ def evaluate_single_model(
                 "code_length": 0,
                 "error": str(e),
                 "generated_code": None,
+                "pattern_description": None,
                 "time_seconds": task_time
             }
             results["task_results"].append(task_result)

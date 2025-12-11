@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 120,
+  "task_results": [
+    {
+      "task_id": "003",
+      "success": false,
+      "score": 0,
+      "code_length": 120,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[2, 2, 2],\n[2, 2, 2],\n[2, 2, 2],\n[0, 2, 0],\n[0, 2, 0],\n[0, 2, 0],\n[0, 2, 0],\n[2, 2, 2],\n[2, 2, 2]]",
+      "pattern_description": "Anchors: Original 6x3 grid structure, 1s as main objects, 0s as background\nClues: 1s transform to 2s, pattern scales from 6x3 to 9x3 (1.5x height), maintains same column structure\nTransforms: Vertical tiling with 1.5x repetition (each original row appears 1.5 times, implemented as adding 3/2 rows)\nPattern description: Original grid is vertically upscaled by 1.5x through row tiling, 1s become 2s, 0s remain 0s. Each original row appears once with 1.5x repetition (3 rows in original produce 4.5 row",
+      "time_seconds": 565.6515719890594,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[2, 2, 2],\n[0, 2, 0],\n[0, 2, 0],\n[2, 2, 2],\n[0, 2, 0],\n[0, 2, 0],\n[0, 2, 0],\n[2, 2, 2],\n[0, 2, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[2, 2, 2],\n[2, 2, 2],\n[2, 2, 2],\n[0, 2, 0],\n[0, 2, 0],\n[0, 2, 0],\n[0, 2, 0],\n[2, 2, 2],\n[2, 2, 2]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 120.0,
+  "total_time_seconds": 574.7300901412964
+}

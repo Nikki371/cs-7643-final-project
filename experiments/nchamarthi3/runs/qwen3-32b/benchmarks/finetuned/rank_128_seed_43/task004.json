@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 515,
+  "task_results": [
+    {
+      "task_id": "004",
+      "success": false,
+      "score": 0,
+      "code_length": 515,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    i = 0\n    while i < rows:\n        if any(g[i]):\n            start = i\n            while i < rows and any(g[i]):\n                i += 1\n            end = i - 1\n            for r in range(start + 1, end):\n                for c in range(cols):\n                    if g[r][c] != 0:\n                        if c + 1 < cols:\n                            g[r][c + 1] = g[r][c]\n                        g[r][c] = 0\n                        break\n        i +=",
+      "pattern_description": "Anchors: \n- The largest contiguous blocks of non-zero values (e.g., the 6s and 2s in example 1, 8s in example 2)\n- The positions of the first and last non-zero rows for each block\n\nClues:\n- The first and last rows of each block remain unchanged\n- Middle rows have their first non-zero element shifted right by 1 row\n- The pattern is consistent across different blocks and examples\n\nTransforms:\n- Right-shift transformation for middle rows of contiguous blocks\n\nPattern description: \nFor each contiguo",
+      "time_seconds": 292.68134903907776,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    i = 0\n    while i < rows:\n        if any(g[i]):\n            start = i\n            while i < rows and any(g[i]):\n                i += 1\n            end = i - 1\n            for r in range(start + 1, end):\n                for c in range(cols):\n                    if g[r][c] != 0:\n                        if c + 1 < cols:\n                            g[r][c + 1] = g[r][c]\n                        g[r][c] = 0\n                        break\n        i += 1\n    return g",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    i = 0\n    while i < rows:\n        if any(g[i]):\n            start = i\n            while i < rows and any(g[i]):\n                i += 1\n            end = i - 1\n            for r in range(start + 1, end):\n                for c in range(cols):\n                    if g[r][c] != 0:\n                        if c + 1 < cols:\n                            g[r][c + 1] = g[r][c]\n                        g[r][c] = 0\n                        break\n        i += 1\n    return g",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 515.0,
+  "total_time_seconds": 300.43223690986633
+}

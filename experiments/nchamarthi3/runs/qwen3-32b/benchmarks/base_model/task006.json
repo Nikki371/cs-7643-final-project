@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 263,
+  "task_results": [
+    {
+      "task_id": "006",
+      "success": false,
+      "score": 0,
+      "code_length": 263,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    result = [[0]*3 for _ in range(3)]\n    for i in range(3):\n        left_sum = g[i][3-1] if g[i][3-1] != 0 else 0\n        right_sum = g[i][3+1] if g[i][3+1] != 0 else 0\n        result[i][0] = left_sum\n        result[i][2] = right_sum\n    return result",
+      "pattern_description": "Anchors: The central column (4th column) in the input grid is consistently filled with the value 5, and the output grid is a 3x3 grid centered in the original 3x7 grid.\nClues: The output grid cells contain values that correspond to the sum of non-zero values in the input grid's rows and columns adjacent to the central column, excluding the central column itself.\nTransforms: Collapse the input grid by focusing on the central 3x3 region and summing the non-zero values in the adjacent columns to th",
+      "time_seconds": 397.72896790504456,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    result = [[0]*3 for _ in range(3)]\n    for i in range(3):\n        left_sum = g[i][2] if g[i][2] != 0 else 0\n        right_sum = g[i][4] if g[i][4] != 0 else 0\n        result[i][0] = left_sum\n        result[i][2] = right_sum\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    result = [[0]*3 for _ in range(3)]\n    for i in range(3):\n        left_sum = g[i][3-1] if g[i][3-1] != 0 else 0\n        right_sum = g[i][3+1] if g[i][3+1] != 0 else 0\n        result[i][0] = left_sum\n        result[i][2] = right_sum\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 263.0,
+  "total_time_seconds": 403.59896302223206
+}

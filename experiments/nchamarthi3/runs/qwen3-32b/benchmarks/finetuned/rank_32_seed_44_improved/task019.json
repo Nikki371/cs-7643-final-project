@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 341,
+  "task_results": [
+    {
+      "task_id": "019",
+      "success": false,
+      "score": 0,
+      "code_length": 341,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+      "pattern_description": "**Anchors:**\n- Stable structures include 0 values and specific non-zero values like 5, 6, 4.\n- The largest objects are the 8-value regions that form borders or backgrounds.\n\n**Clues:**\n- Non-zero values (5, 6, 4) maintain their positions relative to their original grid.\n- 8-value regions appear as borders or backgrounds, expanding with the grid size.\n- Input grid dimensions are doubled in both width and height (2x scaling).\n\n**Transforms:**\n- Scale up by 2x2 (each cell becomes 2x2 block)\n- Fill ",
+      "time_seconds": 541.3129072189331,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 3, 0, 0, 0, 0, 3, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 341.0,
+  "total_time_seconds": 549.3000378608704
+}

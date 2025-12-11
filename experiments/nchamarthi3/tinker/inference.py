@@ -48,6 +48,7 @@ def generate_code(
     from tinker import types
     if stop_sequences is None:
         stop_sequences = [
+            "<CODE_END>",
             "\n\n",
             "\n#",
             "\nWe ",
@@ -81,6 +82,20 @@ def generate_code(
 
 
 def extract_code_from_response(response: str) -> Optional[str]:
+    CODE_START = "<CODE_START>"
+    CODE_END = "<CODE_END>"
+    
+    start_idx = response.find(CODE_START)
+    end_idx = response.find(CODE_END)
+    
+    if start_idx != -1 and end_idx != -1 and end_idx > start_idx:
+        code = response[start_idx + len(CODE_START):end_idx].strip()
+        
+        if code:
+            code = _normalize_extracted_code(code)
+            if code:
+                return code
+    
     pattern = r'def\s+solve\s*\([^)]*\)\s*:.*?(?=\n\s*\n|\n(?:def|class|#|$)|\Z)'
     match = re.search(pattern, response, re.DOTALL)
     
@@ -132,3 +147,64 @@ def extract_code_from_response(response: str) -> Optional[str]:
                     return code
     
     return None
+
+
+def _normalize_extracted_code(code: str) -> Optional[str]:
+    code = code.strip()
+    if not code:
+        return None
+    
+    code = code.rstrip('`').strip()
+    
+    if code.startswith('```'):
+        code = code[3:].lstrip('python').strip()
+    if code.endswith('```'):
+        code = code[:-3].strip()
+    
+    lines = code.split('\n')
+    cleaned_lines = []
+    in_function = False
+    
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        
+        if stripped.startswith('#'):
+            continue
+        
+        if stripped.startswith('```') or stripped == '```':
+            continue
+        
+        if 'def p(' in stripped or 'def solve(' in stripped:
+            in_function = True
+            if 'def solve(' in stripped:
+                cleaned_lines.append(line.replace('def solve(', 'def p('))
+            else:
+                cleaned_lines.append(line)
+        elif in_function:
+            cleaned_lines.append(line)
+    
+    if not cleaned_lines:
+        if 'def p(' in code or 'def solve(' in code:
+            cleaned_lines = [line for line in lines if line.strip() and not line.strip().startswith('#') and not line.strip().startswith('```')]
+        else:
+            if any(keyword in code for keyword in ['return', 'lambda', '[', ']', 'for', 'if']):
+                cleaned_lines = [f"def p(g):", f"    {code}"]
+    
+    if not cleaned_lines:
+        return None
+    
+    result = '\n'.join(cleaned_lines)
+    result = result.rstrip('`').strip()
+    
+    if not result.startswith('def p(') and not result.startswith('def solve('):
+        if 'def solve(' in result:
+            result = result.replace('def solve(', 'def p(')
+        else:
+            result = f"def p(g):\n    {result}"
+    
+    if 'def solve(' in result:
+        result = result.replace('def solve(', 'def p(')
+    
+    return result

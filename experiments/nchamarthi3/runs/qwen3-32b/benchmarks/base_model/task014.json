@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 439,
+  "task_results": [
+    {
+      "task_id": "014",
+      "success": false,
+      "score": 0,
+      "code_length": 439,
+      "error": "Execution error: invalid syntax (<string>, line 17)",
+      "generated_code": "def p(g):\n    rows = [r for r in g if any(r)]\n    if not rows:\n        return []\n    cols = list(zip(*rows))\n    cols = [c for c in cols if any(c)]\n    cropped = [list(r) for r in zip(*cols)]\n    h = len(cropped)\n    w = len(cropped[0])\n    h2 = (h + 1) // 2\n    w2 = (w + 1) // 2\n    res = [[0]*w2 for _ in range(h2)]\n    for i in range(h2):\n        for j in range(w2):\n            res[i][j] = cropped[2*i][2*j]\n    return res\n</CODE_END>",
+      "pattern_description": "Based on the input-output examples, the transformation pattern is:\n\n- Anchors: The bottom-left quadrant (after removing top and right empty rows/columns) contains a distinct color pattern (values like 2, 3, or 4) that remains after transformation.\n- Clues: The output grid dimensions are roughly half the input dimensions (floor division), and the non-zero values are preserved but compacted.\n- Transforms: Crop and downscale by 2x2 block sampling, retaining only the non-zero color regions from the ",
+      "time_seconds": 3595.2322430610657,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    rows = [r for r in g if any(r)]\n    if not rows:\n        return []\n    cols = list(zip(*rows))\n    cols = [c for c in cols if any(c)]\n    cropped = list(zip(*cols))\n    h = len(cropped)\n    w = len(cropped[0])\n    h2 = (h + 1) // 2\n    w2 = (w + 1) // 2\n    res = [[0]*w2 for _ in range(h2)]\n    for i in range(h2):\n        for j in range(w2):\n            res[i][j] = cropped[2*i][2*j]\n    return res\n```",
+          "error": "Execution error: invalid syntax (<string>, line 17)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    rows = [r for r in g if any(r)]\n    if not rows:\n        return []\n    cols = list(zip(*rows))\n    cols = [c for c in cols if any(c)]\n    cropped = [list(r) for r in zip(*cols)]\n    h = len(cropped)\n    w = len(cropped[0])\n    h2 = (h + 1) // 2\n    w2 = (w + 1) // 2\n    res = [[0]*w2 for _ in range(h2)]\n    for i in range(h2):\n        for j in range(w2):\n            res[i][j] = cropped[2*i][2*j]\n    return res\n</CODE_END>",
+          "error": "Execution error: invalid syntax (<string>, line 17)"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 439.0,
+  "total_time_seconds": 3602.101133108139
+}

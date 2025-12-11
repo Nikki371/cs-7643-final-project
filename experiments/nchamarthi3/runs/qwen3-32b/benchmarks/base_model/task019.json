@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 245,
+  "task_results": [
+    {
+      "task_id": "019",
+      "success": false,
+      "score": 0,
+      "code_length": 245,
+      "error": "Error on train example: p() missing 2 required positional arguments: 'i' and 'j'",
+      "generated_code": "def p(g, i, j):\n        for di in [-1, 0, 1]:\n            for dj in [-1, 0, 1]:\n                ni, nj = i + di, j + dj\n                if 0 <= ni < rows and 0 <= nj < cols and g[ni][nj] != 0:\n                    return True\n        return False",
+      "pattern_description": "Based on the examples, the transformation involves tiling the input grid in a 2x2 pattern and modifying the values. Non-zero values are preserved, while zero values are replaced with 8 under certain conditions. The output size is double the input size in both dimensions. The specific pattern involves mirroring and tiling with value replacements based on the position and original values.\n- Dimensions: The output grid is always double the size of the input grid in both width and height. This indic",
+      "time_seconds": 293.96173095703125,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    rows, cols = len(g), len(g[0])\n    output = [[0 for _ in range(cols * 2)] for _ in range(rows * 2)]\n    for i in range(rows):\n        for j in range(cols):\n            val = g[i][j]\n            if val != 0:\n                output[2*i][2*j] = val\n                output[2*i+1][2*j] = val\n                output[2*i][2*j+1] = val\n                output[2*i+1][2*j+1] = val\n    for i in range(rows * 2):\n        for j in range(cols * 2):\n            if output[i][j] == 0:\n                output[i][j] = 8\n    return output",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g, i, j):\n        for di in [-1, 0, 1]:\n            for dj in [-1, 0, 1]:\n                ni, nj = i + di, j + dj\n                if 0 <= ni < rows and 0 <= nj < cols and g[ni][nj] != 0:\n                    return True\n        return False",
+          "error": "Error on train example: p() missing 2 required positional arguments: 'i' and 'j'"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 245.0,
+  "total_time_seconds": 300.6505169868469
+}

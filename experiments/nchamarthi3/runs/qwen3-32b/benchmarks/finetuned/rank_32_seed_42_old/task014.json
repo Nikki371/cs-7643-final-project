@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 717,
+  "task_results": [
+    {
+      "task_id": "014",
+      "success": false,
+      "score": 0,
+      "code_length": 717,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    height = len(g)\n    width = len(g[0]) if height > 0 else 0\n    min_row, max_row = height, -1\n    min_col, max_col = width, -1\n    for i in range(height):\n        for j in range(width):\n            if g[i][j] != 0:\n                min_row = min(min_row, i)\n                max_row = max(max_row, i)\n                min_col = min(min_col, j)\n                max_col = max(max_col, j)\n    cropped = [[g[i][j] for j in range(min_col, max_col + 1)] for i in range(min_row, max_row + 1)]\n    ",
+      "pattern_description": "The transformation pattern is to extract the region of the input grid that contains non-zero values, specifically the lower-right quadrant where the non-zero values form a contiguous block. This region is then cropped and possibly rotated 90 degrees clockwise to produce the output grid. The key is identifying the largest contiguous block of non-zero values in the lower-right part of the input and transforming it accordingly.\nThe transformation pattern is to extract the contiguous block of non-ze",
+      "time_seconds": 672.0634119510651,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n        rotated = [[0] * height for _ in range(width)]\n    for i in range(width):\n        for j in range(height):\n            rotated[i][j] = cropped[height - j - 1][i]\n\n    return rotated",
+          "error": "Execution error: unindent does not match any outer indentation level (<string>, line 3)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    height = len(g)\n    width = len(g[0]) if height > 0 else 0\n    min_row, max_row = height, -1\n    min_col, max_col = width, -1\n    for i in range(height):\n        for j in range(width):\n            if g[i][j] != 0:\n                min_row = min(min_row, i)\n                max_row = max(max_row, i)\n                min_col = min(min_col, j)\n                max_col = max(max_col, j)\n    cropped = [[g[i][j] for j in range(min_col, max_col + 1)] for i in range(min_row, max_row + 1)]\n    rotated = [[0] * len(cropped) for _ in range(len(cropped[0]))]\n    for i in range(len(cropped)):\n        for j in range(len(cropped[0])):\n            rotated[j][len(cropped) - i - 1] = cropped[i][j]\n    return rotated",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 717.0,
+  "total_time_seconds": 678.7705211639404
+}

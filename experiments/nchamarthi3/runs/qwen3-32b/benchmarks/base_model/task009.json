@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 1889,
+  "task_results": [
+    {
+      "task_id": "009",
+      "success": false,
+      "score": 0,
+      "code_length": 1889,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    from collections import deque\n    def in_bounds(x, y):\n        return 0 <= x < len(g) and 0 <= y < len(g[0])\n    def get_neighbors(x, y):\n        neighbors = []\n        for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:\n            nx, ny = x + dx, y + dy\n            if in_bounds(nx, ny):\n                neighbors.append((nx, ny))\n        return neighbors\n    def is_border(x, y):\n        return g[x][y] == 8\n    def is_inside(x, y):\n        return g[x][y] == 0\n    def get_regions():\n    ",
+      "pattern_description": "Anchors:\n- Color 8 forms consistent borders (repeating vertical lines)\n- Solid color blocks (e.g., 8, 1, 2, 3, 4) as region boundaries\n\nClues:\n- Non-zero values inside regions propagate outward to fill empty cells\n- Value propagation is limited to the region bounded by the border color\n- Value propagation follows nearest-neighbor rule\n\nTransforms:\n- Flood Fill with nearest-neighbor propagation within bounded regions\n\nPattern description: In regions bounded by color 8 (or the dominant border colo",
+      "time_seconds": 358.52952814102173,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    from collections import deque\n    def in_bounds(x, y):\n        return 0 <= x < len(g) and 0 <= y < len(g[0])\n    def get_neighbors(x, y):\n        neighbors = []\n        for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:\n            nx, ny = x + dx, y + dy\n            if in_bounds(nx, ny):\n                neighbors.append((nx, ny))\n        return neighbors\n    def is_border(x, y):\n        return g[x][y] == 8\n    def is_inside(x, y):\n        return g[x][y] == 0\n    def get_regions():\n        visited = [[False for _ in range(len(g[0]))] for _ in range(len(g))]\n        regions = []\n        for i in range(len(g)):\n            for j in range(len(g[0])):\n                if not visited[i][j] and is_border(i, j):\n                    queue = deque([(i, j)])\n                    visited[i][j] = True\n                    region = []\n                    while queue:\n                        x, y = queue.popleft()\n                        region.append((x, y))\n                        for nx, ny in get_neighbors(x, y):\n                            if not visited[nx][ny] and is_border(nx, ny):\n                                visited[nx][ny] = True\n                                queue.append((nx, ny))\n                    regions.append(region)\n        return regions\n    def get_boundary_values(region):\n        boundary_values = set()\n        for x, y in region:\n            for nx, ny in get_neighbors(x, y):\n                if not is_border(nx, ny) and not is_inside(nx, ny):\n                    boundary_values.add(g[nx][ny])\n        return boundary_values\n    def flood_fill(region, boundary_values):\n        queue = deque()\n        visited = set()\n        for x, y in region:\n            if not is_inside(x, y):\n                continue\n            for nx, ny in get_neighbors(x, y):\n                if is_inside(nx, ny):\n                    visited.add((nx, ny))\n                    queue.append((nx, ny))\n        while queue:\n            x, y = queue.popleft()\n            if (x, y) in visited:\n                continue\n            for nx, ny in get_neighbors(x, y):\n                if is_inside(nx, ny) and (nx, ny) not in visited:\n                    visited.add((nx, ny))\n                    queue.append((nx, ny))\n        for x, y in visited:\n            min_dist = float('inf')\n            closest_val = None\n            for bx, by in region:\n                if not is_inside(bx, by) and not is_border(bx, by):\n                    dist = abs(x - bx) + abs(y - by)\n                    if dist < min_dist:\n                        min_dist = dist\n                        closest_val = g[bx][by]\n            if closest_val is not None:\n                g[x][y] = closest_val\n    regions = get_regions()\n    for region in regions:\n        boundary_values = get_boundary_values(region)\n        if boundary_values:\n            flood_fill(region, boundary_values)\n    return g",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    from collections import deque\n    def in_bounds(x, y):\n        return 0 <= x < len(g) and 0 <= y < len(g[0])\n    def get_neighbors(x, y):\n        neighbors = []\n        for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:\n            nx, ny = x + dx, y + dy\n            if in_bounds(nx, ny):\n                neighbors.append((nx, ny))\n        return neighbors\n    def is_border(x, y):\n        return g[x][y] == 8\n    def is_inside(x, y):\n        return g[x][y] == 0\n    def get_regions():\n        visited = [[False for _ in range(len(g[0]))] for _ in range(len(g))]\n        regions = []\n        for i in range(len(g)):\n            for j in range(len(g[0])):\n                if not visited[i][j] and is_border(i, j):\n                    queue = deque([(i, j)])\n                    visited[i][j] = True\n                    region = []\n                    while queue:\n                        x, y = queue.popleft()\n                        region.append((x, y))\n                        for nx, ny in get_neighbors(x, y):\n                            if not visited[nx][ny] and is_border(nx, ny):\n                                visited[nx][ny] = True\n                                queue.append((nx, ny))\n                    regions.append(region)\n        return regions\n    def flood_fill(region):\n        queue = deque()\n        visited = set()\n        for x, y in region:\n            if g[x][y] != 0:\n                queue.append((x, y))\n                visited.add((x, y))\n        while queue:\n            x, y = queue.popleft()\n            for nx, ny in get_neighbors(x, y):\n                if (nx, ny) in region and (nx, ny) not in visited and g[nx][ny] == 0:\n                    g[nx][ny] = g[x][y]\n                    visited.add((nx, ny))\n                    queue.append((nx, ny))\n    regions = get_regions()\n    for region in regions:\n        flood_fill(region)\n    return g",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 1889.0,
+  "total_time_seconds": 366.1041581630707
+}

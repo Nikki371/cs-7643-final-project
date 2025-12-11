@@ -1,0 +1,49 @@
+Started: 2025-12-11 12:50:57
+Command: /opt/homebrew/opt/python@3.13/bin/python3.13 /Users/nikki/Desktop/MS GT Online/CS7643-Deep Learning/Assignments/Project/experiments/nchamarthi3/runs/qwen3-32b/train_code_generation.py --data_dir /Users/nikki/Desktop/MS GT Online/CS7643-Deep Learning/Assignments/Project/experiments/nchamarthi3/data/code_generation --rank 128 --learning_rate 0.0001 --num_steps 200 --seed 42 --output_dir /Users/nikki/Desktop/MS GT Online/CS7643-Deep Learning/Assignments/Project/experiments/nchamarthi3/runs/qwen3-32b/code_generation_rank_sweep/rank_128_seed_42_lr_1e-04_steps_200
+============================================================
+
+model: Qwen/Qwen3-32B
+data: 3447 train, 13 val
+train Qwen/Qwen3-32B rank 128 steps 200 lr 0.0001
+step 10/200 loss 8.5661 avg 24.5407 lr 5.00e-05
+val 38.5939 at 10
+step 20/200 loss 0.0678 avg 1.6588 lr 1.00e-04
+val 14.6576 at 20
+step 30/200 loss 0.0591 avg 0.1627 lr 9.94e-05
+val 7.9789 at 30
+step 40/200 loss 0.0079 avg 0.0205 lr 9.75e-05
+val 4.9449 at 40
+step 50/200 loss 0.0022 avg 0.0037 lr 9.44e-05
+val 1.7700 at 50
+step 60/200 loss 0.0013 avg 0.0016 lr 9.00e-05
+val 0.5006 at 60
+step 70/200 loss 0.0009 avg 0.0010 lr 8.45e-05
+val 0.2446 at 70
+step 80/200 loss 0.0008 avg 0.0008 lr 7.82e-05
+val 0.7905 at 80
+step 90/200 loss 0.0010 avg 0.0011 lr 7.11e-05
+val 0.2814 at 90
+step 100/200 loss 0.0008 avg 0.0010 lr 6.36e-05
+val 0.1241 at 100
+step 110/200 loss 0.0009 avg 0.0009 lr 5.58e-05
+val 0.0478 at 110
+step 120/200 loss 0.0007 avg 0.0008 lr 4.80e-05
+val 0.0244 at 120
+step 130/200 loss 0.0006 avg 0.0007 lr 4.03e-05
+val 0.0176 at 130
+step 140/200 loss 0.0006 avg 0.0006 lr 3.32e-05
+val 0.0143 at 140
+step 150/200 loss 0.0005 avg 0.0005 lr 2.67e-05
+val 0.0162 at 150
+step 160/200 loss 0.0005 avg 0.0005 lr 2.10e-05
+val 0.0145 at 160
+step 170/200 loss 0.0004 avg 0.0005 lr 1.64e-05
+val 0.0127 at 170
+step 180/200 loss 0.0004 avg 0.0005 lr 1.30e-05
+val 0.0121 at 180
+step 190/200 loss 0.0004 avg 0.0004 lr 1.08e-05
+val 0.0113 at 190
+step 200/200 loss 0.0006 avg 0.0004 lr 1.00e-05
+val 0.0109 at 200
+final val 0.0109
+done: train=0.0006, val=0.0109

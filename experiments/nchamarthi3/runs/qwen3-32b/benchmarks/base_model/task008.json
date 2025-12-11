@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 1149,
+  "task_results": [
+    {
+      "task_id": "008",
+      "success": false,
+      "score": 0,
+      "code_length": 1149,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    regions = []\n    def dfs(x, y):\n        if (x < 0 or x >= rows or y < 0 or y >= cols or\n            visited[x][y] or g[x][y] != 2):\n            return []\n        visited[x][y] = True\n        region = [(x, y)]\n        for dx, dy in [(-1,0),(1,0),(0,-1),(0,1)]:\n            nx, ny = x + dx, y + dy\n            region.extend(dfs(nx, ny))\n        return region\n    max_region = []\n    ",
+      "pattern_description": "(Concise explanation of the transformation)\n\nTransformation pattern:\n- Anchors: The largest contiguous regions of color 2 and color 8 are stable structures.\n- Clues: The color 2 regions move downward by 3 rows, and the color 2 regions that were in the middle of color 8 regions remain in place. The color 8 regions stay in the same position.\n- Transforms: The color 2 regions are shifted down by 3 rows, while the color 8 regions remain unchanged.\n- Pattern description: The transformation involves s",
+      "time_seconds": 149.66529512405396,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n                    for (x, y) in regions:\n                    new_x = x + 3\n                    if new_x < rows:\n                        new_grid[new_x][y] = 2\n    \n    return new_grid",
+          "error": "Execution error: expected an indented block after 'for' statement on line 2 (<string>, line 3)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    regions = []\n    def dfs(x, y):\n        if (x < 0 or x >= rows or y < 0 or y >= cols or\n            visited[x][y] or g[x][y] != 2):\n            return []\n        visited[x][y] = True\n        region = [(x, y)]\n        for dx, dy in [(-1,0),(1,0),(0,-1),(0,1)]:\n            nx, ny = x + dx, y + dy\n            region.extend(dfs(nx, ny))\n        return region\n    max_region = []\n    for x in range(rows):\n        for y in range(cols):\n            if g[x][y] == 2 and not visited[x][y]:\n                region = dfs(x, y)\n                within_8 = all(g[x][y] == 8 for (x, y) in region)\n                if not within_8:\n                    if len(region) > len(max_region):\n                        max_region = region\n    new_grid = [[0 for _ in range(cols)] for _ in range(rows)]\n    for x in range(rows):\n        for y in range(cols):\n            if g[x][y] == 8:\n                new_grid[x][y] = 8\n    for (x, y) in max_region:\n        new_x = x + 3\n        if new_x < rows:\n            new_grid[new_x][y] = 2\n    return new_grid",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 1149.0,
+  "total_time_seconds": 157.91140818595886
+}

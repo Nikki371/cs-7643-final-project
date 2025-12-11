@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 341,
+  "task_results": [
+    {
+      "task_id": "004",
+      "success": false,
+      "score": 0,
+      "code_length": 341,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 4, 4, 4, 4, 4, 0, 0, 0],\n[0, 0, 4, 0, 0, 0, 0, 4, 0, 0],\n[0, 0, 0, 4, 0, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 4, 4, 4, 4, 4],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+      "pattern_description": "Anchors: The largest objects (color 6 and 2 in Example 1, color 8 in Example 2) form diagonal lines from top-left to bottom-right.\nClues: The objects are shifted inward, reducing their horizontal span by one cell on each side.\nTransforms: Horizontal inward shift (left and right boundaries of objects moved inward by one cell).\nPattern description: Objects are shifted inward horizontally by one cell, maintaining their vertical position and reducing their horizontal span. Anchors: The largest objec",
+      "time_seconds": 352.503968000412,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 4, 4, 4, 4, 4, 4, 0, 0],\n[0, 0, 4, 0, 0, 0, 0, 0, 4, 0],\n[0, 0, 0, 4, 0, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 4, 4, 4, 4, 4],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 4, 4, 4, 4, 4, 0, 0, 0],\n[0, 0, 4, 0, 0, 0, 0, 4, 0, 0],\n[0, 0, 0, 4, 0, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 4, 4, 4, 4, 4],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 341.0,
+  "total_time_seconds": 359.7837882041931
+}

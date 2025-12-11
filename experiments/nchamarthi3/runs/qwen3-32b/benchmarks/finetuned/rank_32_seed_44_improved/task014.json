@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 286,
+  "task_results": [
+    {
+      "task_id": "014",
+      "success": false,
+      "score": 0,
+      "code_length": 286,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[3, 0, 0, 0, 0, 3, 0, 0, 3, 3, 3, 0, 3, 0, 3, 0, 3],\n[0, 3, 3, 0, 0, 3, 0, 0, 0, 3, 0, 3, 3, 3, 0, 0, 0],\n[3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 3],\n[3, 0, 3, 0, 3, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 0, 3],\n[0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 3, 3, 0]]",
+      "pattern_description": "Anchors: \n- The lower part of the input grid contains a distinct object with a unique color pattern (color 2 in example 1, color 3 in example 2, color 4 in example 3), while the upper part has more complex patterns with multiple colors.\n- The object is surrounded by zeros (empty space) and is well-separated from other non-zero elements.\n\nClues:\n- The output grid size is significantly smaller than the input grid size.\n- The output grid contains only the distinct object from the lower part of the ",
+      "time_seconds": 511.2277338504791,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[3, 0, 0, 0, 0, 3, 0, 0, 3, 3, 3, 0, 3, 0, 3, 0, 3],\n[0, 3, 3, 0, 0, 3, 0, 0, 0, 3, 0, 3, 3, 3, 0, 0, 0],\n[3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 3],\n[3, 0, 3, 0, 3, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 0, 3],\n[0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 3, 3, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[3, 0, 0, 0, 0, 3, 0, 0, 3, 3, 3, 0, 3, 0, 3, 0, 3],\n[0, 3, 3, 0, 0, 3, 0, 0, 0, 3, 0, 3, 3, 3, 0, 0, 0],\n[3, 3, 3, 3, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 3],\n[3, 0, 3, 0, 3, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 0, 3],\n[0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 3, 3, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 286.0,
+  "total_time_seconds": 517.7011880874634
+}

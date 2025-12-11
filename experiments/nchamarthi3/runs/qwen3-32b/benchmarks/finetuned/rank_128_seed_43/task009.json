@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 1136,
+  "task_results": [
+    {
+      "task_id": "009",
+      "success": false,
+      "score": 0,
+      "code_length": 1136,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    if not g:\n        return g\n    rows, cols = len(g), len(g[0])\n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    def is_border(i, j):\n        if all(g[i][k] == g[i][0] for k in range(cols)):\n            return True\n        if all(g[k][j] == g[0][j] for k in range(rows)):\n            return True\n        return False\n    def flood_fill(i, j, color):\n        from collections import deque\n        queue = deque()\n        queue.append((i, j))\n        visited[i][j] = Tr",
+      "pattern_description": "(Concise description of the overall transformation)\nAnchors:\n- The solid color borders (full rows/columns of a single color) are stable structures\n- The corner patterns with alternating 0s and the same color (like 8 in example 1) are anchors\n\nClues:\n- Non-zero values inside the borders spread to fill adjacent cells horizontally and vertically\n- Spread only occurs within the solid color borders\n- The spread pattern is to fill all cells between the original non-zero values within the bordered regi",
+      "time_seconds": 334.48740005493164,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    if not g:\n        return g\n    rows, cols = len(g), len(g[0])\n    visited = [[False for _ in range(cols)] for _ in range(rows)]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    if not g:\n        return g\n    rows, cols = len(g), len(g[0])\n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    def is_border(i, j):\n        if all(g[i][k] == g[i][0] for k in range(cols)):\n            return True\n        if all(g[k][j] == g[0][j] for k in range(rows)):\n            return True\n        return False\n    def flood_fill(i, j, color):\n        from collections import deque\n        queue = deque()\n        queue.append((i, j))\n        visited[i][j] = True\n        while queue:\n            x, y = queue.popleft()\n            for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n                nx, ny = x + dx, y + dy\n                if 0 <= nx < rows and 0 <= ny < cols:\n                    if not visited[nx][ny] and not is_border(nx, ny):\n                        visited[nx][ny] = True\n                        g[nx][ny] = color\n                        queue.append((nx, ny))\n    for i in range(rows):\n        for j in range(cols):\n            if not visited[i][j] and not is_border(i, j) and g[i][j] != 0:\n                color = g[i][j]\n                flood_fill(i, j, color)\n    return g",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 1136.0,
+  "total_time_seconds": 342.4751329421997
+}

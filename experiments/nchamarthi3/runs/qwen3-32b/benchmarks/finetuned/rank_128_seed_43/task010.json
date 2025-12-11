@@ -1,0 +1,32 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 1,
+  "total_score": 1767,
+  "total_code_length": 733,
+  "task_results": [
+    {
+      "task_id": "010",
+      "success": true,
+      "score": 1767,
+      "code_length": 733,
+      "error": null,
+      "generated_code": "def p(g):\n    rows, cols = len(g), len(g[0])\n    visited = [[False]*cols for _ in range(rows)]\n    label = 1\n    for i in range(rows):\n        for j in range(cols):\n            if g[i][j] == 5 and not visited[i][j]:\n                stack = [(i, j)]\n                visited[i][j] = True\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in [(-1,0),(1,0),(0,-1),(0,1)]:\n                        nx, ny = x+dx, y+dy\n                        if 0<=nx<rows a",
+      "pattern_description": "The transformation pattern is:\n\nAnchors: The largest connected regions of 5s form the base structure.\nClues: Each distinct region of 5s is replaced by a unique number (1-4) based on their position and size.\nTransforms: Replace each connected region of 5s with a unique integer, starting from 1 and incrementing by 1 for each new region, according to their position from left to right, top to bottom.\nPattern description: Connected regions of 5s are labeled sequentially with integers 1-4 based on the",
+      "time_seconds": 210.79323482513428,
+      "attempts": 1,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    rows, cols = len(g), len(g[0])\n    visited = [[False]*cols for _ in range(rows)]\n    label = 1\n    for i in range(rows):\n        for j in range(cols):\n            if g[i][j] == 5 and not visited[i][j]:\n                stack = [(i, j)]\n                visited[i][j] = True\n                while stack:\n                    x, y = stack.pop()\n                    for dx, dy in [(-1,0),(1,0),(0,-1),(0,1)]:\n                        nx, ny = x+dx, y+dy\n                        if 0<=nx<rows and 0<=ny<cols and g[nx][ny]==5 and not visited[nx][ny]:\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n                    g[x][y] = label\n                label += 1\n    return g",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "accuracy": 1.0,
+  "avg_code_length": 733.0,
+  "total_time_seconds": 217.82662892341614
+}

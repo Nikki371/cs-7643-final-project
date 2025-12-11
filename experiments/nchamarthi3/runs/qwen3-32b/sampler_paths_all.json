@@ -1,0 +1,7 @@
+{
+  "old_rank_32": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "improved_rank_16": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:0/sampler_weights/sampler_rank_16_seed_44_improved",
+  "improved_rank_32": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "improved_rank_64": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:2/sampler_weights/sampler_rank_64_seed_44_improved",
+  "improved_rank_128": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:3/sampler_weights/sampler_rank_128_seed_44_improved"
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 182,
+  "task_results": [
+    {
+      "task_id": "007",
+      "success": false,
+      "score": 0,
+      "code_length": 182,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4]]",
+      "pattern_description": "Anchors: \n- The largest object or sequence of numbers (e.g., 2,8,3 in example 1)\n- The bottom-rightmost non-zero value (e.g., 4 in example 2, 4 in example 3)\n\nClues:\n- Numbers follow a repeating cycle pattern (2,8,3 or 2,4,1 or 4,8,3)\n- The pattern fills the grid in a way that each row is a shifted version of the previous row\n- The sequence length is 3, and it repeats in a diagonal pattern\n\nTransforms:\n- Fill the grid with a repeating 3-number sequence\n- The sequence starts from the bottom-right",
+      "time_seconds": 495.95301818847656,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4],\n[2, 1, 4, 2, 1, 4, 2],\n[1, 4, 2, 1, 4, 2, 1],\n[4, 2, 1, 4, 2, 1, 4]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 182.0,
+  "total_time_seconds": 504.089143037796
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 1802,
+  "task_results": [
+    {
+      "task_id": "021",
+      "success": false,
+      "score": 0,
+      "code_length": 1802,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    from collections import defaultdict\n    def get_neighbors(i, j):\n        for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            ni, nj = i + di, j + dj\n            if 0 <= ni < len(g) and 0 <= nj < len(g[0]):\n                yield ni, nj\n    def flood_fill(i, j, color, visited):\n        stack = [(i, j)]\n        visited.add((i, j))\n        region = [(i, j)]\n        while stack:\n            x, y = stack.pop()\n            for nx, ny in get_neighbors(x, y):\n                if (n",
+      "pattern_description": "Based on the input and output grids in all examples, the transformation pattern is to select the largest contiguous region of the most frequent color in the input grid and output a grid filled with that color, with dimensions determined by the number of 1x1 regions of that color in the input grid.\n\nExample 1:\n- The most frequent color is 3, and the largest contiguous region of color 3 is the central row of 15 cells.\n- The number of 1x1 regions of color 3 is 8 (the 7s are surrounded by 3s and for",
+      "time_seconds": 315.9491090774536,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    from collections import defaultdict\n    def get_neighbors(i, j):\n        for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            ni, nj = i + di, j + dj\n            if 0 <= ni < len(g) and 0 <= nj < len(g[0]):\n                yield ni, nj\n    def flood_fill(i, j, color, visited):\n        stack = [(i, j)]\n        region = []\n        while stack:\n            x, y = stack.pop()\n            if (x, y) in visited:\n                continue\n            visited.add((x, y))\n            if g[x][y] == color:\n                region.append((x, y))\n                for nx, ny in get_neighbors(x, y):\n                    stack.append((nx, ny))\n        return region\n    def count_1x1_regions(color):\n        visited = set()\n        count = 0\n        for i in range(len(g)):\n            for j in range(len(g[0])):\n                if g[i][j] == color and (i, j) not in visited:\n                    region = flood_fill(i, j, color, visited)\n                    if len(region) == 1:\n                        count += 1\n        return count\n    color_count = defaultdict(int)\n    for row in g:\n        for cell in row:\n            color_count[cell] += 1\n    most_frequent = max(color_count, key=color_count.get)\n    visited = set()\n    max_region = []\n    for i in range(len(g)):\n        for j in range(len(g[0])):\n            if g[i][j] == most_frequent and (i, j) not in visited:\n                region = flood_fill(i, j, most_frequent, visited)\n                if len(region) > len(max_region):\n                    max_region = region\n    num_1x1 = count_1x1_regions(most_frequent)\n    rows = num_1x1 // 2 + num_1x1 % 2\n    cols = 2 if num_1x1 > 1 else 1\n    result = [[most_frequent for _ in range(cols)] for _ in range(rows)]\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    from collections import defaultdict\n    def get_neighbors(i, j):\n        for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            ni, nj = i + di, j + dj\n            if 0 <= ni < len(g) and 0 <= nj < len(g[0]):\n                yield ni, nj\n    def flood_fill(i, j, color, visited):\n        stack = [(i, j)]\n        visited.add((i, j))\n        region = [(i, j)]\n        while stack:\n            x, y = stack.pop()\n            for nx, ny in get_neighbors(x, y):\n                if (nx, ny) not in visited and g[nx][ny] == color:\n                    visited.add((nx, ny))\n                    region.append((nx, ny))\n                    stack.append((nx, ny))\n        return region\n    def count_1x1_regions(color):\n        visited = set()\n        count = 0\n        for i in range(len(g)):\n            for j in range(len(g[0])):\n                if g[i][j] == color and (i, j) not in visited:\n                    region = flood_fill(i, j, color, visited)\n                    if len(region) == 1:\n                        count += 1\n        return count\n    color_count = defaultdict(int)\n    for row in g:\n        for cell in row:\n            color_count[cell] += 1\n    most_frequent = max(color_count, key=color_count.get)\n    visited = set()\n    max_region = []\n    for i in range(len(g)):\n        for j in range(len(g[0])):\n            if g[i][j] == most_frequent and (i, j) not in visited:\n                region = flood_fill(i, j, most_frequent, visited)\n                if len(region) > len(max_region):\n                    max_region = region\n    num_1x1 = count_1x1_regions(most_frequent)\n    rows = num_1x1 // 2\n    cols = 2 if num_1x1 > 1 else 1\n    if num_1x1 % 2 == 1:\n        rows += 1\n    result = [[most_frequent for _ in range(cols)] for _ in range(rows)]\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 1802.0,
+  "total_time_seconds": 323.25887393951416
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 446,
+  "task_results": [
+    {
+      "task_id": "007",
+      "success": false,
+      "score": 0,
+      "code_length": 446,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    seq = []\n    for d in range(-6, 7):  # Cover all diagonals\n        for i in range(7):\n            j = i + d\n            if 0 <= i < 7 and 0 <= j < 7 and g[i][j] != 0:\n                seq.append(g[i][j])\n                break\n    n = len(seq)\n    result = []\n    for i in range(7):\n        row = []\n        for j in range(7):\n            idx = (i - j) % n\n            row.append(seq[idx])\n        result.append(row)\n    return result",
+      "pattern_description": "Anchors: \n- In each example, the non-zero values form a diagonal pattern from the top-left to the bottom-right.\n- The input grids have non-zero values starting from the top-left and moving diagonally towards the bottom-right, with each diagonal having a sequence of decreasing positions (e.g., [2,8,3] in Example 1).\n\nClues:\n- The output grids have repeating sequences of the non-zero values from the input, but arranged in a tiled pattern across the entire grid.\n- The sequence of non-zero values in",
+      "time_seconds": 323.7242350578308,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    seq = []\n    for i in range(7):\n        for j in range(7):\n            if g[i][j] != 0:\n                seq.append(g[i][j])\n                break\n    n = len(seq)\n    result = []\n    for i in range(7):\n        row = []\n        for j in range(7):\n            idx = (i - j) % n\n            row.append(seq[idx])\n        result.append(row)\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    seq = []\n    for d in range(-6, 7):  # Cover all diagonals\n        for i in range(7):\n            j = i + d\n            if 0 <= i < 7 and 0 <= j < 7 and g[i][j] != 0:\n                seq.append(g[i][j])\n                break\n    n = len(seq)\n    result = []\n    for i in range(7):\n        row = []\n        for j in range(7):\n            idx = (i - j) % n\n            row.append(seq[idx])\n        result.append(row)\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 446.0,
+  "total_time_seconds": 332.4254529476166
+}

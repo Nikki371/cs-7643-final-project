@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 447,
+  "task_results": [
+    {
+      "task_id": "011",
+      "success": false,
+      "score": 0,
+      "code_length": 447,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    n = len(g)\n    result = [[0]*n for _ in range(n)]\n    for i in range(n):\n        if all(g[i][j] == 5 for j in range(n)):\n            result[i] = g[i].copy()\n        else:\n            first_val = next((g[i][j] for j in range(n) if g[i][j] != 5), 0)\n            for j in range(n):\n                if g[i][j] != 5:\n                    result[i][j] = first_val\n                else:\n                    result[i][j] = 5\n    return result",
+      "pattern_description": "Okay, let's try to figure out the transformation pattern here. I'm looking at these input and output grids. All examples are 11x11 grids. The first thing I notice is that in each input, there are rows filled entirely with 5s. These rows are probably acting as anchors or boundaries. Let me check the positions. In all examples, the input has 5s on the 4th, 8th rows, and maybe others? Wait, in example 1, the 4th row is all 5s, then again at row 8? Wait, looking at example 1's input, rows 4 and 8 ar",
+      "time_seconds": 352.4109148979187,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    n = len(g)\n    result = [[0]*n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            result[i][j] = g[i][j]\n    for i in range(n):\n        if all(g[i][k] == 5 for k in range(n)):\n            continue\n        first_val = None\n        for j in range(n):\n            if g[i][j] != 5:\n                first_val = g[i][j]\n                break\n        for j in range(n):\n            if g[i][j] != 5:\n                result[i][j] = first_val\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    result = [[0]*n for _ in range(n)]\n    for i in range(n):\n        if all(g[i][j] == 5 for j in range(n)):\n            result[i] = g[i].copy()\n        else:\n            first_val = next((g[i][j] for j in range(n) if g[i][j] != 5), 0)\n            for j in range(n):\n                if g[i][j] != 5:\n                    result[i][j] = first_val\n                else:\n                    result[i][j] = 5\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 447.0,
+  "total_time_seconds": 358.7878692150116
+}

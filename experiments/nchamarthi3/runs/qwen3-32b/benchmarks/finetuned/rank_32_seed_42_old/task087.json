@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 45,
+  "task_results": [
+    {
+      "task_id": "087",
+      "success": false,
+      "score": 0,
+      "code_length": 45,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [r for r in reversed(g)]",
+      "pattern_description": "Based on the examples, the transformation pattern is: Anchors: The largest objects (or highest numbers) in the grid seem to be stable and serve as anchors. Clues: The transformation involves reversing the order of the rows. Transforms: The operation is a row reversal. Pattern description: The input grid's rows are reversed to produce the output grid. For example, the first row of the input becomes the last row of the output, and the last row of the input becomes the first row of the output, whil",
+      "time_seconds": 547.2527267932892,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [r for r in reversed(g)]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [r for r in reversed(g)]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 45.0,
+  "total_time_seconds": 555.2504251003265
+}

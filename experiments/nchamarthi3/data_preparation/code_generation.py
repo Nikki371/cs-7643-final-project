@@ -44,11 +44,18 @@ class CodeGenerationFormatter:
         self,
         use_solutions: bool = True,
         max_few_shot_examples: int = 3,
-        include_arc_gen: bool = False
+        include_arc_gen: bool = False,
+        patterns_file: Optional[str] = None
     ):
         self.use_solutions = use_solutions
         self.max_few_shot_examples = max_few_shot_examples
         self.include_arc_gen = include_arc_gen
+        self.patterns = {}
+        
+        if patterns_file and Path(patterns_file).exists():
+            with open(patterns_file, 'r') as f:
+                self.patterns = json.load(f)
+            print(f"Loaded {len(self.patterns)} pattern descriptions")
     
     def create_prompt(
         self,
@@ -76,6 +83,7 @@ class CodeGenerationFormatter:
         arc_gen_examples = task.get("arc-gen", []) if use_arc_gen else []
         
         all_examples = train_examples + arc_gen_examples
+        task_id = task.get("task_id", "unknown")
         
         for i, example in enumerate(all_examples):
             is_arc_gen = i >= len(train_examples)
@@ -86,13 +94,14 @@ class CodeGenerationFormatter:
             prompt, target = self.create_prompt_for_example(
                 example=example,
                 context_examples=context_examples,
-                solution_code=solution_code
+                solution_code=solution_code,
+                task_id=task_id
             )
             
             examples.append({
                 "input": prompt,
                 "output": target,
-                "task_id": task.get("task_id", "unknown"),
+                "task_id": task_id,
                 "example_idx": example_idx,
                 "source": "arc_gen" if is_arc_gen else "train"
             })
@@ -103,16 +112,27 @@ class CodeGenerationFormatter:
         self,
         example: Dict[str, Any],
         context_examples: List[Dict[str, Any]],
-        solution_code: Optional[str] = None
+        solution_code: Optional[str] = None,
+        task_id: Optional[str] = None
     ) -> Tuple[str, str]:
         prompt_parts = []
-        prompt_parts.append("ARC-AGI Task: Given input-output examples, write ONLY Python code (no comments, no prose). Implement function `p(g)` that takes a 2D grid `g` and returns the transformed grid.")
-        prompt_parts.append("")
-        prompt_parts.append("Use the examples to infer the transformation.")
-        prompt_parts.append("")
+        
+        pattern = self.patterns.get(task_id, "") if task_id else ""
+        
+        if pattern:
+            prompt_parts.append("ARC-AGI Task: Implement the Python function `p(g)` based on the identified transformation pattern.")
+            prompt_parts.append("")
+            prompt_parts.append("Transformation Pattern:")
+            prompt_parts.append(pattern)
+            prompt_parts.append("")
+        else:
+            prompt_parts.append("ARC-AGI Task: Given input-output examples, write ONLY Python code (no comments, no prose). Implement function `p(g)` that takes a 2D grid `g` and returns the transformed grid.")
+            prompt_parts.append("")
+            prompt_parts.append("Use the examples to infer the transformation.")
+            prompt_parts.append("")
         
         if context_examples:
-            prompt_parts.append("Examples:")
+            prompt_parts.append("Examples:" if pattern else "Examples:")
             for i, ex in enumerate(context_examples[:self.max_few_shot_examples], 1):
                 prompt_parts.append(f"Example {i}:")
                 prompt_parts.append(f"Input grid:\n{grid_to_python_repr(ex['input'])}")
@@ -122,22 +142,40 @@ class CodeGenerationFormatter:
         prompt_parts.append("Test case:")
         prompt_parts.append(f"Input grid:\n{grid_to_python_repr(example['input'])}")
         prompt_parts.append("")
-        prompt_parts.append("Complete the function starting from:")
+        prompt_parts.append("Write ONLY Python code (no comments, no prose). Wrap your code in markers:")
+        prompt_parts.append("<CODE_START>")
         prompt_parts.append("def p(g):")
+        prompt_parts.append("<CODE_END>")
         
         input_prompt = "\n".join(prompt_parts)
         
         if solution_code and self.use_solutions:
             solution_code = normalize_solution_code(solution_code)
-            target_output = solution_code
+            target_output = f"<CODE_START>\n{solution_code}\n<CODE_END>"
         else:
             target_output_grid = grid_to_python_repr(example['output'])
-            target_output = f"def p(g):\n    return {target_output_grid}"
+            target_output = f"<CODE_START>\ndef p(g):\n    return {target_output_grid}\n<CODE_END>"
         
         return input_prompt, target_output
 
 
-def load_solution(task_id: str, solutions_dir: Optional[str]) -> Optional[str]:
+def load_solution(task_id: str, solutions_dir: Optional[str], use_gemini: bool = True) -> Optional[str]:
+    if use_gemini:
+        gemini_dir = Path(__file__).parent.parent / "runs" / "gemini3-pro" / "tasks"
+        gemini_file = gemini_dir / f"task{task_id}" / "solution.py"
+        
+        if gemini_file.exists():
+            try:
+                code = gemini_file.read_text().strip()
+                if not code:
+                    pass
+                else:
+                    if "def solve(" in code:
+                        code = code.replace("def solve(", "def p(")
+                    return code
+            except Exception as e:
+                print(f"Warning: Could not load Gemini solution for task{task_id}: {e}")
+    
     if solutions_dir is None:
         return None
     solution_file = Path(solutions_dir) / f"task{task_id}.py"
@@ -160,20 +198,24 @@ def create_code_generation_dataset(
     tasks: List[Dict[str, Any]],
     solutions_dir: Optional[str] = None,
     use_solutions: bool = True,
-    include_arc_gen: bool = True
+    include_arc_gen: bool = True,
+    patterns_file: Optional[str] = None,
+    use_gemini_solutions: bool = True
 ) -> List[Dict[str, str]]:
     formatter = CodeGenerationFormatter(
         use_solutions=use_solutions,
-        include_arc_gen=include_arc_gen
+        include_arc_gen=include_arc_gen,
+        patterns_file=patterns_file
     )
     
     all_examples = []
     
     for task in tasks:
         task_id = task.get("task_id", "unknown")
-        solution_code = load_solution(task_id, solutions_dir) if use_solutions else None
+        solution_code = load_solution(task_id, solutions_dir, use_gemini=use_gemini_solutions) if use_solutions else None
         
         if solution_code is None and use_solutions:
+            print(f"Warning: No solution found for task {task_id}")
             continue
         
         examples = formatter.create_training_examples(
@@ -194,7 +236,9 @@ def prepare_code_generation_data(
     train_ratio: float = 0.8,
     seed: int = 42,
     use_solutions: bool = True,
-    include_arc_gen: bool = True
+    include_arc_gen: bool = True,
+    patterns_file: Optional[str] = None,
+    use_gemini_solutions: bool = True
 ) -> Dict[str, Any]:
     import json
     import random
@@ -252,14 +296,18 @@ def prepare_code_generation_data(
         train_tasks,
         solutions_dir=solutions_dir,
         use_solutions=use_solutions,
-        include_arc_gen=include_arc_gen
+        include_arc_gen=include_arc_gen,
+        patterns_file=patterns_file,
+        use_gemini_solutions=use_gemini_solutions
     )
     
     val_examples = create_code_generation_dataset(
         val_tasks,
         solutions_dir=None,
         use_solutions=False,
-        include_arc_gen=False
+        include_arc_gen=False,
+        patterns_file=patterns_file,
+        use_gemini_solutions=False
     )
     
     train_file = output_path / "train.jsonl"

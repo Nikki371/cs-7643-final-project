@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 114,
+  "task_results": [
+    {
+      "task_id": "021",
+      "success": false,
+      "score": 0,
+      "code_length": 114,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    while len(g) > 2:\n        g = [row[1:-1] for row in g[1:-1]]\n    return [row[::2] for row in g[::2]]",
+      "pattern_description": "Now, apply the transformation pattern to the following input grid and provide the output grid:\n\nInput grid (size: 21x21):\n[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ",
+      "time_seconds": 330.01504015922546,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    while len(g) > 2:\n        g = [row[1:-1] for row in g[1:-1]]\n    return g",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    while len(g) > 2:\n        g = [row[1:-1] for row in g[1:-1]]\n    return [row[::2] for row in g[::2]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 114.0,
+  "total_time_seconds": 832.8785629272461
+}

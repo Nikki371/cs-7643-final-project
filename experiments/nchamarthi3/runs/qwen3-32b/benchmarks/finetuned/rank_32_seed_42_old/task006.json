@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 54,
+  "task_results": [
+    {
+      "task_id": "006",
+      "success": false,
+      "score": 0,
+      "code_length": 54,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 2, 0],\n[0, 0, 0],\n[2, 0, 0]]",
+      "pattern_description": "Anchors: The center column (4th column) of the input grid contains the value 5 in all rows, serving as a stable reference point. The output grids consistently have a 3x3 size, indicating a spatial reduction focused on central positions.\n\nClues: The output values (0, 2) correlate with the count of non-zero values in corresponding regions of the input grid relative to the central column. In Example 1, the middle output cell (2) matches the sum of non-zero values in the input's middle row. In Examp",
+      "time_seconds": 461.4453799724579,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0],\n[0, 2, 0],\n[0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 2, 0],\n[0, 0, 0],\n[2, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 54.0,
+  "total_time_seconds": 468.79392409324646
+}

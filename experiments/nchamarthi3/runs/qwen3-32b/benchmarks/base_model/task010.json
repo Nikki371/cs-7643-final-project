@@ -1,0 +1,32 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 1,
+  "total_score": 1671,
+  "total_code_length": 829,
+  "task_results": [
+    {
+      "task_id": "010",
+      "success": true,
+      "score": 1671,
+      "code_length": 829,
+      "error": null,
+      "generated_code": "def p(g):\n    from collections import deque\n    def bfs(start_i, start_j, index):\n        queue = deque([(start_i, start_j)])\n        region = [(start_i, start_j)]\n        g[start_i][start_j] = 0  # Mark as visited\n        while queue:\n            i, j = queue.popleft()\n            for di, dj in [(-1,0),(1,0),(0,-1),(0,1)]:\n                ni, nj = i+di, j+dj\n                if 0<=ni<9 and 0<=nj<9 and g[ni][nj]==5:\n                    g[ni][nj] = 0  # Mark as visited\n                    queue.ap",
+      "pattern_description": "Anchors: The color 5 forms vertical and horizontal lines, with distinct regions separated by zeros.  \nClues: Each region of 5s transforms into a unique color (1, 2, 3, 4) based on its position and connectivity.  \nTransforms: Replace each contiguous region of 5s with a unique color, where the color depends on the region's position and shape.  \nPattern description: Each connected region of color 5 is replaced with a unique color (1, 2, 3, or 4) based on its position and connectivity in the grid. T",
+      "time_seconds": 44.390650033950806,
+      "attempts": 1,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    from collections import deque\n    def bfs(start_i, start_j, index):\n        queue = deque([(start_i, start_j)])\n        region = [(start_i, start_j)]\n        g[start_i][start_j] = 0  # Mark as visited\n        while queue:\n            i, j = queue.popleft()\n            for di, dj in [(-1,0),(1,0),(0,-1),(0,1)]:\n                ni, nj = i+di, j+dj\n                if 0<=ni<9 and 0<=nj<9 and g[ni][nj]==5:\n                    g[ni][nj] = 0  # Mark as visited\n                    queue.append((ni, nj))\n                    region.append((ni, nj))\n        return region\n    color = 1\n    for i in range(9):\n        for j in range(9):\n            if g[i][j] == 5:\n                region = bfs(i, j, 0)\n                for (x, y) in region:\n                    g[x][y] = color % 5\n                color += 1\n    return g",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "accuracy": 1.0,
+  "avg_code_length": 829.0,
+  "total_time_seconds": 52.62077331542969
+}

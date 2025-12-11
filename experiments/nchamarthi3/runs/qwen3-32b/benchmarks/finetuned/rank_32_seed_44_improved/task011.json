@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 406,
+  "task_results": [
+    {
+      "task_id": "011",
+      "success": false,
+      "score": 0,
+      "code_length": 406,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0]]",
+      "pattern_description": "Anchors: \n- 5 forms horizontal and vertical boundaries (middle row/column)\n- 2, 3, 4, 6 form distinct regions in input\n- 5 forms solid borders (always present in output)\n\nClues:\n- Values 2/3/4/6 form rectangular regions surrounded by 5\n- Output regions maintain same relative positioning\n- Non-5 values transform to same value within region\n- Left/upper regions become lower numbers (2\u21920, 3\u21920, 4\u21922)\n- Right/lower regions maintain value (6\u21926)\n\nTransforms:\n- Regional Fill\n- Position-based Value Mappin",
+      "time_seconds": 539.458615064621,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],\n[0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[0, 0, 0, 5, 3, 3, 3, 5, 0, 0, 0],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[0, 0, 0, 5, 6, 6, 6, 5, 4, 4, 4],\n[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0],\n[2, 2, 2, 5, 0, 0, 0, 5, 0, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 406.0,
+  "total_time_seconds": 548.7482957839966
+}

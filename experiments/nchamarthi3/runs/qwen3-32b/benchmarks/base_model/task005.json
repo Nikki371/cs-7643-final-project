@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 1291,
+  "task_results": [
+    {
+      "task_id": "005",
+      "success": false,
+      "score": 0,
+      "code_length": 1291,
+      "error": "Execution error: invalid syntax (<string>, line 37)",
+      "generated_code": "def p(g):\n    n = len(g)\n    new_g = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                new_g[i][j] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] in [8, 3]:\n                for dj in range(3):\n                    if 0 <= j + dj < n:\n                        new_g[i][j + dj] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 2:\n              ",
+      "pattern_description": "(Concise summary of the transformation logic)\nAnchors:\n- Specific color blocks (e.g., color 8, 3, 2, 4, 6, 5, 1) form distinct shapes or regions\n- Corners and edges of the grid remain unchanged\n- Largest objects (e.g., the 3x3 block of color 3 or 2) maintain their relative positions\n\nClues:\n- Color 8 and 3 blocks expand horizontally in a pattern of 3 columns\n- Color 2 blocks expand vertically in a pattern of 3 rows\n- Color 4 spreads to adjacent columns and forms a 3x3 block\n- Color 6 spreads dia",
+      "time_seconds": 3504.3604209423065,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    n = len(g)\n    new_g = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                new_g[i][j] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] in [8, 3]:\n                for dj in range(3):\n                    if 0 <= j + dj < n:\n                        new_g[i][j + dj] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 2:\n                for di in range(3):\n                    if 0 <= i + di < n:\n                        new_g[i + di][j] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 4:\n                for di in range(3):\n                    for dj in range(3):\n                        if 0 <= i + di < n and 0 <= j + dj < n:\n                            new_g[i + di][j + dj] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 6:\n                for d in range(1, 4):\n                    if 0 <= i + d < n and 0 <= j + d < n:\n                        new_g[i + d][j + d] = g[i][j]\n                for d in range(1, 4):\n                    if 0 <= i + d < n and 0 <= j - d < n:\n                        new_g[i + d][j - d] = g[i][j]\n    return new_g",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    new_g = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                new_g[i][j] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] in [8, 3]:\n                for dj in range(3):\n                    if 0 <= j + dj < n:\n                        new_g[i][j + dj] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 2:\n                for di in range(3):\n                    if 0 <= i + di < n:\n                        new_g[i + di][j] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 4:\n                for di in range(3):\n                    for dj in range(3):\n                        if 0 <= i + di < n and 0 <= j + dj < n:\n                            new_g[i + di][j + dj] = g[i][j]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 6:\n                for d in range(1, 4):\n                    if 0 <= i + d < n and 0 <= j + d < n:\n                        new_g[i + d][j + d] = g[i][j]\n                for d in range(1, 4):\n                    if 0 <= i + d < n and 0 <= j - d < n:\n                        new_g[i + d][j - d] = g[i][j]\n    return new_g\n```",
+          "error": "Execution error: invalid syntax (<string>, line 37)"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 1291.0,
+  "total_time_seconds": 3510.6948821544647
+}

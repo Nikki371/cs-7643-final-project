@@ -1,0 +1,148 @@
+{
+  "tasks": 20,
+  "solved": 1,
+  "failed": 19,
+  "details": [
+    {
+      "task_id": "001",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 359.4249973297119
+    },
+    {
+      "task_id": "002",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 240.1741909980774
+    },
+    {
+      "task_id": "003",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 769.0638298988342
+    },
+    {
+      "task_id": "004",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 367.01136207580566
+    },
+    {
+      "task_id": "005",
+      "success": false,
+      "error": "Execution error: invalid syntax (<string>, line 37)",
+      "attempts": 2,
+      "time_seconds": 3504.3604209423065
+    },
+    {
+      "task_id": "006",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 397.72896790504456
+    },
+    {
+      "task_id": "007",
+      "success": false,
+      "error": "Error on train example: list index out of range",
+      "attempts": 2,
+      "time_seconds": 392.767431974411
+    },
+    {
+      "task_id": "008",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 149.66529512405396
+    },
+    {
+      "task_id": "009",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 358.52952814102173
+    },
+    {
+      "task_id": "010",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "time_seconds": 44.390650033950806
+    },
+    {
+      "task_id": "011",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 276.70267391204834
+    },
+    {
+      "task_id": "012",
+      "success": false,
+      "error": "Execution error: invalid syntax (<string>, line 30)",
+      "attempts": 2,
+      "time_seconds": 238.38487720489502
+    },
+    {
+      "task_id": "013",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 973.8367280960083
+    },
+    {
+      "task_id": "014",
+      "success": false,
+      "error": "Execution error: invalid syntax (<string>, line 17)",
+      "attempts": 2,
+      "time_seconds": 3595.2322430610657
+    },
+    {
+      "task_id": "015",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 218.2910192012787
+    },
+    {
+      "task_id": "016",
+      "success": false,
+      "error": "Could not extract code",
+      "attempts": 2,
+      "time_seconds": 359.0584008693695
+    },
+    {
+      "task_id": "019",
+      "success": false,
+      "error": "Error on train example: p() missing 2 required positional arguments: 'i' and 'j'",
+      "attempts": 2,
+      "time_seconds": 293.96173095703125
+    },
+    {
+      "task_id": "021",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 330.01504015922546
+    },
+    {
+      "task_id": "022",
+      "success": false,
+      "error": "Could not extract code",
+      "attempts": 2,
+      "time_seconds": 3612.0193378925323
+    },
+    {
+      "task_id": "087",
+      "success": false,
+      "error": "Failed on train example",
+      "attempts": 2,
+      "time_seconds": 223.6317961215973
+    }
+  ],
+  "accuracy": 0.05
+}

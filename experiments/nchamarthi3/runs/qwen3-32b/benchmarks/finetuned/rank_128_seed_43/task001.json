@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 282,
+  "task_results": [
+    {
+      "task_id": "001",
+      "success": false,
+      "score": 0,
+      "code_length": 282,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    n = len(g)\n    m = [[0]*n*3 for _ in range(n*3)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                for di in range(3):\n                    for dj in range(3):\n                        m[i*3+di][j*3+dj] = g[i][j]\n    return m",
+      "pattern_description": "(concepts: tiling, repetition, spatial transformation, etc.)\n\nAnchors: The non-zero values in the input grid act as anchors.\nClues: Each non-zero value in the input corresponds to a pattern in the output grid that is repeated and expanded.\nTransforms: The transformation involves tiling and expanding each cell of the input into a 3x3 block in the output, maintaining the relative positions and replicating the non-zero values accordingly.\nPattern description: The transformation is a tiling operatio",
+      "time_seconds": 325.7535858154297,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    n = len(g)\n    m = [[0]*n*3 for _ in range(n*3)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                for di in range(3):\n                    for dj in range(3):\n                        m[i*3+di][j*3+dj] = g[i][j]\n    return m",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    m = [[0]*n*3 for _ in range(n*3)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                for di in range(3):\n                    for dj in range(3):\n                        m[i*3+di][j*3+dj] = g[i][j]\n    return m",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 282.0,
+  "total_time_seconds": 333.0465910434723
+}

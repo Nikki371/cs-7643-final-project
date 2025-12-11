@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 762,
+  "task_results": [
+    {
+      "task_id": "012",
+      "success": false,
+      "score": 0,
+      "code_length": 762,
+      "error": "Execution error: invalid syntax (<string>, line 20)",
+      "generated_code": "def p(g):\n    n = len(g)\n    result = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 3 or g[i][j] == 4:\n                result[i][j] = g[i][j]\n                # Determine the value to place around the anchor\n                surround_val = 4 if g[i][j] == 3 else 6\n                for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:\n                    ni, nj = i + dx, j + dy\n                    if 0 <= ni < n and 0 <= nj < n and g[ni",
+      "pattern_description": "Based on the input and output grids, the transformation pattern can be described as follows:\n\nAnchors: The central objects or patterns in the input grid, such as the cross shapes formed by the numbers 7 in Example 1 and the cross shapes formed by 8 and 6 in Example 2, serve as the anchors.\n\nClues: The transformation appears to expand the central cross-shaped patterns by adding surrounding values. In Example 1, the number 2 is placed around the 7s, and in Example 2, the number 6 is placed around ",
+      "time_seconds": 314.52711391448975,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    n = len(g)\n    result = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 3 or g[i][j] == 4:\n                result[i][j] = g[i][j]\n                if i > 0 and g[i-1][j] == 0:\n                    result[i-1][j] = 4\n                if i < n-1 and g[i+1][j] == 0:\n                    result[i+1][j] = 4\n                if j > 0 and g[i][j-1] == 0:\n                    result[i][j-1] = 4\n                if j < n-1 and g[i][j+1] == 0:\n                    result[i][j+1] = 4\n    for i in range(n):\n        for j in range(n):\n            if result[i][j] == 0:\n                result[i][j] = g[i][j]\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    result = [[0 for _ in range(n)] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] == 3 or g[i][j] == 4:\n                result[i][j] = g[i][j]\n                # Determine the value to place around the anchor\n                surround_val = 4 if g[i][j] == 3 else 6\n                for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:\n                    ni, nj = i + dx, j + dy\n                    if 0 <= ni < n and 0 <= nj < n and g[ni][nj] == 0:\n                        result[ni][nj] = surround_val\n    # Fill the remaining zeros with original values\n    for i in range(n):\n        for j in range(n):\n            if result[i][j] == 0:\n                result[i][j] = g[i][j]\n    return result\n```",
+          "error": "Execution error: invalid syntax (<string>, line 20)"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 762.0,
+  "total_time_seconds": 323.09983682632446
+}

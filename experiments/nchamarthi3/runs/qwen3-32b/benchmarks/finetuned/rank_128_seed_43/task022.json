@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 138,
+  "task_results": [
+    {
+      "task_id": "022",
+      "success": false,
+      "score": 0,
+      "code_length": 138,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [\n        [g[1][2], g[0][2], g[6][7]],\n        [g[2][2], g[4][5], g[6][6]],\n        [g[3][4], g[9][5], g[2][6]]\n    ]",
+      "pattern_description": "(Concise summary of the overall transformation)\nLet's analyze the transformation pattern using the ACT framework:\n\nACT Understanding:\n- Anchors: The input grids are all 11x11. The output grids are 3x3. The key is to identify the positions in the 11x11 grid that correspond to the 3x3 output.\n- Clues: The 3x3 output grid seems to be formed from the values in the 11x11 grid at specific positions. Looking at the examples, the output grid is filled with the values from the 11x11 grid at the following",
+      "time_seconds": 396.7141330242157,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [\n        [g[2][1], g[1][2], g[7][6]],\n        [g[3][1], g[4][5], g[6][6]],\n        [g[4][3], g[10][4], g[3][6]]\n    ]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [\n        [g[1][2], g[0][2], g[6][7]],\n        [g[2][2], g[4][5], g[6][6]],\n        [g[3][4], g[9][5], g[2][6]]\n    ]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 138.0,
+  "total_time_seconds": 404.39063811302185
+}

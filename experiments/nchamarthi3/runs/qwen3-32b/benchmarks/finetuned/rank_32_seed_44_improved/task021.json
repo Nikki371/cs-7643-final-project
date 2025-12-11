@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 123,
+  "task_results": [
+    {
+      "task_id": "021",
+      "success": false,
+      "score": 0,
+      "code_length": 123,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1]]",
+      "pattern_description": "Anchors:\n- The largest solid color block (value 1 in example 3, 8 in example 2, and 7 in example 1) forms the stable structure.\n\nClues:\n- The output grid size is determined by counting how many times each non-anchor color appears in each row/column.\n- The output grid is filled with the most common non-anchor color (value 3 in all examples).\n\nTransforms:\n- Count rows with non-anchor colors (vertical dimension of output)\n- Count columns with non-anchor colors (horizontal dimension of output)\n- Fil",
+      "time_seconds": 686.442501783371,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1],\n[1, 1, 1, 1, 1]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 123.0,
+  "total_time_seconds": 694.6139888763428
+}

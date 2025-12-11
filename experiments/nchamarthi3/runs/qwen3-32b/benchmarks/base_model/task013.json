@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 811,
+  "task_results": [
+    {
+      "task_id": "013",
+      "success": false,
+      "score": 0,
+      "code_length": 811,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    output = [[0 for _ in range(cols)] for _ in range(rows)]\n    anchors = []\n    for i in range(rows):\n        for j in range(cols):\n            if g[i][j] != 0:\n                anchors.append((i, j, g[i][j]))\n    for i, j, val in anchors:\n        if all(g[i][k] == 0 for k in range(cols) if k != j):\n            step = (cols - j) // (rows - i) if rows > i + 1 else cols\n            for r in range(i, rows, step):\n                for c in range(cols)",
+      "pattern_description": "- **Anchors:** The stable structures in the input grids are the non-zero values (e.g., 2, 8, 3, 1) located at specific positions. These values are the anchors around which the transformation is built.\n\n- **Clues:** The non-zero values in the input grids are replicated across the output grids in a structured manner. For example, in Example 1, the value 2 is replicated in every 5th column, and the value 8 is replicated in every 5th column starting from the 8th position. This suggests a pattern of ",
+      "time_seconds": 973.8367280960083,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    output = [[0 for _ in range(cols)] for _ in range(rows)]\n    anchors = []\n    for i in range(rows):\n        for j in range(cols):\n            if g[i][j] != 0:\n                anchors.append((i, j, g[i][j]))\n    for i, j, val in anchors:\n        if rows == len(g) and cols == len(g[0]):\n            if all(g[i][k] == 0 for k in range(cols) if k != j):\n                step = (cols + j - i) // rows if rows > 1 else cols\n                for r in range(rows):\n                    for c in range(cols):\n                        if (c - j) % step == 0:\n                            output[r][c] = val\n            elif all(g[k][j] == 0 for k in range(rows) if k != i):\n                step = (rows + i - j) // cols if cols > 1 else rows\n                for r in range(rows):\n                    for c in range(cols):\n                        if (r - i) % step == 0:\n                            output[r][c] = val\n    return output\n```",
+          "error": "Execution error: invalid syntax (<string>, line 25)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    rows = len(g)\n    cols = len(g[0])\n    output = [[0 for _ in range(cols)] for _ in range(rows)]\n    anchors = []\n    for i in range(rows):\n        for j in range(cols):\n            if g[i][j] != 0:\n                anchors.append((i, j, g[i][j]))\n    for i, j, val in anchors:\n        if all(g[i][k] == 0 for k in range(cols) if k != j):\n            step = (cols - j) // (rows - i) if rows > i + 1 else cols\n            for r in range(i, rows, step):\n                for c in range(cols):\n                    output[r][c] = val\n        elif all(g[k][j] == 0 for k in range(rows) if k != i):\n            step = (rows - i) // (cols - j) if cols > j + 1 else rows\n            for c in range(j, cols, step):\n                for r in range(rows):\n                    output[r][c] = val\n    return output",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 811.0,
+  "total_time_seconds": 980.3499660491943
+}

@@ -1,0 +1,13 @@
+{
+  "approach": "code_generation",
+  "num_train_examples": 4242,
+  "num_val_examples": 13,
+  "num_train_tasks": 16,
+  "num_val_tasks": 4,
+  "num_train_from_train": 53,
+  "num_train_from_arc_gen": 4189,
+  "use_solutions": true,
+  "include_arc_gen": true,
+  "solutions_dir": "/Users/nikki/Desktop/MS GT Online/CS7643-Deep Learning/Assignments/Project/experiments/nchamarthi3/runs/kaggle-1st-place/solutions",
+  "note": "Training uses ALL examples from train + arc-gen. Validation uses only train examples for verification."
+}

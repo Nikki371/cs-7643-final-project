@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 943,
+  "task_results": [
+    {
+      "task_id": "011",
+      "success": false,
+      "score": 0,
+      "code_length": 943,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    n = len(g)\n    center = n // 2\n    result = [row[:] for row in g]  # Create a deep copy of the input grid\n    regions = [\n        (0, 0), (0, center - 1), (0, center + 1),\n        (center - 1, 0), (center - 1, center - 1), (center - 1, center + 1),\n        (center + 1, 0), (center + 1, center - 1), (center + 1, center + 1)\n    ]\n    for r, c in regions:\n        rh = 3 if r != center else 1  # Region height\n        rc = 3 if c != center else 1  # Region width\n        first_val = Non",
+      "pattern_description": "Based on the examples, the transformation pattern can be described as follows:\n\nAnchors:\n- The central 5x5 grid (positions (5,5) as center) remains unchanged with all 5s.\n- The input grid is divided into 9 regions: 3x3 grid of regions, each of size 3x3 (except the middle one which is 5x5).\n\nClues:\n- Values in each of the 8 surrounding regions (corners and edges) are replaced with the value from the first non-zero cell in their respective region, read in row-major order.\n- If a region has no non-",
+      "time_seconds": 276.70267391204834,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n                    break\n        for i in range(r, r + rh):\n            for j in range(c, c + rc):\n                result[i][j] = first_val if (i != center or j != center) else g[i][j]\n    \n    return result",
+          "error": "Execution error: unindent does not match any outer indentation level (<string>, line 3)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    center = n // 2\n    result = [row[:] for row in g]  # Create a deep copy of the input grid\n    regions = [\n        (0, 0), (0, center - 1), (0, center + 1),\n        (center - 1, 0), (center - 1, center - 1), (center - 1, center + 1),\n        (center + 1, 0), (center + 1, center - 1), (center + 1, center + 1)\n    ]\n    for r, c in regions:\n        rh = 3 if r != center else 1  # Region height\n        rc = 3 if c != center else 1  # Region width\n        first_val = None\n        for i in range(r, r + rh):\n            for j in range(c, c + rc):\n                if (i != center or j != center) and g[i][j] != 0 and first_val is None:\n                    first_val = g[i][j]\n        if first_val is None:\n            first_val = 0\n        for i in range(r, r + rh):\n            for j in range(c, c + rc):\n                if i != center or j != center:\n                    result[i][j] = first_val\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 943.0,
+  "total_time_seconds": 283.33355808258057
+}

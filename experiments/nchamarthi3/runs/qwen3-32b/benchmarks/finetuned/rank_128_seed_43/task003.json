@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 212,
+  "task_results": [
+    {
+      "task_id": "003",
+      "success": false,
+      "score": 0,
+      "code_length": 212,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    result = []\n    for i in range(len(g)):\n        row = [2 if x == 1 else 0 for x in g[i]]\n        result.append(row)\n        if i < len(g) - 1:\n            result.append(row.copy())\n    return result",
+      "pattern_description": "Anchors: Original input grid structure and positions of 1s/0s are preserved in the output.\nClues: Output size is 1.5x larger (9x3 vs 6x3). Non-zero values change from 1 to 2. Symmetry is maintained in output patterns.\nTransforms: Interpolate rows by inserting new rows between existing ones, duplicating the pattern of 1s/0s but with value 2 instead of 1. Preserve original rows but convert 1s to 2s.\nPattern description: The input grid is expanded by 50% in height. New rows are inserted between ori",
+      "time_seconds": 351.8278319835663,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    result = []\n    for i in range(len(g)):\n        original_row = [2 if x == 1 else 0 for x in g[i]]\n        result.append(original_row)\n        if i < len(g) - 1:\n            new_row = [2 if x == 1 else 0 for x in g[i]]\n            result.append(new_row)\n    return result",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    result = []\n    for i in range(len(g)):\n        row = [2 if x == 1 else 0 for x in g[i]]\n        result.append(row)\n        if i < len(g) - 1:\n            result.append(row.copy())\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 212.0,
+  "total_time_seconds": 360.5728199481964
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 74,
+  "task_results": [
+    {
+      "task_id": "001",
+      "success": false,
+      "score": 0,
+      "code_length": 74,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[g[i//3][j//3] for j in range(9)] for i in range(9)]",
+      "pattern_description": "- Conditional rules: There are no conditional rules in this transformation.\n- Neighbor dependencies: There are no neighbor dependencies in this transformation.\n- Anchors: The corners of the output grid are the same as the corners of the input grid.\n- Clues: The pattern is determined by the values in the input grid and the size of the output grid.\n- Transforms: The transformation is a tiling operation, where the input grid is tiled 3 times in each dimension to create the output grid.\n- Pattern de",
+      "time_seconds": 399.0613958835602,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[g[i//3][j//3] for j in range(9)] for i in range(9)]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[g[i//3][j//3] for j in range(9)] for i in range(9)]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 74.0,
+  "total_time_seconds": 407.0888879299164
+}

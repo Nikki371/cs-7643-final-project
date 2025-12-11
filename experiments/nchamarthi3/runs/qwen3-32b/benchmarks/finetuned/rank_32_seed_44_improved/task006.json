@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 54,
+  "task_results": [
+    {
+      "task_id": "006",
+      "success": false,
+      "score": 0,
+      "code_length": 54,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 2, 0],\n[0, 0, 2],\n[2, 0, 0]]",
+      "pattern_description": "Anchors: 3x7 grid, color 5 (center column), 3x3 output\nClues: Count of 1s in symmetrical positions around color 5\nTransforms: Symmetrically count 1s, output counts in 3x3\nPattern description: For each cell in 3x3 output, count 1s in corresponding symmetrical positions (mirrored over central 5 column) in 3x7 input, sum pairs, output sum. Anchors: 3x7 input, 3x3 output, center column (index 3) contains color 5\nClues: Output values = sum of 1s in symmetrical positions across the central column\nTran",
+      "time_seconds": 544.0003032684326,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[1, 0, 1],\n[0, 1, 0],\n[1, 0, 1]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 2, 0],\n[0, 0, 2],\n[2, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 54.0,
+  "total_time_seconds": 550.8730971813202
+}

@@ -1,0 +1,29 @@
+{
+  "comparison_date": "2025-12-11",
+  "dataset": "small_20",
+  "models": {
+    "base": {
+      "model": "Base Qwen3-32B",
+      "tasks_evaluated": 20,
+      "tasks_solved": 1,
+      "accuracy": 5.0,
+      "solved_tasks": [
+        "010"
+      ]
+    },
+    "old_finetuned": {
+      "model": "Old Fine-tuned (code golf)",
+      "tasks_evaluated": 20,
+      "tasks_solved": 0,
+      "accuracy": 0.0,
+      "solved_tasks": []
+    },
+    "improved_finetuned": {
+      "model": "Improved Fine-tuned (patterns+Gemini)",
+      "tasks_evaluated": 20,
+      "tasks_solved": 0,
+      "accuracy": 0.0,
+      "solved_tasks": []
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 341,
+  "task_results": [
+    {
+      "task_id": "004",
+      "success": false,
+      "score": 0,
+      "code_length": 341,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 4, 4, 4, 4, 4, 4, 0, 0],\n[0, 0, 4, 0, 0, 0, 0, 0, 4, 0],\n[0, 0, 0, 4, 0, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 4, 4, 4, 4, 4],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+      "pattern_description": "Anchors: Largest object (color 6/8) is rotated 180 degrees. Corners of the object remain in same relative positions.\nClues: All non-zero colors maintain same shape but shift 180 degree rotation. No value mapping. \nTransforms: Rotate 180 degrees\nPattern description: Rotate 180 degrees. Each object maintains shape but is rotated 180 degrees, shifting its position in the grid accordingly. The corners of each object (6,8) maintain their relative positions within their shape. The size of the grid rem",
+      "time_seconds": 610.8071422576904,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 4, 4, 4, 4, 4, 4, 0, 0],\n[0, 0, 4, 0, 0, 0, 0, 0, 4, 0],\n[0, 0, 0, 4, 0, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 0, 0, 0, 0, 4],\n[0, 0, 0, 0, 4, 4, 4, 4, 4, 4],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 341.0,
+  "total_time_seconds": 619.0355520248413
+}

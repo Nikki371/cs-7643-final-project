@@ -1,0 +1,37 @@
+{
+  "rank": 0,
+  "seed": 0,
+  "model_path": "dummy_path",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 595,
+  "task_results": [
+    {
+      "task_id": "015",
+      "success": false,
+      "score": 0,
+      "code_length": 595,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    n = len(g)\n    result = [[0]*n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                result[i][j] = g[i][j]\n                for dx, dy in [(-1,-1), (-1,1), (1,-1), (1,1)]:\n                    ni, nj = i+dx, j+dy\n                    if 0 <= ni < n and 0 <= nj < n:\n                        result[ni][nj] = 4\n                for dx, dy in [(-1,0), (0,-1), (0,1), (1,0)]:\n                    ni, nj = i+dx, j+dy\n                 ",
+      "pattern_description": "Based on the examples, here's the transformation pattern:\n\nAnchors:\n- Original non-zero values (2, 1, 8, 6) are preserved\n- Corners and edges remain 0\n- Central positions maintain original values\n\nClues:\n- New value 7 appears between original non-zero values\n- Value 4 appears symmetrically around original non-zero values\n- Pattern radiates outward from original non-zero values\n\nTransforms:\n- Symmetric expansion with value 4 at diagonal positions\n- Value 7 fills in between original non-zero value",
+      "time_seconds": 218.2910192012787,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):",
+          "error": "Execution error: expected an indented block after function definition on line 1 (<string>, line 1)"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    n = len(g)\n    result = [[0]*n for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if g[i][j] != 0:\n                result[i][j] = g[i][j]\n                for dx, dy in [(-1,-1), (-1,1), (1,-1), (1,1)]:\n                    ni, nj = i+dx, j+dy\n                    if 0 <= ni < n and 0 <= nj < n:\n                        result[ni][nj] = 4\n                for dx, dy in [(-1,0), (0,-1), (0,1), (1,0)]:\n                    ni, nj = i+dx, j+dy\n                    if 0 <= ni < n and 0 <= nj < n:\n                        result[ni][nj] = 7\n    return result",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 595.0,
+  "total_time_seconds": 225.68889808654785
+}

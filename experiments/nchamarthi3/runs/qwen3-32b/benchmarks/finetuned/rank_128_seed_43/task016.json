@@ -1,0 +1,37 @@
+{
+  "rank": 128,
+  "seed": 43,
+  "model_path": "tinker://lora_rank_128_steps_100",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 524,
+  "task_results": [
+    {
+      "task_id": "016",
+      "success": false,
+      "score": 0,
+      "code_length": 524,
+      "error": "Could not extract code",
+      "generated_code": " Let's try to find the pattern. Let's look at the three examples:\n\nExample 1:\nInput: 3,1,2 \u2192 Output:4,5,6. So 3\u21924, 1\u21925, 2\u21926. That's adding 1 to 3, adding 4 to 1, adding 4 to 2. Wait, but 3+1=4, 1+4=5, 2+4=6. So maybe the first element is +1, the rest are +4? But in example 2:\n\nExample 2: input is 2,3,8 \u2192 output 6,4,9. So 2\u21926 (add 4?), 3\u21924 (add 1?), 8\u21929 (add 1). Hmm, that doesn't fit the previous pattern. Let's check example 3:\n\nExample 3: 5\u21921, 8\u21929, 6\u21922. 5: 5-4=1? 8\u21929 is +1, 6-4=2. So maybe for s",
+      "pattern_description": "Okay, let's see. I need to figure out the transformation pattern from the input grids to the output grids. Let's start by looking at the examples.\n\nIn Example 1, the input is a 3x3 grid where each row is [3,1,2]. The output is all rows [4,5,6]. Hmm, let's check each element. The first element in input is 3, output is 4. 3+1=4. The second input is 1, output 5. Wait, that's +4. Third element 2 becomes 6, which is +4. Wait, that doesn't add up. Maybe another operation. Let me check the other exampl",
+      "time_seconds": 339.341463804245,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    mapping = {1:5, 2:6, 3:4, 5:1, 6:2, 8:9}\n    return [[mapping[x] if x in mapping else x for x in row] for row in g]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": " Let's try to find the pattern. Let's look at the three examples:\n\nExample 1:\nInput: 3,1,2 \u2192 Output:4,5,6. So 3\u21924, 1\u21925, 2\u21926. That's adding 1 to 3, adding 4 to 1, adding 4 to 2. Wait, but 3+1=4, 1+4=5, 2+4=6. So maybe the first element is +1, the rest are +4? But in example 2:\n\nExample 2: input is 2,3,8 \u2192 output 6,4,9. So 2\u21926 (add 4?), 3\u21924 (add 1?), 8\u21929 (add 1). Hmm, that doesn't fit the previous pattern. Let's check example 3:\n\nExample 3: 5\u21921, 8\u21929, 6\u21922. 5: 5-4=1? 8\u21929 is +1, 6-4=2. So maybe for s",
+          "error": "Could not extract code"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 524.0,
+  "total_time_seconds": 346.79736590385437
+}

@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 44,
+  "model_path": "tinker://91370ebe-de4d-5cd6-bacd-2437eb9786b8:train:1/sampler_weights/sampler_rank_32_seed_44_improved",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 282,
+  "task_results": [
+    {
+      "task_id": "010",
+      "success": false,
+      "score": 0,
+      "code_length": 282,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0]]",
+      "pattern_description": "Anchors: \n- The largest contiguous regions of 5s form vertical and horizontal lines.\n- Corners: (0,5) has 5, (8,5) has 5, (8,1) has 5, (8,7) has 5.\n- Color 5 is central to the input pattern.\n\nClues:\n- 5s transform to multiple distinct output colors (1,2,3,4)\n- Output colors form distinct regions aligned with input 5s\n- Vertical 5 lines become color 2, horizontal 5 lines become color 1\n- New color 3 appears only in intersection areas\n- Color 4 appears in top-left segments\n\nTransforms:\n- Color map",
+      "time_seconds": 555.3112428188324,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 0, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 0, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 0, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0],\n[0, 2, 0, 3, 0, 1, 0, 4, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 282.0,
+  "total_time_seconds": 562.2043578624725
+}

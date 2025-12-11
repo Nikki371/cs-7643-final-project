@@ -1,0 +1,37 @@
+{
+  "rank": 32,
+  "seed": 42,
+  "model_path": "tinker://3847b742-b66b-5b01-80ba-c897b52ec938:train:0/sampler_weights/sampler_rank_32_seed_42_old",
+  "tasks_evaluated": 1,
+  "tasks_solved": 0,
+  "total_score": 0,
+  "total_code_length": 493,
+  "task_results": [
+    {
+      "task_id": "008",
+      "success": false,
+      "score": 0,
+      "code_length": 493,
+      "error": "Failed on train example",
+      "generated_code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 0, 2, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+      "pattern_description": "Based on the given examples, the transformation pattern can be described as follows using the ACT framework:\n\n- Anchors: The transformation appears to be anchored on the non-zero values (2s and 8s) and their positions relative to the grid boundaries.\n- Clues: The non-zero values are shifted downward in the grid, with their relative positions maintained. The 2s and 8s do not mix, and each group of non-zero values settles as a whole.\n- Transforms: The transformation involves a \"gravity-like\" shift",
+      "time_seconds": 417.94665694236755,
+      "attempts": 2,
+      "attempt_logs": [
+        {
+          "attempt": 1,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 0, 2, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        },
+        {
+          "attempt": 2,
+          "code": "def p(g):\n    return [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 2, 2, 0, 0, 0],\n            [0, 8, 8, 0, 0, 0, 2, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
+          "error": "Failed on train example"
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.0,
+  "avg_code_length": 493.0,
+  "total_time_seconds": 424.17323207855225
+}
